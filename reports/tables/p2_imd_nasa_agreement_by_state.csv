@@ -1,0 +1,32 @@
+state,n_years,corr_imd_vs_nasa_kharif_rain,median_ratio_nasa_over_imd
+Nagaland,18,-0.05,0.56
+Sikkim,17,0.01,0.34
+Manipur,10,0.09,0.41
+Assam,18,0.34,0.76
+Himachal Pradesh,12,0.36,1.18
+Mizoram,13,0.38,0.73
+Jammu and Kashmir,10,0.4,0.65
+Goa,12,0.43,0.61
+Uttarakhand,15,0.46,0.95
+West Bengal,18,0.46,0.58
+Uttar Pradesh,18,0.46,1.21
+Puducherry,17,0.47,1.1
+Meghalaya,18,0.49,1.02
+Tamil Nadu,16,0.52,1.21
+Bihar,18,0.57,0.92
+Arunachal Pradesh,18,0.59,0.86
+Tripura,17,0.61,0.9
+Andaman and Nicobar Islands,8,0.62,0.89
+Chhattisgarh,15,0.67,0.93
+Punjab,18,0.69,0.95
+Madhya Pradesh,17,0.81,1.08
+Karnataka,18,0.82,0.44
+Maharashtra,18,0.83,0.68
+Andhra Pradesh,18,0.84,0.91
+Telangana,17,0.84,0.85
+Odisha,18,0.84,1.0
+Rajasthan,14,0.86,1.05
+Kerala,17,0.86,0.69
+Dadra and Nagar Haveli,17,0.91,2.0
+Haryana,16,0.92,1.05
+Gujarat,16,0.95,0.91

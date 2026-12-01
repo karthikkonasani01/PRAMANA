@@ -42,3 +42,24 @@ The raw quantile interval, before conformal calibration, covers only 63.2% (not 
 * A background research agent checks agronomic thresholds and citations. Output: `agent_out/agronomy/`, outside the project.
 * A background research agent checks dataset provenance, public mirrors, post-2014 data and Soil Health Card data. Output: `agent_out/provenance/`, outside the project.
 * Neither agent writes into the project; their findings are integrated in Phases 1 and 8.
+
+## Phase 2 — Integration and leakage (2026-12-01)
+
+**Added**
+* `pramana/evaluation/temporal.py`: rolling-origin and expanding-window fold definitions.
+* `scripts/02b_integration_checks.py`
+* `tests/test_leakage_v2.py`: 19 tests.
+* `reports/DATA_INTEGRATION_AND_LEAKAGE_REPORT.md`
+
+**Commands:** `../venv311/bin/python scripts/02b_integration_checks.py`, `pytest tests/test_leakage_v2.py` → 19 passed.
+
+**Findings**
+* Yield = production / area exactly; 0 duplicate keys; joins neither drop nor multiply records.
+* Rabi alignment: Oct Y – Mar Y+1 gives correlation +0.059 against −0.072 for the shifted window. Kharif gives +0.178.
+* Telangana is reported separately for every year 1997–2014, so boundaries are consistent.
+* Limitations:
+  * IMD sub-division averaging is coarse: Maharashtra sub-division departures differ by a median of 30.6 pp.
+  * NASA and IMD disagree in the north-eastern hill states.
+  * Soil is static; pesticides are national.
+* Prediction task declared as an end-of-season estimate. Prediction-time availability violations (national pesticides for year Y; calendar-year annual rainfall for Kharif) are documented.
+* No data leakage found. v1 threshold calibration pooled synthetic contradictions; this is fixed in Phase 5.

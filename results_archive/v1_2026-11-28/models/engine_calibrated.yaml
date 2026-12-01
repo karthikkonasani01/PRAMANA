@@ -1,0 +1,8 @@
+accept_threshold: 0.7905
+flag_threshold: 0.7905
+weights:
+  historical: 0.35
+  crop_requirement: 0.25
+  weather: 0.25
+  soil: 0.15
+calibrated_on: validation years 2010-2011 (normal + noisy + contradictory scenarios)

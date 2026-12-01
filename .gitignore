@@ -6,7 +6,4 @@ __pycache__/
 data/raw/*/cache/
 *.refetched.csv
 runs/
-.venv/
-__pycache__/
-.pytest_cache/
 .coverage

@@ -1,0 +1,55 @@
+crop,state,season,year,y_pred,yield_true,ape,label,record_category,record_issue
+Maize,Tamil Nadu,Rabi,2013,8.421416354124366,5.002154898421012,0.6835576916625838,unreliable,consistent record,
+Rice,Jammu and Kashmir,Kharif,2014,2.062081437693185,1.2499882187043474,0.6496806984553806,unreliable,consistent record,
+Maize,Tamil Nadu,Kharif,2012,4.927547281730084,3.251525500597831,0.5154570618696045,unreliable,consistent record,
+Potato,Tamil Nadu,Rabi,2013,14.045344731937906,25.700097847358123,0.45349061255104456,unreliable,consistent record,
+Rice,Andhra Pradesh,Whole Year,2014,1.9566431088009184,3.5320563669743166,0.44603287560865074,unreliable,consistent record,
+Potato,Andhra Pradesh,Rabi,2014,9.631830517202308,17.29303675048356,0.4430226075282598,unreliable,consistent record,
+Soybean,Karnataka,Kharif,2012,0.6301631660607091,1.0489413541463875,0.3992388958927772,unreliable,consistent record,
+Sorghum,Tamil Nadu,Rabi,2013,1.366628964769298,2.1524471630595885,0.36508129527012034,unreliable,consistent record,
+Soybean,Telangana,Whole Year,2013,1.0334878831913767,1.6099186643129362,0.3580496294001054,unreliable,consistent record,
+Potato,Uttarakhand,Kharif,2012,10.992078522184132,8.275092936802974,0.32833293911389555,unreliable,consistent record,
+Potato,Meghalaya,Summer,2014,7.647077920864213,11.204503417772417,0.31749961281331474,unreliable,consistent record,
+Cassava,Nagaland,Kharif,2012,14.179850475622988,20.20812182741117,0.29830933340926186,borderline,consistent record,
+Potato,Karnataka,Kharif,2014,7.947081337076974,6.155635648754915,0.29102529625586443,borderline,consistent record,
+Potato,Karnataka,Kharif,2013,8.413892251678398,6.578774360178445,0.2789452550019022,borderline,consistent record,
+Potato,Tamil Nadu,Kharif,2013,14.101885377668008,18.117677419354838,0.22165048801436438,borderline,consistent record,
+Potato,Jammu and Kashmir,Rabi,2013,9.185490848520045,11.689253048780488,0.21419351517261015,borderline,consistent record,
+Cassava,Kerala,Whole Year,2012,27.76641040725704,35.33059810881499,0.21409735771415322,borderline,consistent record,
+Potato,West Bengal,Summer,2012,14.566654996467605,12.0,0.21388791637230042,borderline,consistent record,
+Cassava,Assam,Kharif,2012,6.384031018544164,8.097775478530782,0.211631510966213,borderline,consistent record,
+Sweet potato,Karnataka,Whole Year,2014,14.042986239689368,16.961004431314624,0.17204277042919708,borderline,consistent record,
+Potato,Karnataka,Kharif,2012,7.442101711544532,6.385846086256133,0.16540574436357205,borderline,consistent record,
+Wheat,Karnataka,Rabi,2012,0.6686123561980336,0.7940152880492201,0.15793516036609723,borderline,consistent record,
+Potato,Telangana,Rabi,2014,11.388966811508944,13.522884425419821,0.15780047708605852,borderline,consistent record,
+Potato,West Bengal,Rabi,2012,25.47274819723793,29.982126552286946,0.15040221870803405,borderline,consistent record,
+Rice,Uttarakhand,Whole Year,2014,1.9660487856291693,2.3101825507897207,0.14896388384671658,reliable,consistent record,
+Sorghum,Chhattisgarh,Whole Year,2013,0.5877753167078281,0.6442848825926645,0.08770897379655473,reliable,consistent record,
+Potato,Uttarakhand,Kharif,2014,9.827545186141974,10.696235329980185,0.08121456914877179,reliable,consistent record,
+Potato,Meghalaya,Winter,2014,7.664294939557587,7.114441868168267,0.07728688793558008,reliable,consistent record,
+Sweet potato,Nagaland,Kharif,2013,7.924131277226272,8.51006711409396,0.06885208177703905,reliable,consistent record,
+Sorghum,Karnataka,Kharif,2012,1.295188493108089,1.224670049476761,0.05758158588221938,reliable,consistent record,
+Potato,Uttarakhand,Rabi,2012,12.734327951516434,12.07673500094038,0.05445121968188005,reliable,consistent record,
+Maize,Bihar,Autumn,2014,2.8968681837849886,2.974399457853909,0.026066194257869078,reliable,consistent record,
+Maize,Meghalaya,Whole Year,2012,2.0946157711749422,2.149986122675548,0.025753818090555994,reliable,consistent record,
+Rice,Karnataka,Kharif,2012,2.5650139341397944,2.5441532886886735,0.008199445192185344,reliable,consistent record,
+Soybean,Gujarat,Kharif,2012,0.7848174923903888,0.7827956989247312,0.002582785608601006,reliable,consistent record,
+Maize,Karnataka,Kharif,2012,2.5595773915961395,2.5640187527331952,0.001732187462482997,reliable,consistent record,
+Sorghum,Karnataka,Summer,2014,1.1139922562786844,2.113469156762875,0.47290820274616807,unreliable,real season event,
+Sorghum,Haryana,Kharif,2012,0.27983079805604205,0.5035062343226467,0.4442356837299327,unreliable,real season event,
+Wheat,Arunachal Pradesh,Rabi,2014,1.3394892717130433,1.9736842105263157,0.32132543566539135,unreliable,real season event,
+Sorghum,Chhattisgarh,Whole Year,2014,0.5980081819581694,0.846,0.29313453669247114,borderline,real season event,
+Sorghum,Andhra Pradesh,Kharif,2013,1.6870959626438469,1.7473114994500794,0.03446182138970856,reliable,real season event,
+Sorghum,Andhra Pradesh,Kharif,2012,1.3046017209905523,2.654522431259045,0.5085361850297957,unreliable,record problem,"district figures far above what the crop or the district normally yields (East Godavari 2.65 t/ha; Guntur 2.65 t/ha; Prakasam 2.65 t/ha; Srikakulam 2.65 t/ha); with the usual mix of districts the state yield would be 2.18 t/ha, not 2.65"
+Maize,Assam,Kharif,2014,1.7184461643345386,3.333416806782814,0.484479060392971,unreliable,record problem,district figures far above what the crop or the district normally yields (Baksa 3.48 t/ha; Barpeta 3.16 t/ha; Bongaigaon 2.91 t/ha; Cachar 2.31 t/ha)
+Maize,Tamil Nadu,Kharif,2013,3.493831538107229,6.536898160807219,0.4655214977869889,unreliable,record problem,district figures far above what the crop or the district normally yields (Coimbatore 6.54 t/ha; Dharmapuri 6.77 t/ha; Namakkal 8.33 t/ha; Perambalur 7.77 t/ha)
+Cassava,Andhra Pradesh,Kharif,2012,10.878818129190647,18.413977106463552,0.4092086643589865,unreliable,record problem,"districts covering 100% of the area all report the same yield (one factor applied, not measured)"
+Potato,Jammu and Kashmir,Kharif,2014,7.337879455815789,9.715736607142857,0.24474285867104556,borderline,record problem,district figures far above what the crop or the district normally yields (Kishtwar 11.00 t/ha)
+Cassava,Andhra Pradesh,Kharif,2013,13.93363718503015,18.41405364563657,0.24331505418787072,borderline,record problem,"districts covering 100% of the area all report the same yield (one factor applied, not measured); 100% of the area repeats last year's yield exactly (an estimate, not a harvest)"
+Wheat,Odisha,Summer,2012,1.4568730959257599,1.9002887391722811,0.23334119394911648,borderline,record problem,reported area is 0.3x the usual (reports missing or duplicated)
+Potato,West Bengal,Summer,2013,14.034373160002868,12.0,0.1695310966669057,borderline,record problem,"100% of the area repeats last year's yield exactly (an estimate, not a harvest)"
+Potato,West Bengal,Summer,2014,13.517186047400141,12.0,0.12643217061667844,reliable,record problem,"100% of the area repeats last year's yield exactly (an estimate, not a harvest)"
+Maize,Gujarat,Rabi,2012,2.078861968536898,1.9491315136476426,0.06655808188462121,reliable,record problem,29% of the usual growing area did not report (Junagadh)
+Sweet potato,Nagaland,Kharif,2012,8.024567581883485,8.507575757575758,0.05677389064236869,reliable,record problem,"districts covering 51% of the area all report the same yield (one factor applied, not measured)"
+Sorghum,Andhra Pradesh,Kharif,2014,1.4661973211318795,1.4874614093050966,0.014295556200783153,reliable,record problem,"with the usual mix of districts the state yield would be 1.24 t/ha, not 1.49"
+Sweet potato,Nagaland,Kharif,2014,8.61932586222159,8.51592356687898,0.01214222914643961,reliable,record problem,"districts covering 59% of the area all report the same yield (one factor applied, not measured)"

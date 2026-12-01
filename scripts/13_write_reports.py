@@ -727,7 +727,7 @@ def readme_block(k: dict):
     cl = {(r["group"], r["engine"]): r for r in k["untouched_claims"]}
     hh = tab("p6_benchmark_headline.csv")
     v3c = row(hh, group="C unit / entry errors (data_error)", verifier="V3 conformal only")["accept_pct"]
-    b = ["", "### Headline results (untouched years 2015–2017, %d official records never used for any decision)" % k["untouched_records"], "",
+    b = ["", "### v2.1 headline results (years 2015–2017, %d official records; untouched for v2.1, development data for v2.2)" % k["untouched_records"], "",
          "| | v1 engine | **v2.1** | conformal-only check |", "|---|---|---|---|",
          f"| Ranking of real prediction errors (AUROC) | {f1(v1['AUROC_pct'])}% | **{f1(v21['AUROC_pct'])}%** | {f1(v3['AUROC_pct'])}% |",
          f"| Good predictions flagged | {f1(v1['false_rejection_pct'])}% | **{f1(v21['false_rejection_pct'])}%** | {f1(v3['false_rejection_pct'])}% |",

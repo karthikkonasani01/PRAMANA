@@ -116,3 +116,57 @@ The raw quantile interval, before conformal calibration, covers only 63.2% (not 
 ## Clean-clone reproduction (2026-12-02)
 
 A fresh clone of bba27b0 (later commits: documentation only) was run with `run_all.py` (22 stages, 43.1 min). All 71 v2 tables, `engine_v2.yaml` and `KEY_NUMBERS.json` were identical to ≤ 5e-14. The v1 stage tables changed from the 2026-11-28 Windows originals: v2 agent fixes and library versions caused this, and the originals are archived in `results_archive/`. The regenerated outputs were adopted; pytest gave 120 passed. Details are in `REPRODUCIBILITY_GUIDE.md`.
+
+# v2.2 (2026-12-02): final optimisation and validation
+
+**Preservation.** Tag `v2.1`; branch `v2.2-dev`; `results_archive/v2.1_2026-12-02/` (reports and models with SHA-256).
+
+## Task 9a: serialization
+* Reproduced the reviewer's `StringDtype` TypeError under pandas 2.2.3 (3 of 5 v2.1 models).
+* Added `pramana/serialization.py`: portable dtypes, `.env.json` sidecar, refusal on version/checksum mismatch. Re-saved the models; predictions identical.
+* Under pandas 2.2 a strict load refuses with a clear message; with the override the decisions are the same.
+* Unused `fusion_v2.joblib` archived. Tests: 140 → 160.
+
+## Task 1: data
+* NASA POWER, SoilGrids REST/WCS/files, IMD gridded data and data.gov.in all blocked at the proxy (log in `data/verification/20261201T220751Z_v22-attempt/`). PC offline.
+* NASA POWER and SoilGrids excluded from the primary configuration.
+* IDP raw file contains 2018–2022, so a genuinely untouched final test became possible. Only record counts and units were read before the freeze.
+
+## Panel
+* `pramana/data/panel.py`. Reproduces v2.1 features exactly (2,996 and 563 records).
+* Rabi 2017 (59 records) kept with rainfall missing.
+
+## Task 2: predictors (script 20)
+* All M6 variants ≈ 0.153 MALE; persistence 0.160.
+* Only history dynamics are measurable (−0.0059). Rain, agro, crop-rain, NASA and soil: none. Trend: −0.0005.
+* **Selected M6-H** (alpha 1000, shrink 1, modal nested choice).
+
+## Task 3: intervals (script 21)
+* N5 selected by the pre-written rule: 81.2% coverage, width 0.36, worst crop 73.8%.
+* Under-coverage for < 3 records (66%) and never-reported combinations (30%). Handled by a "not calibrated" flag plus abstention, not by changing the rule.
+
+## Tasks 4, 5, 7: verifiers (scripts 22, 23)
+* The conditional risk over-states probability (mean 16.6% vs 12.9%); the three-class risk is calibrated.
+* **v2.2a failed** the adoption rule (entry errors accepted 1.11% vs 0.19%; AUROC CI).
+* **v2.2b passed.**
+* **v2.2c** (τ_flag on flag-eligible reliable cases) passed with FR 5.03% and FLAG recall 22.1%. **Adopted; iteration stopped.**
+
+## Task 6: agents (script 24)
+* Heat check advisory; weather-free INFO note; provenance; register v2.2 column.
+* Sensitivity: decisions insensitive to the Historical constants; claim gate redundant.
+
+## Task 8: freeze and final test
+* Script 25 fitted the final system (train ≤ 2015, interval pool 2013–2017, risk on 2004–2017 out-of-fold cases).
+* `FREEZE_v22.json` (58 files) written; committed and tagged `v2.2-freeze`.
+* Dry run on 2016–2017 only, then the single final run (tag `v2.2-final-test`).
+* Results:
+  * M6-H MALE 0.108; significantly better than M1, M2 and v2.1.
+  * Interval coverage 86.1% (v2.1 73.9%).
+  * Claims: entry errors accepted 0.22% (v2.1 1.42%).
+  * **Model-prediction acceptance too permissive** (false acceptance 70.7% vs 40.0%; risk under-predicted with rainfall missing for every case). **Reported; not tuned.**
+
+## Task 9b: software
+* E2E covers ACCEPT, REVIEW and FLAG; label overlap fixed.
+* Runtime: 53 ms median per case; 186 MB peak.
+* Coverage 68%.
+* Clean-environment reproduction: see `FINAL_SOFTWARE_TEST_REPORT.md`.

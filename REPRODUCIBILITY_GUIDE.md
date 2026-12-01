@@ -98,3 +98,38 @@ The stage list is in `run_all.py`.
 | v1 stage tables (`stage1_*`, `stage3_*`, `stage6_*`, `stage7_*`) | **Differ from the 2026-11-28 files**: those were made on Windows with the old library versions and pre-v2 agent code. v2 fixes (established-cultivation rule, partial-annual rainfall flag) change some v1-engine decisions, and the weather+soil comparison model differs by ≤ 0.02 t/ha across library versions. |
 
 The working copy now holds the regenerated outputs. The 2026-11-28 originals are kept unchanged in `results_archive/v1_2026-11-28/`. After adopting the regenerated files, `pytest` gave 120 passed.
+
+## v2.2 (2026-12-02)
+
+### Environment check
+```bash
+pip install -r requirements-lock.txt          # Python 3.11 (3.11.9 used)
+python scripts/check_environment.py           # packages vs lock + every model loads safely; exit code 0 = OK
+```
+* **Models are version-checked.** Each `models/*.joblib` has a `.env.json` with library versions and SHA-256.
+* **Loading refuses** a different Python major.minor, numpy major, pandas major, scikit-learn major.minor or joblib major, with a message naming the difference.
+* **Override:** `PRAMANA_ALLOW_ENV_MISMATCH=1` downgrades only the version check to a warning, never the checksum check.
+
+### v2.2 stages (`python run_all.py --from 19`)
+
+| Stage | Script | Output | Time (Linux, 1 CPU) |
+|---|---|---|---|
+| 19 | `19_v22_panel.py` | `data/processed/panel_v22_dev_1997_2017.csv.gz` | ~1.5 min |
+| 20 | `20_v22_predictors.py` | `reports/tables/v22/predictor_*` | ~15 min |
+| 21 | `21_v22_intervals.py` | `reports/tables/v22/interval_*`, `m6h_oof.csv.gz` | ~1 min |
+| 22 | `22_v22_oof_tables.py` | `reports/tables/v22/oof_*.csv.gz` | ~10 min |
+| 23 | `23_v22_verifiers.py` | `reports/tables/v22/risk_*`, `verifier_*`, `engine_*`, `eval_*` | ~3 min |
+| 24 | `24_v22_sensitivity.py` | `reports/tables/v22/sensitivity_rules.csv` | ~15 min |
+| 25 | built-in check | Refits the frozen system and compares it **by behaviour** with `models/pramana_v22.joblib` | ~1 min |
+| 26 | built-in check | Re-runs `26_v22_final_test.py` (which first verifies all 58 SHA-256 in `FREEZE_v22.json`) and compares with the committed `reports/tables/v22_final/` | ~3 min |
+
+**About stage 25.** Pickle bytes are not reproducible across processes: Python randomises string hashing, which changes the order of pickled sets. Stage 25 therefore compares predictions, intervals, risks and decisions on 1,065 records. In the working copy all differences were 0, and `engine_v22.yaml` was byte-identical.
+
+**Stages 26–28**
+* **Stage 26** needs `data/external/raw/crop-wise-area-production-yield.csv` (56 MB, gitignored). Fetch it with `python scripts/12a_extract_external.py --download`; its SHA-256 is checked.
+* **Figures and benchmark:** `python scripts/28_v22_figures.py` and `python scripts/27_runtime_benchmark.py`.
+
+### Freeze protocol
+* `FREEZE_v22.json` was written at 23:00:43 UTC on 2026-12-01 and committed under tag `v2.2-freeze` before 2018–2022 data were extracted.
+* The final test was run once. Its output is committed unchanged under tag `v2.2-final-test`.
+* Changing any frozen file makes `26_v22_final_test.py` refuse to run.

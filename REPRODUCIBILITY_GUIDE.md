@@ -89,7 +89,7 @@ The stage list is in `run_all.py`.
 
 ## Clean-clone verification (2026-12-02)
 
-`git clone` of commit 44b7b4b into an empty folder, then `python run_all.py` (Python 3.11.9, `requirements-lock.txt`, Linux): **22 stages finished in 43.1 min**.
+`git clone` of commit bba27b0 (later commits change only documentation, YAML comments and the README/test-report writers) into an empty folder, then `python run_all.py` (Python 3.11.9, `requirements-lock.txt`, Linux): **22 stages finished in 43.1 min**.
 
 | Output | Result |
 |---|---|

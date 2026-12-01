@@ -102,7 +102,7 @@ def results_block(T: Tables) -> str:
     acc = T.pq.loc["Enhanced model + PRAMANA, ACCEPTED only"]
     allp = T.pq.loc["Enhanced model (PRAMANA inputs)"]
     flg = T.pq.loc["Enhanced model + PRAMANA, FLAGGED only"]
-    L = [BEGIN, "", "## Results (test years 2012–2014)", "",
+    L = [BEGIN, "", "## v1 results (test years 2012–2014, kept for comparison; v2 results above)", "",
          "Generated from `reports/tables/` by `pramana/evaluation/summary.py` on every run; the full tables are in "
          "`reports/RESULTS.md`, figures in `reports/figures/`, and the checkpoint table in `reports/CHECKPOINTS.md`.", ""]
     if ta > tf:

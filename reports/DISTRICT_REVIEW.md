@@ -11,17 +11,17 @@ A state yield is only the sum of its districts. For every flagged prediction, th
 * **Was the figure measured at all?** The same yield repeated to the second decimal year after year, or one figure for every district, is an office estimate, not a harvest.
 * **Did the districts move together?** When most of the area falls in the same season, it is a real drought; when it rises together, a real good year.
 
-## What the 54 flagged predictions turned out to be
+## What the 50 flagged predictions turned out to be
 
-Of the 443 real test predictions, PRAMANA flagged 54; 18 of them (33%) were in fact more than 30% off the reported yield.
+Of the 443 real test predictions, PRAMANA flagged 50; 17 of them (34%) were in fact more than 30% off the reported yield.
 
 | District reading | Flagged | Prediction reliable (≤15% off) | Borderline | Unreliable (>30% off) |
 |---|---:|---:|---:|---:|
-| consistent record | 36 | 12 | 13 | 11 |
+| consistent record | 32 | 9 | 13 | 10 |
 | real season event | 5 | 1 | 1 | 3 |
 | record problem | 13 | 5 | 4 | 4 |
 
-* **36 consistent records** – the districts look ordinary, so any gap is the model's. 11 of these predictions were indeed more than 30% off (correct flags); 12 were within 15% (wrong flags).
+* **32 consistent records** – the districts look ordinary, so any gap is the model's. 10 of these predictions were indeed more than 30% off (correct flags); 9 were within 15% (wrong flags).
 * **5 real season events** – the districts moved together, so the season really was unusual and the model under- or over-reacted.
 * **13 record problems** – the official figure itself is doubtful. Here the flag does a second job: it points at a statistic that should be checked before anyone trusts either the model or the record.
 
@@ -55,9 +55,9 @@ Across all decisions, not only flags:
 
 | decision   |   consistent record |   real season event |   record problem |
 |:-----------|--------------------:|--------------------:|-----------------:|
-| ACCEPT     |                 275 |                  60 |               52 |
+| ACCEPT     |                 279 |                  60 |               52 |
 | REVIEW     |                   1 |                   1 |                0 |
-| FLAG       |                  36 |                   5 |               13 |
+| FLAG       |                  32 |                   5 |               13 |
 
 ## PRAMANA as an auditor of published figures
 
@@ -65,15 +65,15 @@ Every published 2012–2014 state figure was given to PRAMANA as the yield to ve
 
 | record_category   |   ACCEPT |   REVIEW |   FLAG |   not accepted % |
 |:------------------|---------:|---------:|-------:|-----------------:|
-| consistent record |      270 |        1 |     41 |             13.5 |
+| consistent record |      273 |        1 |     38 |             12.5 |
 | real season event |       41 |        3 |     22 |             37.9 |
 | record problem    |       44 |        1 |     20 |             32.3 |
 
-PRAMANA withholds acceptance from 32% of the records the district check finds doubtful, against 13% of the sound ones. It is a useful first screen for statistics offices, not a replacement for the district check.
+PRAMANA withholds acceptance from 32% of the records the district check finds doubtful, against 12% of the sound ones. It is a useful first screen for statistics offices, not a replacement for the district check.
 
 ## What changed in PRAMANA because of this review
 
-1. **District expectation, used twice.** The yield model takes the bottom-up district expectation (each district's recent level and trend, weighted by its latest area share, earlier years only) as an input, and the Historical agent checks every prediction against it. On the test years, with against without the agent's district check: real unreliable predictions flagged 27.2% vs 22.4% at the same false-flag budget, AUROC on real cases 60.3% vs 61.0%.
+1. **District expectation, used twice.** The yield model takes the bottom-up district expectation (each district's recent level and trend, weighted by its latest area share, earlier years only) as an input, and the Historical agent checks every prediction against it. On the test years, with against without the agent's district check: real unreliable predictions flagged 26.5% vs 21.8% at the same false-flag budget, AUROC on real cases 60.6% vs 61.3%.
 2. **Record quality labels** on every state record (`record_category`, `record_issue` in the dataset), so every result can be reported on trustworthy records separately (RESULTS.md, section 1).
 3. **Not adopted:** training only on trustworthy records. On the calibration years it left the model's error unchanged and made PRAMANA's ranking worse, because dropping records also drops history the agents need.
 

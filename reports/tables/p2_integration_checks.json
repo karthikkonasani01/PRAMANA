@@ -3,6 +3,7 @@
  "records": 2996,
  "duplicate_keys": 0,
  "missing_by_column": {
+  "sd_log": 777,
   "record_issue": 2521
  },
  "season_alignment_check": {

@@ -13,7 +13,7 @@ without Historical agent,drought_bumper,100.0
 without Historical agent,impossible_soil,100.0
 without Historical agent,impossible_weather,100.0
 without Historical agent,season_mismatch,92.0
-without Historical agent,unit_error_div10,30.0
+without Historical agent,unit_error_div10,26.0
 without Historical agent,unit_error_x10,94.0
 without Crop Requirement agent,above_ceiling,100.0
 without Crop Requirement agent,crop_climate,100.0

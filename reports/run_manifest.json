@@ -1,6 +1,6 @@
 {
- "written_utc": "2026-12-01T20:25:55+00:00",
- "git_commit": "c655323a22e1f47e13f730460aa8cc2075fcba24",
+ "written_utc": "2026-12-01T20:48:58+00:00",
+ "git_commit": "bba27b0b9d126fb9ab28cc4d3d6a81e5f8f27fdc",
  "python": "3.11.9",
  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
  "packages": {
@@ -40,7 +40,7 @@
  },
  "raw_data_checksums": "reports/DATASET_MANIFEST.csv",
  "file_sha256": {
-  "configs/crop_requirements.yaml": "adce1195b0312b69e16a99e9bebb25b70344ea0ced4e050651830c5c8a1d2b89",
+  "configs/crop_requirements.yaml": "397137970a492de48ad68b8d05cfea8c5e0633523081523fab5bd077cf1fe58b",
   "configs/engine.yaml": "82e96602656ba6e47c6e09b237ba3b46c3c41b33e8760dbbb4d32fa0b3e0b89e",
   "configs/states.yaml": "9032af763535edbe4f9b67b8392a1fe43e5353bc77ea65d02a5736e791fd2e88",
   "data/benchmark/independent_benchmark.csv": "522dafb15e22b78b02c55b041ca8f26293a064f3d3ca3b2bc1cddfb4ecbd9b56",
@@ -49,11 +49,11 @@
   "models/engine_calibrated.yaml": "85d177c1e92d373bb72821e8415bb0e41df25d04dec5ee7882b9af7b030fc7e6",
   "models/engine_v2.yaml": "9cc24cae20f84b02ebee17377035e2dcd1c08119caa512f6ed7baa646621a7c3",
   "models/fusion_v2.joblib": "9c298d589a2158eb513cb52191144518a2acab2cb0c04f1df14fca0f712fa4a1",
-  "models/pramana.joblib": "236feaf82a7684c5e6eff015df5eb40e93faf636832dc44b09bac6e8f4226794",
-  "models/pramana_baseline.joblib": "66b4588f855bd5b114c102dde35e7d9ae7c1ca1c21f4a4dada4605fba54563ae",
-  "models/pramana_enhanced.joblib": "a16b473553b2a1d3cbc7b82541350fbfb2521b306d192d27d1fea0b0b21fc098",
-  "models/pramana_m6_residual.joblib": "adfa0e249e0898b3bf855d8d7272e89d6886957af97f5544a44922cfe172d849",
-  "models/pramana_v2.joblib": "6596c86275bff08aa20280cd400269d94c30a13434efa313f03f2462fecc3510",
+  "models/pramana.joblib": "9b76e1b3e683cff9c62c831dabd9723fdfaee6dc02c9362ed298d9c89c10d1b3",
+  "models/pramana_baseline.joblib": "b6bc4dc0faca7e9332f53851e56de1d2fac32d73387d56dd23be5d1c74765988",
+  "models/pramana_enhanced.joblib": "849eef26b59e0cd9f7f3eea1ff4f6644a25e1c4cedcd6642856643e2af6babb4",
+  "models/pramana_m6_residual.joblib": "8080fbf2e4fec16e660be35ecd8e335782ace89612b85e5e0ccc678150a905b9",
+  "models/pramana_v2.joblib": "9a107f9455c6f4999e1127a07e84452467ea4b4af844f4748eabb28a2e5160f6",
   "models/risk_model_v2.joblib": "839c69f796fcf6dc65efe1c3c2a509e435394d3c55f6c8d710a07d1140819e04",
   "models/verifier_bundle_v2.joblib": "fd0f50820113350a65b522948185450c3b9034ed20bdcef0a85228a749e11721"
  },

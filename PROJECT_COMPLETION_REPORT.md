@@ -57,7 +57,7 @@
 | Meaningful ACCEPT / REVIEW / FLAG | Met (REVIEW 25.2% on untouched data) |
 | Independent evaluation beyond self-generated rule violations | Met (untouched years, external typology, FAOSTAT bound). No expert review. |
 | Missing-data and geographic evaluation | Met |
-| Reproducible results | Met on Linux with the locked versions. **A clean-clone `run_all.py` run is recorded in `DEVELOPMENT_LOG.md`.** Windows pending. |
+| Reproducible results | Met on Linux with the locked versions. **Clean-clone `run_all.py` (43 min): all v2 tables identical to ≤ 5e-14** (`REPRODUCIBILITY_GUIDE.md`). Windows pending. |
 | Working end-to-end application | Met (browser E2E) |
 | Mandatory tests pass | Met: 120 / 120 on Linux; Windows pending |
 | Verified references, honest limitations | Met |

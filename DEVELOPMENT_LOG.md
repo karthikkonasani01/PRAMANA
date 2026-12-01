@@ -112,3 +112,7 @@ The raw quantile interval, before conformal calibration, covers only 63.2% (not 
 ## Phase 11–12 — Documentation and acceptance audit (2026-12-02)
 
 **Added:** README v2.1 introduction with a generated results block (`<!-- V2 -->` markers, filled by `scripts/13_write_reports.py`), `FINAL_PROJECT_REPORT.md`, `PROJECT_COMPLETION_REPORT.md`. Weighted completion 75.25% → 88.75%. Verdict: **RESEARCH VALIDATED** (not PAPER READY: manuscript unwritten, NASA/SoilGrids unverified, Windows run pending).
+
+## Clean-clone reproduction (2026-12-02)
+
+A fresh clone of 44b7b4b was run with `run_all.py` (22 stages, 43.1 min). All 71 v2 tables, `engine_v2.yaml` and `KEY_NUMBERS.json` were identical to ≤ 5e-14. The v1 stage tables changed from the 2026-11-28 Windows originals: v2 agent fixes and library versions caused this, and the originals are archived in `results_archive/`. The regenerated outputs were adopted; pytest gave 120 passed. Details are in `REPRODUCIBILITY_GUIDE.md`.

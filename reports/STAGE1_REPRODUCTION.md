@@ -67,7 +67,7 @@ Within-crop R² is in the CSV; it is not shown here because each crop's yield va
 | YGBR    | kfold | {'model__learning_rate': 0.5, 'model__max_depth': 4, 'model__n_estimators': 300}  |          99.9991 |
 | YK-NN   | kfold | {'model__n_neighbors': 3}                                                         |          99.0384 |
 | YGBR    | group | {'model__learning_rate': 0.05, 'model__max_depth': 2, 'model__n_estimators': 300} |          98.5675 |
-| YK-NN   | group | {'model__n_neighbors': 7}                                                         |          98.096  |
+| YK-NN   | group | {'model__n_neighbors': 7}                                                         |          98.1029 |
 
 ## Reading the results
 

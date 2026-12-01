@@ -1,16 +1,14 @@
 [
   {
-    "title": "Maize, Uttar Pradesh, Rabi 2012",
-    "actual_yield_t_ha": 3.131,
-    "predicted_t_ha": 2.8367,
+    "title": "Rice, Kerala, Summer 2013",
+    "actual_yield_t_ha": 2.933,
+    "predicted_t_ha": 2.6591,
     "decision": "ACCEPT",
-    "acs": 0.9602,
-    "explanation": "ACCEPT - the prediction is consistent with the independent agronomic evidence. Agronomic consistency score 0.96 (agents 0.97, uncertainty penalty 0.01). Main evidence: Crop Requirement - Annual rainfall 496 mm (ECOCROP optimum from 600 mm); about 32% of this crop is irrigated.",
+    "acs": 0.9529,
+    "explanation": "ACCEPT - the prediction is consistent with the independent agronomic evidence. Agronomic consistency score 0.95 (agents 0.99, uncertainty penalty 0.03). Main evidence: Crop Requirement - Summer is a minor season for Rice.",
     "reasons": [
-      "Crop Requirement - Annual rainfall 496 mm (ECOCROP optimum from 600 mm); about 32% of this crop is irrigated.",
-      "Historical Evidence - Year-to-year spread of this yield series is about 17%.",
-      "Historical Evidence - Predicted 2.84 t/ha vs. expected 3.98 t/ha from the same crop-state-season trend (12 past years); robust z = -2.1.",
-      "Soil - Soil pH 7.2 (optimal 5.0-7.0)."
+      "Crop Requirement - Summer is a minor season for Rice.",
+      "Soil - Soil pH 5.3 (optimal 5.5-7.0)."
     ]
   },
   {

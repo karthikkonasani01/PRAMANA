@@ -86,3 +86,15 @@ The stage list is in `run_all.py`.
 * The benchmark years 2012–2014 were seen during v1 development.
 * NASA POWER and SoilGrids cannot be re-downloaded from the build environment, so their values are reproduced from the shipped files, not from the APIs (`reports/DATASET_AUTHENTICITY_REPORT.md`).
 * The untouched-test extract is committed. Its 56 MB raw source is not; `scripts/12a_extract_external.py --download` fetches it from a pinned GitHub commit and checks its SHA-256.
+
+## Clean-clone verification (2026-12-02)
+
+`git clone` of commit 44b7b4b into an empty folder, then `python run_all.py` (Python 3.11.9, `requirements-lock.txt`, Linux): **22 stages finished in 43.1 min**.
+
+| Output | Result |
+|---|---|
+| All v2 tables (`p2_*`–`p7_*`, 71 tables compared), `models/engine_v2.yaml`, `reports/KEY_NUMBERS.json` | **Identical** (largest relative difference 4.5e-14; only wall-clock `fit_seconds` / timing columns differ) |
+| v1 headline (enhanced model, test R² 92.09%) | Identical |
+| v1 stage tables (`stage1_*`, `stage3_*`, `stage6_*`, `stage7_*`) | **Differ from the 2026-11-28 files**: those were made on Windows with the old library versions and pre-v2 agent code. v2 fixes (established-cultivation rule, partial-annual rainfall flag) change some v1-engine decisions, and the weather+soil comparison model differs by ≤ 0.02 t/ha across library versions. |
+
+The working copy now holds the regenerated outputs. The 2026-11-28 originals are kept unchanged in `results_archive/v1_2026-11-28/`. After adopting the regenerated files, `pytest` gave 120 passed.

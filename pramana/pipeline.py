@@ -19,6 +19,7 @@ from pramana.agents.base import CRITICAL, WARNING, is_missing
 from pramana.data.district import load_district
 from pramana.data.integrate import season_window
 from pramana.engine import AGENTS, EngineSettings, VerificationEngine
+from pramana.engine.v2 import RISK_INPUTS
 from pramana.models.yield_model import make_yield_model
 
 CASE_FIELDS = ["crop", "state", "season", "window", "year", "rain_season_mm", "rain_annual_mm", "rain_normal_mm",
@@ -29,8 +30,12 @@ CASE_FIELDS = ["crop", "state", "season", "window", "year", "rain_season_mm", "r
 
 
 class Pramana:
-    def __init__(self, feature_set: str = "enhanced", engine_settings: EngineSettings | None = None, model_params=None):
+    def __init__(self, feature_set: str = "enhanced", engine_settings: EngineSettings | None = None, model_params=None,
+                 v2_agents: bool | None = None):
         self.feature_set = feature_set
+        # v2 agent behaviour (established-cultivation demotion of the ECOCROP temperature veto); on by default
+        # with the v2 predictor, off for the v1 configuration so v1 results stay reproducible
+        self.v2_agents = (feature_set == "residual") if v2_agents is None else v2_agents
         self.model_params = model_params or {}
         self.engine = VerificationEngine(engine_settings)
 
@@ -47,6 +52,7 @@ class Pramana:
             "weather": WeatherAgent().fit(train),
             "soil": SoilAgent().fit(train),
         }
+        self.agents["crop_requirement"].demote_when_established = getattr(self, "v2_agents", False)
         self.reference_ = data.copy()     # for filling missing inputs in the API
         return self
 
@@ -113,6 +119,10 @@ class Pramana:
             row["hist_expected"] = reps["historical"].extras.get("expected_yield_t_ha", np.nan)
             hx = reps["historical"].extras
             row["weather_effect_pct"] = hx.get("weather_effect_pct", 0.0)
+            row["weather_stress"] = reps["weather"].extras.get("stress_index", np.nan) if "weather" in reps else np.nan
+            for c in RISK_INPUTS:                    # raw evidence for the v2 risk model (engine/v2.py)
+                v = case.get(c)
+                row[f"in_{c}"] = v if isinstance(v, str) else (np.nan if is_missing(v) else float(v))
             row["s_historical_raw"] = row["s_historical"] if row["c_historical"] == 0 else hx.get("score_without_reconciliation", row["s_historical"])
             row["warn_historical_raw"] = bool(hx.get("warning_without_reconciliation", row["warn_historical"]))
             rows.append(row)

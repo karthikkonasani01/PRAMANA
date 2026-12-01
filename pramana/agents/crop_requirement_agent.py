@@ -40,6 +40,9 @@ class CropRequirementAgent(Agent):
         self.dist_ = {c: np.sort(g["yield_t_ha"].to_numpy()) for c, g in history.groupby("crop")}
         return self
 
+    ESTABLISHED_MIN_RECORDS = 3      # earlier reported records (within 5 years) that make a crop-state-season "established"
+    demote_when_established = False  # v1 behaviour; the v2 pipeline sets True (DEVELOPMENT_LOG Phase 4)
+
     def _percentile(self, crop: str, y: float) -> float:
         d = self.dist_.get(crop)
         if d is None or len(d) == 0:
@@ -75,7 +78,16 @@ class CropRequirementAgent(Agent):
         t = case.get("t2m")
         if not is_missing(t):
             s = trapezoid(t, eco["TMIN"], eco["TOPMN"], eco["TOPMX"], eco["TMAX"])
-            if t > eco["TMAX"] + 3 or t < eco["TMIN"] - 3:
+            established = (getattr(self, "demote_when_established", False)
+                           and not is_missing(case.get("n_prev")) and case.get("n_prev", 0) >= self.ESTABLISHED_MIN_RECORDS)
+            if (t > eco["TMAX"] + 3 or t < eco["TMIN"] - 3) and established:
+                # v2: the crop has been grown and reported in this state and season in recent years, so the
+                # season-window temperature cannot mean "impossible"; most often the APY season label and the
+                # weather window disagree (e.g. Odisha 'Summer' wheat). Reported as a WARNING, not a veto.
+                sev = WARNING; flags.append("OUTSIDE_CROP_TEMPERATURE_LIMITS_ESTABLISHED")
+                msg = (f"Season-window mean temperature {t:.1f} C is outside {crop}'s ECOCROP limits, but the crop has "
+                       f"been reported here in {int(case['n_prev'])} recent seasons - the season window may not match.")
+            elif t > eco["TMAX"] + 3 or t < eco["TMIN"] - 3:
                 sev = CRITICAL; flags.append("OUTSIDE_CROP_TEMPERATURE_LIMITS")
                 msg = f"Season mean temperature {t:.1f} C is far outside the range {crop} can grow in."
             else:

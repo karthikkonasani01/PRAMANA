@@ -123,6 +123,9 @@ def load_imd_state() -> tuple[pd.DataFrame, pd.DataFrame]:
         if sub.empty:
             continue
         agg = sub.groupby("YEAR")[["KH", "RB", "SM", "AN"]].mean().reset_index()
+        # v2: 1 if a sub-division's annual total is missing (a missing month), so the state annual mean covers
+        # fewer sub-divisions than the season totals (e.g. Karnataka 2012: Coastal Karnataka lacks January)
+        agg["AN_partial"] = sub.groupby("YEAR")["AN"].apply(lambda x: float(x.isna().any())).to_numpy()
         agg["state"] = state
         rows.append(agg)
     state_year = pd.concat(rows, ignore_index=True).rename(columns={"YEAR": "year"})
@@ -198,7 +201,8 @@ def build(save: bool = True) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     # IMD rainfall aligned to the season window
     imd_long = imd.melt(id_vars=["state", "year"], value_vars=["KH", "RB", "SM", "AN"], var_name="window", value_name="rain_season_mm")
     df = df.merge(imd_long, on=["state", "year", "window"], how="left")
-    df = df.merge(imd[["state", "year", "AN"]].rename(columns={"AN": "rain_annual_mm"}), on=["state", "year"], how="left")
+    df = df.merge(imd[["state", "year", "AN", "AN_partial"]].rename(columns={"AN": "rain_annual_mm", "AN_partial": "rain_annual_partial"}),
+                  on=["state", "year"], how="left")
     norm_long = []
     for w in ["KH", "RB", "SM", "AN"]:
         t = normals[["state", f"{w}_mean", f"{w}_std"]].rename(columns={f"{w}_mean": "rain_normal_mm", f"{w}_std": "rain_normal_sd"})
@@ -229,7 +233,7 @@ def build(save: bool = True) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
         "states": int(df["state"].nunique()),
     })
     cols = ["state", "crop", "season", "window", "year", "split", "yield_t_ha", "area_ha", "production_t", "n_districts",
-            "rain_season_mm", "rain_annual_mm", "rain_normal_mm", "rain_normal_sd", "rain_dep_pct",
+            "rain_season_mm", "rain_annual_mm", "rain_annual_partial", "rain_normal_mm", "rain_normal_sd", "rain_dep_pct",
             "t2m", "tmax", "tmin_winter", "rh", "srad", "gwr", "nasa_prec_season", "t2m_annual",
             "soil_ph", "soil_oc_pct", "soil_n_g_kg", "soil_clay_pct", "soil_sand_pct", "soil_cec", "soil_points",
             "pesticides_national_t"]

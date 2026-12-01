@@ -79,7 +79,8 @@ class WeatherAgent(Agent):
         if not any(is_missing(v) for v in (tn, tx)) and tn > tx:
             bad.append(f"minimum temperature {tn:.1f} C above maximum {tx:.1f} C")
         rs, ra = case.get("rain_season_mm"), case.get("rain_annual_mm")
-        if not any(is_missing(v) for v in (rs, ra)) and case.get("window") != "RB" and rs > 1.05 * ra + 10:
+        partial = not is_missing(case.get("rain_annual_partial")) and case.get("rain_annual_partial") == 1
+        if not any(is_missing(v) for v in (rs, ra)) and case.get("window") != "RB" and not partial and rs > 1.05 * ra + 10:
             bad.append(f"season rainfall {rs:.0f} mm exceeds annual {ra:.0f} mm")
         if bad:
             flags.append("IMPOSSIBLE_WEATHER_INPUT")

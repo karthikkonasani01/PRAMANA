@@ -103,10 +103,11 @@ def raw_features(t: pd.DataFrame, fill: dict | None = None) -> pd.DataFrame:
 class EvidenceRiskModel:
     """V7 - one regularised logistic regression P(unreliable) on the raw evidence (no agent structure)."""
     C: float = 1.0
+    exclude: tuple = ()          # raw features left out (ablations)
 
     def fit(self, t: pd.DataFrame, y: np.ndarray) -> "EvidenceRiskModel":
         from sklearn.preprocessing import OneHotEncoder
-        X = raw_features(t)
+        X = raw_features(t).drop(columns=list(self.exclude))
         self.fill_ = X.median().to_dict()
         X = X.fillna(self.fill_)
         self.enc_ = OneHotEncoder(handle_unknown="ignore", sparse_output=False).fit(t[["in_crop"]].astype(str))
@@ -117,7 +118,7 @@ class EvidenceRiskModel:
         return self
 
     def predict_risk(self, t: pd.DataFrame) -> np.ndarray:
-        X = raw_features(t, self.fill_)
+        X = raw_features(t).drop(columns=list(getattr(self, "exclude", ()))).fillna(self.fill_)
         Z = np.hstack([X.to_numpy(), self.enc_.transform(t[["in_crop"]].astype(str))])
         return self.lr_.predict_proba(self.scaler_.transform(Z))[:, 1]
 

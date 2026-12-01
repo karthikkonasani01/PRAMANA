@@ -4,6 +4,7 @@ min_hist_confidence: 0.3
 require_seen_combination: true
 critical_veto: true
 corroboration_rule: false
+claim_gate: 'G1: historical WARNING blocks ACCEPT (-> REVIEW)'
 active_agents:
 - historical
 - crop_requirement
@@ -50,6 +51,5 @@ threshold_bootstrap_p5_p95:
   - 0.1119
   - 0.1447
   share_bootstrap_with_feasible_accept: 1.0
-claim_gate: 'G1: historical WARNING blocks ACCEPT (-> REVIEW)'
 claim_gate_note: 'v2.1: selected on OOF 2004-2011 (scripts/09b); need discovered on
   the benchmark (category C)'

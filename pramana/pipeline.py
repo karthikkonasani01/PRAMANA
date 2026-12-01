@@ -26,7 +26,7 @@ CASE_FIELDS = ["crop", "state", "season", "window", "year", "rain_season_mm", "r
                "rain_normal_sd", "rain_dep_pct", "t2m", "tmax", "tmin_winter", "rh", "srad", "gwr", "nasa_prec_season",
                "t2m_annual", "soil_ph", "soil_oc_pct", "soil_n_g_kg", "soil_clay_pct", "soil_sand_pct", "soil_cec",
                "pesticides_national_t", "lag1_log", "mean3_log", "n_prev", "district_log", "lag1_log_missing",
-               "mean3_log_missing", "district_log_missing", "trend_log", "sd_log"]
+               "mean3_log_missing", "district_log_missing", "trend_log", "sd_log", "rain_annual_partial"]
 
 
 class Pramana:

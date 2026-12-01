@@ -11,6 +11,7 @@ production_t,float64,t,Sum of district production,APY,reported official statisti
 n_districts,int64,count,Districts reporting the crop-season in that year,APY,derived,0,1,75,69
 rain_season_mm,float64,mm,"IMD rainfall summed over the season window, mean of the state's sub-divisions",IMD,gauge-based observation,0,0.0,3697.3,1187
 rain_annual_mm,float64,mm,IMD calendar-year rainfall (base-paper style input),IMD,gauge-based observation,0,188.85000000000002,3825.2,427
+rain_annual_partial,float64,0/1,"1 if a sub-division's annual total is missing, so rain_annual_mm averages fewer sub-divisions than the season totals",IMD,derived flag,0,0.0,1.0,2
 rain_normal_mm,float64,mm,Mean window rainfall 1961-2010 (IMD LPA period),IMD,climatological normal,0,6.011000000000001,2839.3940000000002,84
 rain_normal_sd,float64,mm,SD of window rainfall 1961-2010,IMD,climatological statistic,0,13.122636969009246,690.3868557397592,84
 rain_dep_pct,float64,%,100 x (rain_season / rain_normal - 1),IMD,derived,0,-100.0,358.28356935676504,1201
@@ -33,10 +34,12 @@ pesticides_national_t,float64,t active ingredient,NATIONAL pesticide use of year
 lag1_log,float64,log t/ha,Log yield of the latest earlier year (<= 3 years back); fallback mean3 -> training crop mean,APY,derived (earlier years only),0,-2.0332030954520977,3.7424920399186465,2657
 mean3_log,float64,log t/ha,Mean log yield of the last 3 earlier records (within 5 years); fallback training crop mean,APY,derived (earlier years only),0,-1.5442406789215184,3.694486555849179,2686
 n_prev,int64,count,Earlier records within 5 years,APY,derived,0,0,5,6
-district_log,float64,log t/ha,Bottom-up expectation from district trends and last year's area shares (years < Y),APY district,derived (earlier years only),0,-1.5442406789215184,3.718556393684357,2693
+district_log,float64,log t/ha,Bottom-up expectation from district trends and last year's area shares (years < Y),APY district,derived (earlier years only),0,-1.5442406789215184,3.718556393684356,2693
 lag1_log_missing,float64,0/1,1 if lag1 used a fallback,,flag,0,0.0,1.0,2
 mean3_log_missing,float64,0/1,1 if mean3 used a fallback,,flag,0,0.0,1.0,2
 district_log_missing,float64,0/1,1 if district expectation used a fallback,,flag,0,0.0,1.0,2
+trend_log,float64,log t/ha,"Theil-Sen extrapolation of the last <= 8 earlier log yields (>= 5 points), else mean3 (v2)",APY,derived (earlier years only),0,-1.7114236741254634,3.7972205198032154,2609
+sd_log,float64,log t/ha,"SD of the last <= 5 earlier log yields (>= 3 points), else empty (v2)",APY,derived (earlier years only),777,0.00012185684608586281,0.9070615093553129,2219
 record_category,str,,consistent record / real season event / record problem,pramana/data/district.py,derived diagnostic,0,,,3
 record_issue,str,text,District-level reason the official state record is doubtful (empty if none),pramana/data/district.py,derived diagnostic,2521,,,322
 record_trusted,bool,bool,False if record_category is 'record problem',pramana/data/district.py,derived diagnostic,0,,,2

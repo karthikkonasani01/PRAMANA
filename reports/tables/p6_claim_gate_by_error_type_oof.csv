@@ -1,0 +1,25 @@
+variant,error_type,accepted_pct,flagged_pct
+v2.0 (no gate),decimal_shift_x0.1,0.0,100.0
+v2.0 (no gate),digit_transposition,12.886597938144329,63.91752577319587
+v2.0 (no gate),per_acre_area_x2.471,9.663865546218489,64.28571428571429
+v2.0 (no gate),per_acre_yield_x0.4047,18.143459915611814,31.645569620253166
+v2.0 (no gate),quintal_as_tonne_x10,0.0,99.581589958159
+v2.0 (no gate),wrong_crop,11.940298507462686,57.46268656716418
+G1: historical WARNING blocks ACCEPT (-> REVIEW),decimal_shift_x0.1,0.0,100.0
+G1: historical WARNING blocks ACCEPT (-> REVIEW),digit_transposition,1.0309278350515463,63.91752577319587
+G1: historical WARNING blocks ACCEPT (-> REVIEW),per_acre_area_x2.471,0.42016806722689076,64.28571428571429
+G1: historical WARNING blocks ACCEPT (-> REVIEW),per_acre_yield_x0.4047,0.0,31.645569620253166
+G1: historical WARNING blocks ACCEPT (-> REVIEW),quintal_as_tonne_x10,0.0,99.581589958159
+G1: historical WARNING blocks ACCEPT (-> REVIEW),wrong_crop,0.7462686567164178,57.46268656716418
+G2: G1 + historical WARNING with risk > tau_accept -> FLAG,decimal_shift_x0.1,0.0,100.0
+G2: G1 + historical WARNING with risk > tau_accept -> FLAG,digit_transposition,1.0309278350515463,84.5360824742268
+G2: G1 + historical WARNING with risk > tau_accept -> FLAG,per_acre_area_x2.471,0.42016806722689076,89.91596638655463
+G2: G1 + historical WARNING with risk > tau_accept -> FLAG,per_acre_yield_x0.4047,0.0,79.74683544303798
+G2: G1 + historical WARNING with risk > tau_accept -> FLAG,quintal_as_tonne_x10,0.0,100.0
+G2: G1 + historical WARNING with risk > tau_accept -> FLAG,wrong_crop,0.7462686567164178,82.83582089552239
+G3: any historical WARNING -> FLAG,decimal_shift_x0.1,0.0,100.0
+G3: any historical WARNING -> FLAG,digit_transposition,1.0309278350515463,96.3917525773196
+G3: any historical WARNING -> FLAG,per_acre_area_x2.471,0.42016806722689076,99.15966386554622
+G3: any historical WARNING -> FLAG,per_acre_yield_x0.4047,0.0,98.31223628691983
+G3: any historical WARNING -> FLAG,quintal_as_tonne_x10,0.0,100.0
+G3: any historical WARNING -> FLAG,wrong_crop,0.7462686567164178,94.02985074626866

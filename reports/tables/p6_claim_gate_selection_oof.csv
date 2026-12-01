@@ -1,0 +1,5 @@
+variant,oof_real_accept_pct,oof_real_review_pct,oof_real_false_rejection_pct,oof_real_unreliable_among_accepted_pct,oof_entry_errors_accepted_pct,oof_entry_errors_flagged_pct,eligible
+v2.0 (no gate),58.23943661971831,30.77464788732394,4.968944099378882,5.804111245465538,8.359375,70.703125,True
+G1: historical WARNING blocks ACCEPT (-> REVIEW),57.46478873239437,31.549295774647888,4.968944099378882,5.759803921568627,0.3125,70.703125,True
+G2: G1 + historical WARNING with risk > tau_accept -> FLAG,57.46478873239437,29.43661971830986,6.418219461697723,5.759803921568627,0.3125,90.234375,False
+G3: any historical WARNING -> FLAG,57.46478873239437,27.95774647887324,8.178053830227745,5.759803921568627,0.3125,98.359375,False

@@ -12,6 +12,7 @@ Part B - statistical reliability (learned on rolling-origin OOF cases, years 200
 
 Decision
     Part A veto                                   -> FLAG
+    (v2.1 claim gate) Historical WARNING          -> never ACCEPT (REVIEW at most)
     risk >= tau_flag                              -> FLAG
     risk <= tau_accept and sufficient evidence    -> ACCEPT
     otherwise                                     -> REVIEW
@@ -132,6 +133,7 @@ class V2Settings:
     require_seen_combination: bool = True
     critical_veto: bool = True
     corroboration_rule: bool = False
+    claim_gate: bool = False          # v2.1: a Historical-agent WARNING blocks ACCEPT (-> REVIEW); scripts/09b
     active_agents: list = field(default_factory=lambda: list(AGENTS))
 
     def to_yaml(self, path, extra: dict | None = None):
@@ -157,11 +159,15 @@ class TwoPartEngine:
         nwarn = sum(t[f"warn_{a}"].fillna(False).astype(bool).to_numpy().astype(int) for a in act)
         dec = np.where(veto, FLAG, np.where(risk >= self.s.tau_flag, FLAG,
                        np.where((risk <= self.s.tau_accept) & sufficient, ACCEPT, REVIEW)))
+        if getattr(self.s, "claim_gate", False) and "historical" in act:
+            hw = t["warn_historical"].fillna(False).astype(bool).to_numpy()
+            dec = np.where((dec == ACCEPT) & hw, REVIEW, dec)
         if self.s.corroboration_rule:
             dec = np.where((dec == ACCEPT) & (nwarn >= 2), REVIEW, dec)
         reason = np.where(veto, "agronomic contradiction (Part A veto)",
                  np.where(risk >= self.s.tau_flag, "high estimated error risk",
                  np.where(dec == ACCEPT, "low estimated error risk, sufficient evidence",
-                 np.where(~sufficient & (risk <= self.s.tau_accept), "insufficient evidence", "intermediate risk"))))
+                 np.where((risk <= self.s.tau_accept) & sufficient, "historical evidence warns (claim gate)",
+                 np.where(~sufficient & (risk <= self.s.tau_accept), "insufficient evidence", "intermediate risk")))))
         return pd.DataFrame({"risk": risk, "veto": veto, "sufficient_evidence": sufficient, "n_warning_agents": nwarn,
                              "decision": dec, "decision_reason": reason}, index=t.index)

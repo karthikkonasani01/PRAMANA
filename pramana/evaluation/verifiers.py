@@ -19,7 +19,8 @@ from pramana.engine.v2 import EvidenceRiskModel, FusionModel, raw_features
 
 NAMES = {"V0": "V0 no verification", "V1": "V1 v1 weighted ACS", "V2": "V2 historical only", "V3": "V3 conformal only",
          "V4": "V4 rules only", "V5": "V5 historical + uncertainty (confidence-aware ACS)", "V6": "V6 learned fusion (logistic)",
-         "V7": "V7 monolithic single verifier (logistic, raw evidence)", "V8": "V8 isolation forest"}
+         "V7": "V7 monolithic single verifier (logistic, raw evidence)", "V8": "V8 isolation forest",
+         "V9": "PRAMANA v2.1 final (V7 + historical claim gate)"}
 AGENT_LIST = ["historical", "crop_requirement", "weather", "soil"]
 
 
@@ -83,6 +84,12 @@ class VerifierBundle:
         if key == "V1":
             sc = v1_engine(active).score_table(t)
             return 1 - sc["acs"].to_numpy(), sc["decision"].to_numpy()
+        if key == "V9":
+            rr, dec = self.decide("V7", t, active)
+            if active is None or "historical" in active:
+                hw = t["warn_historical"].fillna(False).astype(bool).to_numpy()
+                dec = np.where((dec == "ACCEPT") & hw, "REVIEW", dec)
+            return rr, dec
         lo, hi = self.norm[key]
         r = self.risk(key, t)
         rr = r if key in ("V6", "V7") else (r - lo) / (hi - lo + 1e-12)

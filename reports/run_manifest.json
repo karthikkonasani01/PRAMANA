@@ -1,6 +1,6 @@
 {
- "written_utc": "2026-12-01T20:05:41+00:00",
- "git_commit": "6613ce57dccf1fdc3d1461804e25613b0bcec9a9",
+ "written_utc": "2026-12-01T20:25:55+00:00",
+ "git_commit": "c655323a22e1f47e13f730460aa8cc2075fcba24",
  "python": "3.11.9",
  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
  "packages": {
@@ -40,7 +40,7 @@
  },
  "raw_data_checksums": "reports/DATASET_MANIFEST.csv",
  "file_sha256": {
-  "configs/crop_requirements.yaml": "397137970a492de48ad68b8d05cfea8c5e0633523081523fab5bd077cf1fe58b",
+  "configs/crop_requirements.yaml": "adce1195b0312b69e16a99e9bebb25b70344ea0ced4e050651830c5c8a1d2b89",
   "configs/engine.yaml": "82e96602656ba6e47c6e09b237ba3b46c3c41b33e8760dbbb4d32fa0b3e0b89e",
   "configs/states.yaml": "9032af763535edbe4f9b67b8392a1fe43e5353bc77ea65d02a5736e791fd2e88",
   "data/benchmark/independent_benchmark.csv": "522dafb15e22b78b02c55b041ca8f26293a064f3d3ca3b2bc1cddfb4ecbd9b56",

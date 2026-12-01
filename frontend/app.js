@@ -458,7 +458,7 @@ function riskBlock(r) {
   const v = r.v2, risk = v.risk_of_large_error, ta = v.tau_accept, tf = v.tau_flag;
   return `<div class="acs"><span class="v">${fmt(100 * risk, 0)}%</span><span class="muted">${esc(t("risk_label"))}</span></div>
     <div class="riskbar" style="--ta:${ta * 100}%;--tf:${tf * 100}%"><span class="pin" style="left:${Math.min(100, risk * 100)}%"></span>
-      <span class="tick" style="left:${ta * 100}%">ACCEPT ≤ ${fmt(100 * ta, 0)}%</span><span class="tick" style="left:${tf * 100}%">FLAG ≥ ${fmt(100 * tf, 0)}%</span></div>
+      <span class="tick acc" style="left:${ta * 100}%">ACCEPT ≤ ${fmt(100 * ta, 0)}%</span><span class="tick flg" style="left:${tf * 100}%">FLAG ≥ ${fmt(100 * tf, 0)}%</span></div>
     <p class="faint" style="font-size:12px;margin-top:8px">${esc(v.risk_definition)}. ${v.part_a_veto ? "A critical agronomic finding forces FLAG. " : ""}${v.sufficient_evidence ? "" : "Evidence is not sufficient to accept. "}</p>`;
 }
 function provBlock(r) {

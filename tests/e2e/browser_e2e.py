@@ -3,7 +3,7 @@
     uvicorn pramana.api.app:app --port 8765 &
     python tests/e2e/browser_e2e.py --base http://127.0.0.1:8765 [--chrome /usr/bin/google-chrome]
 
-Fills the real form for one ACCEPT, one REVIEW, one FLAG and one claimed-yield FLAG case, checks the decision
+Fills the real form for four cases that together must produce ACCEPT, REVIEW and FLAG, checks the decision
 badge shown on the page against /api/verify, and saves screenshots to reports/screenshots/.
 Not part of the default pytest run (needs a browser and a running server).
 """
@@ -19,10 +19,10 @@ from playwright.sync_api import sync_playwright
 
 OUT = Path(__file__).resolve().parents[2] / "reports" / "screenshots"
 CASES = [
-    ("accept", {"state": "Arunachal Pradesh", "crop": "Rice", "season": "Kharif", "year": 2013}),
-    ("review", {"state": "Karnataka", "crop": "Sweet potato", "season": "Whole Year", "year": 2013}),
-    ("flag", {"state": "Jammu and Kashmir", "crop": "Potato", "season": "Kharif", "year": 2014}),
-    ("claim_flag", {"state": "Punjab", "crop": "Wheat", "season": "Rabi", "year": 2013, "candidate_yield": 45.0}),
+    ("arunachal_rice_2013", {"state": "Arunachal Pradesh", "crop": "Rice", "season": "Kharif", "year": 2013}),
+    ("karnataka_sweet_potato_2013", {"state": "Karnataka", "crop": "Sweet potato", "season": "Whole Year", "year": 2013}),
+    ("jk_potato_kharif_2014", {"state": "Jammu and Kashmir", "crop": "Potato", "season": "Kharif", "year": 2014}),
+    ("punjab_wheat_claim_45", {"state": "Punjab", "crop": "Wheat", "season": "Rabi", "year": 2013, "candidate_yield": 45.0}),
 ]
 
 
@@ -81,7 +81,9 @@ def main():
         page.wait_for_timeout(1500)
         page.screenshot(path=str(OUT / "classic_dashboard.png"))
         b.close()
-    summary = {"cases": results, "results_page_v2_panel": v2_panel, "page_errors": errors, "all_pass": bool(ok and v2_panel and not errors)}
+    covered = {r["api_decision"] for r in results}
+    summary = {"cases": results, "decisions_covered": sorted(covered), "results_page_v2_panel": v2_panel, "page_errors": errors,
+               "all_pass": bool(ok and v2_panel and not errors and covered == {"ACCEPT", "REVIEW", "FLAG"})}
     (OUT / "e2e_result.json").write_text(json.dumps(summary, indent=1))
     print(json.dumps(summary, indent=1))
     sys.exit(0 if summary["all_pass"] else 1)

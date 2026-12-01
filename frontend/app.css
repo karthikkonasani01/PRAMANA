@@ -221,5 +221,7 @@ html[lang="kn"] .story h2{line-height:1.3}
   background:linear-gradient(90deg,var(--ok) 0,var(--ok) var(--ta),var(--warn,#d9a441) var(--ta),var(--warn,#d9a441) var(--tf),var(--bad) var(--tf),var(--bad) 100%);opacity:.85}
 .riskbar .pin{position:absolute;top:-5px;width:4px;height:20px;background:var(--ink);border-radius:2px;transform:translateX(-50%)}
 .riskbar .tick{position:absolute;top:14px;font-size:11px;color:var(--ink-3);transform:translateX(-50%);white-space:nowrap}
+.riskbar .tick.acc{transform:translateX(calc(-100% - 4px))}
+.riskbar .tick.flg{transform:translateX(4px)}
 .missing{margin-top:14px;padding:10px 12px;border-left:3px solid var(--warn,#d9a441);background:rgba(217,164,65,.08);font-size:13px}
 .missing ul{margin:6px 0 0 16px;padding:0}

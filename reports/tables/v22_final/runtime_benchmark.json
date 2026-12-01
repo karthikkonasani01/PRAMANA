@@ -1,0 +1,19 @@
+{
+ "platform": "Linux x86_64",
+ "python": "3.11.9",
+ "rss_start_mb": 73.828125,
+ "model_load_s": 1.1901649889996406,
+ "model_file_mb": 7.115818,
+ "single_case_verify_ms": {
+  "n": 60,
+  "median": 52.86232899970855,
+  "p95": 76.02374150014836,
+  "max": 137.6259510007003
+ },
+ "batch": {
+  "records": 209,
+  "seconds": 2.834973676000118,
+  "records_per_second": 73.72202492365976
+ },
+ "rss_peak_mb": 186.25390625
+}

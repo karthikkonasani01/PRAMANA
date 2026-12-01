@@ -134,6 +134,7 @@ class YieldModel:
         """Percentile (0-1) of the record's kNN distance among training records; 1.0 if the
         crop-state-season combination was never seen in training."""
         Z = self.ood_scaler_.transform(df[OOD_NUMERIC].astype(float))
+        Z = np.nan_to_num(Z, nan=0.0)        # v2: a missing input counts as typical (scored on the inputs present)
         d, _ = self.ood_nn_.kneighbors(Z, n_neighbors=self.ood_k_)
         dist = d.mean(axis=1)
         pct = np.searchsorted(self.ood_ref_, dist, side="right") / len(self.ood_ref_)

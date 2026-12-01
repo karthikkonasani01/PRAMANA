@@ -7,3 +7,4 @@ data/raw/*/cache/
 *.refetched.csv
 runs/
 .coverage
+data/external/raw/crop-wise-area-production-yield.csv

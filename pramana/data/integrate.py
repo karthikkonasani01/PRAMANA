@@ -100,10 +100,12 @@ def add_history_features(df: pd.DataFrame, district: pd.DataFrame | None = None)
 
 
 # ----------------------------------------------------------------------------- IMD rainfall
-def load_imd_state() -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Return (state x year rainfall windows, state normals 1961-2010)."""
+def load_imd_state(path=None) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Return (state x year rainfall windows, state normals 1961-2010). `path`: another copy of the IMD
+    sub-divisional file (e.g. the 1901-2017 release used for the untouched 2015-2017 test)."""
     st = C.states_config()
-    r = pd.read_csv(C.IMD_SUBDIV)
+    r = pd.read_csv(path or C.IMD_SUBDIV)
+    r["SUBDIVISION"] = r["SUBDIVISION"].astype(str).str.upper()
     r = r.set_index(["SUBDIVISION", "YEAR"])[MONTHS + ["ANNUAL"]]
     nxt = r.copy()
     nxt.index = pd.MultiIndex.from_arrays([nxt.index.get_level_values(0), nxt.index.get_level_values(1) - 1])

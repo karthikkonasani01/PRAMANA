@@ -155,11 +155,13 @@ class YieldModel:
 
     # ------------------------------------------------------------------ persistence
     def save(self, path):
-        joblib.dump(self, path)
+        from pramana.serialization import save_model
+        save_model(self, path)
 
     @staticmethod
-    def load(path) -> "YieldModel":
-        return joblib.load(path)
+    def load(path, allow_mismatch=None) -> "YieldModel":
+        from pramana.serialization import load_model
+        return load_model(path, allow_mismatch)
 
 
 # ----------------------------------------------------------------------------- v2 predictor (M6)

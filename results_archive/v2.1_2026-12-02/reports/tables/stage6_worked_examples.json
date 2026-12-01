@@ -1,0 +1,68 @@
+[
+  {
+    "title": "Rice, Kerala, Summer 2013",
+    "actual_yield_t_ha": 2.933,
+    "predicted_t_ha": 2.6591,
+    "decision": "ACCEPT",
+    "acs": 0.9529,
+    "explanation": "ACCEPT - the prediction is consistent with the independent agronomic evidence. Agronomic consistency score 0.95 (agents 0.99, uncertainty penalty 0.03). Main evidence: Crop Requirement - Summer is a minor season for Rice.",
+    "reasons": [
+      "Crop Requirement - Summer is a minor season for Rice.",
+      "Soil - Soil pH 5.3 (optimal 5.5-7.0)."
+    ]
+  },
+  {
+    "title": "Wheat, Haryana, Rabi 2012",
+    "actual_yield_t_ha": 4.452,
+    "predicted_t_ha": 5.7642,
+    "decision": "REVIEW",
+    "acs": 0.8358,
+    "explanation": "REVIEW - the evidence is mixed; a person should check this prediction before use. Agronomic consistency score 0.84 (agents 0.86, uncertainty penalty 0.02). Warnings from Historical Evidence and Crop Requirement and Soil (two independent agents) prevent acceptance. Main evidence: Historical Evidence - Predicted 5.76 t/ha vs. expected 4.52 t/ha from the same crop-state-season trend (15 past years); robust z = +4.0.",
+    "reasons": [
+      "Historical Evidence - Predicted 5.76 t/ha vs. expected 4.52 t/ha from the same crop-state-season trend (15 past years); robust z = +4.0.",
+      "Soil - Soil suitability 0.27; predicted yield at the 100th percentile.",
+      "Soil - Soil pH 8.8 (optimal 6.0-7.0).",
+      "Crop Requirement - Predicted 5.76 t/ha vs. the highest plausible state-average 7.0 t/ha."
+    ]
+  },
+  {
+    "title": "Maize, Tamil Nadu, Rabi 2013",
+    "actual_yield_t_ha": 5.002,
+    "predicted_t_ha": 8.4214,
+    "decision": "FLAG",
+    "acs": 0.7228,
+    "explanation": "FLAG - the prediction is inconsistent with the agronomic evidence and should not be trusted. Agronomic consistency score 0.72 (agents 0.88, uncertainty penalty 0.16). Main evidence: Historical Evidence - Year-to-year spread of this yield series is about 76%.",
+    "reasons": [
+      "Historical Evidence - Year-to-year spread of this yield series is about 76%.",
+      "Crop Requirement - Predicted 8.42 t/ha vs. the highest plausible state-average 10.0 t/ha.",
+      "Historical Evidence - Predicted 8.42 t/ha vs. expected 2.44 t/ha from the same crop-state, other seasons trend (14 past years); robust z = +2.2."
+    ]
+  },
+  {
+    "title": "Unit error: Cassava, Andhra Pradesh 2012 reported x10",
+    "predicted_t_ha": 108.7882,
+    "decision": "FLAG",
+    "acs": 0.3645,
+    "explanation": "FLAG - the prediction is inconsistent with the agronomic evidence and should not be trusted. Agronomic consistency score 0.36 (agents 0.59, uncertainty penalty 0.23). Critical finding: Crop Requirement: Predicted 108.79 t/ha vs. the highest plausible state-average 60.0 t/ha.",
+    "reasons": [
+      "Crop Requirement: Predicted 108.79 t/ha vs. the highest plausible state-average 60.0 t/ha.",
+      "Crop Requirement - Predicted 108.79 t/ha vs. the highest plausible state-average 60.0 t/ha.",
+      "Historical Evidence - Predicted 108.79 t/ha vs. expected 8.24 t/ha from the same crop-state, other seasons trend (11 past years); robust z = +10.2.",
+      "Historical Evidence - Year-to-year spread of this yield series is about 29%."
+    ]
+  },
+  {
+    "title": "Season contradiction: Wheat declared in Kharif, Punjab 2013",
+    "predicted_t_ha": 3.9878,
+    "decision": "FLAG",
+    "acs": 0.5297,
+    "explanation": "FLAG - the prediction is inconsistent with the agronomic evidence and should not be trusted. Agronomic consistency score 0.53 (agents 0.66, uncertainty penalty 0.13). Critical finding: Crop Requirement: Season mean temperature 32.4 C is far outside the range Wheat can grow in.",
+    "reasons": [
+      "Crop Requirement: Season mean temperature 32.4 C is far outside the range Wheat can grow in.",
+      "Crop Requirement - Season mean temperature 32.4 C is far outside the range Wheat can grow in.",
+      "Crop Requirement - Conditions suitability 0.14; predicted yield is at the 93th percentile of Wheat yields in India.",
+      "Crop Requirement - Wheat is not normally grown in the Kharif season.",
+      "Soil - Soil pH 7.8 (optimal 6.0-7.0)."
+    ]
+  }
+]

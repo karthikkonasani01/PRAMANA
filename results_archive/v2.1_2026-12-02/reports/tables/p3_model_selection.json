@@ -1,0 +1,26 @@
+{
+ "selected_M6": {
+  "base": "mean3",
+  "learner_name": "ridge_a100",
+  "learner": "ridge",
+  "params": {
+   "alpha": 100.0
+  },
+  "shrink": 0.5,
+  "cv_MALE": 0.15089420638555273,
+  "cv_best_MALE_any": 0.15049045122808405,
+  "n_tied_configs": 4,
+  "rule": "lowest MALE; within 0.5% = tie; simplest family (ridge<gbr<hgb<rf)"
+ },
+ "refit_reproducible": true,
+ "runtime_seconds": 240.39614932899985,
+ "fit_seconds": {
+  "M0 crop mean": 0.0010052979998818046,
+  "M1 persistence": 0.0008802410000043892,
+  "M2 3-year mean": 0.0009616799998184433,
+  "M3 base-paper inputs": 2.835486603999925,
+  "M4 weather+soil (no history)": 11.89779310300014,
+  "M5 enhanced (v1)": 3.2135757329999706,
+  "M6 residual (v2)": 3.4051281090000884
+ }
+}

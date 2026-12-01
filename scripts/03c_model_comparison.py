@@ -28,6 +28,7 @@ import pandas as pd  # noqa: E402
 from sklearn.inspection import permutation_importance  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from pramana.serialization import load_model, save_model  # noqa: E402,F401
 from pramana import config as C  # noqa: E402
 from pramana.models.forecasters import NaiveForecaster, ResidualModel, add_history_stats, metrics, refill_history  # noqa: E402
 from pramana.models.yield_model import YieldModel  # noqa: E402
@@ -168,7 +169,7 @@ def main():
     # ---------------------------------------------------------------- reproducibility
     again = ResidualModel(cfg["base"], cfg["learner"], cfg["params"], cfg["shrink"]).fit(tr)
     repro = bool(np.array_equal(again.predict(te), m6.predict(te)))
-    joblib.dump(m6, C.MODELS_DIR / "pramana_m6_residual.joblib")
+    save_model(m6, C.MODELS_DIR / "pramana_m6_residual.joblib")
 
     # ---------------------------------------------------------------- figures
     fig, axes = plt.subplots(1, 3, figsize=(13, 4.2))

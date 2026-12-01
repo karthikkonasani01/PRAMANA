@@ -1,0 +1,121 @@
+method,contradiction,flagged_pct
+PRAMANA (full),above_ceiling,100.0
+PRAMANA (full),crop_climate,100.0
+PRAMANA (full),drought_bumper,98.0
+PRAMANA (full),impossible_soil,100.0
+PRAMANA (full),impossible_weather,100.0
+PRAMANA (full),season_mismatch,100.0
+PRAMANA (full),unit_error_div10,100.0
+PRAMANA (full),unit_error_x10,100.0
+without Historical agent,above_ceiling,100.0
+without Historical agent,crop_climate,100.0
+without Historical agent,drought_bumper,100.0
+without Historical agent,impossible_soil,100.0
+without Historical agent,impossible_weather,100.0
+without Historical agent,season_mismatch,92.0
+without Historical agent,unit_error_div10,26.0
+without Historical agent,unit_error_x10,94.0
+without Crop Requirement agent,above_ceiling,100.0
+without Crop Requirement agent,crop_climate,100.0
+without Crop Requirement agent,drought_bumper,98.0
+without Crop Requirement agent,impossible_soil,100.0
+without Crop Requirement agent,impossible_weather,100.0
+without Crop Requirement agent,season_mismatch,57.99999999999999
+without Crop Requirement agent,unit_error_div10,100.0
+without Crop Requirement agent,unit_error_x10,100.0
+without Weather agent,above_ceiling,100.0
+without Weather agent,crop_climate,100.0
+without Weather agent,drought_bumper,70.0
+without Weather agent,impossible_soil,100.0
+without Weather agent,impossible_weather,40.0
+without Weather agent,season_mismatch,100.0
+without Weather agent,unit_error_div10,100.0
+without Weather agent,unit_error_x10,100.0
+without Soil agent,above_ceiling,100.0
+without Soil agent,crop_climate,100.0
+without Soil agent,drought_bumper,98.0
+without Soil agent,impossible_soil,12.0
+without Soil agent,impossible_weather,100.0
+without Soil agent,season_mismatch,100.0
+without Soil agent,unit_error_div10,100.0
+without Soil agent,unit_error_x10,100.0
+without uncertainty penalty,above_ceiling,100.0
+without uncertainty penalty,crop_climate,100.0
+without uncertainty penalty,drought_bumper,100.0
+without uncertainty penalty,impossible_soil,100.0
+without uncertainty penalty,impossible_weather,100.0
+without uncertainty penalty,season_mismatch,90.0
+without uncertainty penalty,unit_error_div10,100.0
+without uncertainty penalty,unit_error_x10,100.0
+without critical vetoes,above_ceiling,100.0
+without critical vetoes,crop_climate,100.0
+without critical vetoes,drought_bumper,98.0
+without critical vetoes,impossible_soil,18.0
+without critical vetoes,impossible_weather,100.0
+without critical vetoes,season_mismatch,100.0
+without critical vetoes,unit_error_div10,100.0
+without critical vetoes,unit_error_x10,100.0
+without corroboration rule,above_ceiling,100.0
+without corroboration rule,crop_climate,100.0
+without corroboration rule,drought_bumper,98.0
+without corroboration rule,impossible_soil,100.0
+without corroboration rule,impossible_weather,100.0
+without corroboration rule,season_mismatch,100.0
+without corroboration rule,unit_error_div10,100.0
+without corroboration rule,unit_error_x10,100.0
+without weather-history reconciliation,above_ceiling,100.0
+without weather-history reconciliation,crop_climate,100.0
+without weather-history reconciliation,drought_bumper,98.0
+without weather-history reconciliation,impossible_soil,100.0
+without weather-history reconciliation,impossible_weather,100.0
+without weather-history reconciliation,season_mismatch,100.0
+without weather-history reconciliation,unit_error_div10,100.0
+without weather-history reconciliation,unit_error_x10,100.0
+Uncertainty only (interval width),above_ceiling,6.0
+Uncertainty only (interval width),crop_climate,18.0
+Uncertainty only (interval width),drought_bumper,6.0
+Uncertainty only (interval width),impossible_soil,10.0
+Uncertainty only (interval width),impossible_weather,16.0
+Uncertainty only (interval width),season_mismatch,18.0
+Uncertainty only (interval width),unit_error_div10,10.0
+Uncertainty only (interval width),unit_error_x10,16.0
+Conformal interval only (CQR),above_ceiling,100.0
+Conformal interval only (CQR),crop_climate,18.0
+Conformal interval only (CQR),drought_bumper,96.0
+Conformal interval only (CQR),impossible_soil,10.0
+Conformal interval only (CQR),impossible_weather,16.0
+Conformal interval only (CQR),season_mismatch,18.0
+Conformal interval only (CQR),unit_error_div10,100.0
+Conformal interval only (CQR),unit_error_x10,100.0
+Anomaly detection only (Isolation Forest),above_ceiling,6.0
+Anomaly detection only (Isolation Forest),crop_climate,12.0
+Anomaly detection only (Isolation Forest),drought_bumper,8.0
+Anomaly detection only (Isolation Forest),impossible_soil,6.0
+Anomaly detection only (Isolation Forest),impossible_weather,6.0
+Anomaly detection only (Isolation Forest),season_mismatch,4.0
+Anomaly detection only (Isolation Forest),unit_error_div10,12.0
+Anomaly detection only (Isolation Forest),unit_error_x10,14.000000000000002
+Historical range only,above_ceiling,100.0
+Historical range only,crop_climate,14.000000000000002
+Historical range only,drought_bumper,74.0
+Historical range only,impossible_soil,14.000000000000002
+Historical range only,impossible_weather,18.0
+Historical range only,season_mismatch,26.0
+Historical range only,unit_error_div10,100.0
+Historical range only,unit_error_x10,100.0
+Agronomic rules only (crop requirements),above_ceiling,100.0
+Agronomic rules only (crop requirements),crop_climate,100.0
+Agronomic rules only (crop requirements),drought_bumper,2.0
+Agronomic rules only (crop requirements),impossible_soil,4.0
+Agronomic rules only (crop requirements),impossible_weather,22.0
+Agronomic rules only (crop requirements),season_mismatch,100.0
+Agronomic rules only (crop requirements),unit_error_div10,57.99999999999999
+Agronomic rules only (crop requirements),unit_error_x10,94.0
+without district evidence,above_ceiling,100.0
+without district evidence,crop_climate,100.0
+without district evidence,drought_bumper,98.0
+without district evidence,impossible_soil,100.0
+without district evidence,impossible_weather,100.0
+without district evidence,season_mismatch,100.0
+without district evidence,unit_error_div10,100.0
+without district evidence,unit_error_x10,100.0

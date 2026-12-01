@@ -1,0 +1,6 @@
+fusion features,LOYO_AUROC_pct,LOYO_AURC,features
+all features,78.05383022774328,10.357967380559142,"hist_inconsistency, hist_confidence, hist_deviation, log_rel_width, ood, crop_req_inconsistency, weather_inconsistency, soil_inconsistency, n_warning, weather_stress"
+without crop/weather/soil agents,78.08299875318852,10.279715137986933,"hist_inconsistency, hist_confidence, hist_deviation, log_rel_width, ood, n_warning"
+historical + uncertainty only,78.36610502956887,10.25274794436033,"hist_inconsistency, hist_confidence, hist_deviation, log_rel_width, ood"
+without historical,76.30085904167095,10.566477922590337,"log_rel_width, ood, crop_req_inconsistency, weather_inconsistency, soil_inconsistency, n_warning, weather_stress"
+without uncertainty,71.36279926335175,12.52112051803158,"hist_inconsistency, hist_confidence, hist_deviation, crop_req_inconsistency, weather_inconsistency, soil_inconsistency, n_warning, weather_stress"

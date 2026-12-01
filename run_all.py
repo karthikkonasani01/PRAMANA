@@ -77,7 +77,17 @@ def main():
     ap.add_argument("--from", dest="start", default=None)
     ap.add_argument("--only", nargs="*", default=None)
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--strict-env", action="store_true", help="stop if installed packages differ from requirements-lock.txt")
     a = ap.parse_args()
+    sys.path.insert(0, str(ROOT))
+    from pramana.serialization import check_installed_against_lock
+    diffs = check_installed_against_lock(ROOT / "requirements-lock.txt")
+    if diffs:
+        print("WARNING: environment differs from requirements-lock.txt (results may differ from reports/):")
+        for d in diffs:
+            print("   ", d)
+        if a.strict_env:
+            sys.exit(2)
     ids = [s[0] for s in STAGES]
     if a.smoke:
         todo = [s for s in STAGES if s[0] in ("00", "02", "08")]
@@ -90,7 +100,7 @@ def main():
     t0 = time.time()
     timing = [run(s) for s in todo]
     if a.smoke:
-        rc = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "tests/test_engine_v2.py", "tests/test_leakage_v2.py"], cwd=ROOT).returncode
+        rc = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "tests/test_engine_v2.py", "tests/test_leakage_v2.py", "tests/test_serialization.py"], cwd=ROOT).returncode
         sys.exit(rc)
     total = round(time.time() - t0, 1)
     print(f"\nFinished {len(todo)} stage(s) in {total / 60:.1f} min.")

@@ -1,0 +1,4 @@
+strength,auroc_real_pct,real_unreliable_flagged_pct_at_5pct_FR,contradictions_flagged_pct,historical_warnings_on_reliable_pct
+0.0,66.39775668679897,26.31578947368421,100.0,5.949656750572083
+0.5,66.0504745470233,25.0,100.0,5.949656750572083
+1.0,65.71613459879207,25.0,100.0,5.949656750572083

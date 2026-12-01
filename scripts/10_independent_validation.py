@@ -23,6 +23,7 @@ import pandas as pd  # noqa: E402
 from sklearn.metrics import roc_auc_score  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from pramana.serialization import load_model, save_model  # noqa: E402,F401
 from pramana import config as C  # noqa: E402
 from pramana.agents import HistoricalEvidenceAgent  # noqa: E402
 from pramana.data.district import load_district  # noqa: E402
@@ -38,7 +39,7 @@ def main():
     d = pd.read_csv(C.INTEGRATED)
     b, rows, cands = load_benchmark(d)
     pr = Pramana.load(C.MODELS_DIR / "pramana_v2.joblib")
-    bundle = joblib.load(C.MODELS_DIR / "verifier_bundle_v2.joblib")
+    bundle = load_model(C.MODELS_DIR / "verifier_bundle_v2.joblib")
 
     tables = {}
     # standard evaluation (all categories except F and G2 special handling)

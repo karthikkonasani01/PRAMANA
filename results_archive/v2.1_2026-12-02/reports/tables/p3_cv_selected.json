@@ -1,0 +1,84 @@
+{
+ "selection_metric": "MALE = mean |log(pred) - log(actual)| over all OOF records 2004-2011",
+ "best_M6": {
+  "config": "M6 residual | base=mean3 | rf_leaf30 | shrink=0.75",
+  "base": "mean3",
+  "learner": "rf_leaf30",
+  "shrink": 0.75,
+  "MALE": 0.15049045122808405,
+  "MAPE_pct": 16.00014902547469,
+  "R2_pct": 91.25539953521276
+ },
+ "best_blend": {
+  "config": "blend | base=mean3 | w_M5=0.25",
+  "MALE": 0.15371227005011326,
+  "MAPE_pct": 15.803010221441074
+ },
+ "reference": [
+  {
+   "config": "naive_mean3",
+   "MALE": 0.15817627518120037,
+   "MAPE_pct": 16.184389058730954,
+   "R2_pct": 91.156972328326
+  },
+  {
+   "config": "naive_persistence",
+   "MALE": 0.16366022458372245,
+   "MAPE_pct": 16.90865838261803,
+   "R2_pct": 90.27106696540851
+  },
+  {
+   "config": "naive_trend",
+   "MALE": 0.16387237703820104,
+   "MAPE_pct": 17.236291084986007,
+   "R2_pct": 90.27341855087857
+  },
+  {
+   "config": "M5_enhanced",
+   "MALE": 0.1647375483275011,
+   "MAPE_pct": 17.125229445012963,
+   "R2_pct": 89.5444804083052
+  },
+  {
+   "config": "M4_weather_soil",
+   "MALE": 0.19281001388939364,
+   "MAPE_pct": 19.936474333736147,
+   "R2_pct": 89.19147912970679
+  },
+  {
+   "config": "M3_base_paper_inputs",
+   "MALE": 0.33008661273900014,
+   "MAPE_pct": 34.33520726165577,
+   "R2_pct": 73.02740741605955
+  },
+  {
+   "config": "naive_crop_mean",
+   "MALE": 0.39730840670061973,
+   "MAPE_pct": 39.983473861668735,
+   "R2_pct": 54.03308448975073
+  }
+ ],
+ "fit_seconds_mean": {
+  "M3_base_paper_inputs": 2.5140148201249843,
+  "M4_weather_soil": 9.701244574374982,
+  "M5_enhanced": 15.56045178825002,
+  "res_ridge_a1": 0.8878467107083168,
+  "res_ridge_a10": 0.881164833458314,
+  "res_ridge_a100": 0.8934541975833289,
+  "res_hgb_small": 5.295648562666638,
+  "res_hgb_medium": 2.9713551056250083,
+  "res_gbr_d2": 1.6832826893750148,
+  "res_rf_leaf30": 2.385696278083335
+ },
+ "oof_records": 1420,
+ "years": [
+  2004,
+  2005,
+  2006,
+  2007,
+  2008,
+  2009,
+  2010,
+  2011
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "written_utc": "2026-12-01T20:51:14+00:00",
+ "git_commit": "4c5beb1bbfd9b2e06dce8e82c66eccc5f1bba867",
+ "python": "3.11.9",
+ "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+ "packages": {
+  "numpy": "2.4.6",
+  "pandas": "3.1.1",
+  "scikit-learn": "1.9.1",
+  "scipy": "1.17.1",
+  "fastapi": "0.165.0",
+  "joblib": "1.6.0",
+  "pyyaml": "6.0.4",
+  "matplotlib": "3.11.2"
+ },
+ "seeds": {
+  "models": 42,
+  "benchmark": 2026,
+  "scenarios": [
+   101,
+   202
+  ],
+  "bootstrap": [
+   5,
+   7,
+   11,
+   99,
+   3
+  ],
+  "entry_errors_oof": 404
+ },
+ "splits": {
+  "fixed": {
+   "train": "1997-2009",
+   "calibration": "2010-2011",
+   "test": "2012-2014 (previously seen)"
+  },
+  "rolling_origin_tuning_years": "2004-2011",
+  "untouched": "2015-2017"
+ },
+ "raw_data_checksums": "reports/DATASET_MANIFEST.csv",
+ "file_sha256": {
+  "configs/crop_requirements.yaml": "adce1195b0312b69e16a99e9bebb25b70344ea0ced4e050651830c5c8a1d2b89",
+  "configs/engine.yaml": "82e96602656ba6e47c6e09b237ba3b46c3c41b33e8760dbbb4d32fa0b3e0b89e",
+  "configs/states.yaml": "9032af763535edbe4f9b67b8392a1fe43e5353bc77ea65d02a5736e791fd2e88",
+  "data/benchmark/independent_benchmark.csv": "522dafb15e22b78b02c55b041ca8f26293a064f3d3ca3b2bc1cddfb4ecbd9b56",
+  "data/external/idp_apy_8crops_1997_2017.csv": "84fe246672ad94d92b6211840d401477623f6190e389792a8d2b145672e21989",
+  "data/processed/pramana_state_dataset.csv": "cf32e1c6c3a5406b6b1ba02a453d70d1a55ab1495fcf66909c8b13a1b920578a",
+  "models/engine_calibrated.yaml": "85d177c1e92d373bb72821e8415bb0e41df25d04dec5ee7882b9af7b030fc7e6",
+  "models/engine_v2.yaml": "9cc24cae20f84b02ebee17377035e2dcd1c08119caa512f6ed7baa646621a7c3",
+  "models/fusion_v2.joblib": "9c298d589a2158eb513cb52191144518a2acab2cb0c04f1df14fca0f712fa4a1",
+  "models/pramana.joblib": "9b76e1b3e683cff9c62c831dabd9723fdfaee6dc02c9362ed298d9c89c10d1b3",
+  "models/pramana_baseline.joblib": "b6bc4dc0faca7e9332f53851e56de1d2fac32d73387d56dd23be5d1c74765988",
+  "models/pramana_enhanced.joblib": "849eef26b59e0cd9f7f3eea1ff4f6644a25e1c4cedcd6642856643e2af6babb4",
+  "models/pramana_m6_residual.joblib": "8080fbf2e4fec16e660be35ecd8e335782ace89612b85e5e0ccc678150a905b9",
+  "models/pramana_v2.joblib": "9a107f9455c6f4999e1127a07e84452467ea4b4af844f4748eabb28a2e5160f6",
+  "models/risk_model_v2.joblib": "839c69f796fcf6dc65efe1c3c2a509e435394d3c55f6c8d710a07d1140819e04",
+  "models/verifier_bundle_v2.joblib": "fd0f50820113350a65b522948185450c3b9034ed20bdcef0a85228a749e11721"
+ },
+ "timing": [
+  {
+   "step": "00",
+   "script": "00_dataset_manifest.py --check",
+   "seconds": 0.3,
+   "python": "3.11.9"
+  },
+  {
+   "step": "01",
+   "script": "01_reproduce_base_paper.py",
+   "seconds": 77.5,
+   "python": "3.11.9"
+  },
+  {
+   "step": "01b",
+   "script": "01b_base_paper_investigation.py",
+   "seconds": 15.0,
+   "python": "3.11.9"
+  },
+  {
+   "step": "02",
+   "script": "02_build_dataset.py",
+   "seconds": 74.5,
+   "python": "3.11.9"
+  },
+  {
+   "step": "02b",
+   "script": "02b_integration_checks.py",
+   "seconds": 0.9,
+   "python": "3.11.9"
+  },
+  {
+   "step": "02m",
+   "script": "00_dataset_manifest.py",
+   "seconds": 0.7,
+   "python": "3.11.9"
+  },
+  {
+   "step": "03",
+   "script": "03_train_models.py",
+   "seconds": 557.1,
+   "python": "3.11.9"
+  },
+  {
+   "step": "03b",
+   "script": "03b_model_selection_cv.py",
+   "seconds": 584.5,
+   "python": "3.11.9"
+  },
+  {
+   "step": "03c",
+   "script": "03c_model_comparison.py",
+   "seconds": 242.3,
+   "python": "3.11.9"
+  },
+  {
+   "step": "03d",
+   "script": "03d_cv_significance.py",
+   "seconds": 38.4,
+   "python": "3.11.9"
+  },
+  {
+   "step": "04",
+   "script": "04_evaluate.py",
+   "seconds": 255.5,
+   "python": "3.11.9"
+  },
+  {
+   "step": "05",
+   "script": "05_build_demo.py",
+   "seconds": 18.4,
+   "python": "3.11.9"
+  },
+  {
+   "step": "06",
+   "script": "06_district_review.py",
+   "seconds": 29.9,
+   "python": "3.11.9"
+  },
+  {
+   "step": "07",
+   "script": "07_rolling_oof_cases.py",
+   "seconds": 100.6,
+   "python": "3.11.9"
+  },
+  {
+   "step": "08",
+   "script": "verify_benchmark",
+   "seconds": 0.0,
+   "python": "3.11.9"
+  },
+  {
+   "step": "09",
+   "script": "09_verifiers_and_calibration.py",
+   "seconds": 38.7,
+   "python": "3.11.9"
+  },
+  {
+   "step": "09b",
+   "script": "09b_claim_gate.py",
+   "seconds": 2.2,
+   "python": "3.11.9"
+  },
+  {
+   "step": "10",
+   "script": "10_independent_validation.py",
+   "seconds": 148.1,
+   "python": "3.11.9"
+  },
+  {
+   "step": "11",
+   "script": "11_robustness.py",
+   "seconds": 251.9,
+   "python": "3.11.9"
+  },
+  {
+   "step": "12a",
+   "script": "12a_extract_external.py",
+   "seconds": 0.0,
+   "python": "3.11.9"
+  },
+  {
+   "step": "12",
+   "script": "12_untouched_2015_2017.py",
+   "seconds": 148.9,
+   "python": "3.11.9"
+  },
+  {
+   "step": "13",
+   "script": "13_write_reports.py",
+   "seconds": 0.6,
+   "python": "3.11.9"
+  },
+  {
+   "step": "total",
+   "script": NaN,
+   "seconds": 2586.1,
+   "python": "3.11.9"
+  }
+ ]
+}

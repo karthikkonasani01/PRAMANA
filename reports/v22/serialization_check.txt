@@ -1,0 +1,22 @@
+Model serialization compatibility check (2026-12-02)
+
+1. Reproduction of the external reviewer's error
+   Environment: Python 3.11, pandas 2.2.3, numpy 2.4.6, scikit-learn 1.9.1 (models written with pandas 3.1.1)
+   v2.1 files pramana_v2.joblib, pramana_m6_residual.joblib, pramana.joblib:
+     TypeError: StringDtype.__init__() takes from 1 to 2 positional arguments but 3 were given
+   risk_model_v2.joblib, verifier_bundle_v2.joblib (no pandas string data): loaded.
+   Cause: pandas 3 pickles string columns as StringDtype(storage, na_value); pandas 2 accepts one argument.
+
+2. Fix (pramana/serialization.py)
+   save_model: pandas string columns/indexes -> object dtype; <model>.env.json with library versions + SHA-256.
+   load_model: refuses on missing sidecar, checksum mismatch, or Python/numpy/pandas/scikit-learn/joblib
+   compatibility-version mismatch (ModelEnvironmentError with the differing versions and the fix);
+   PRAMANA_ALLOW_ENV_MISMATCH=1 downgrades only the version check to a warning.
+
+3. Results after re-saving the v2.1 models with save_model
+   Locked environment: M6 predictions on all 2,996 records identical (max abs diff 0.0); the 8 API presets give
+   identical outputs apart from timing fields.
+   pandas 2.2.3 environment: strict load refused with
+     "pandas: model written with 3.1.1, this environment has 2.2.3"; with the override the models load, the 8
+     presets give the same decisions [ACCEPT, FLAG, REVIEW, REVIEW, REVIEW, FLAG, FLAG, FLAG], and M6 predictions
+     differ by at most 2.8e-14.

@@ -10,7 +10,7 @@ is <= 5%; tau_accept = the threshold <= tau_flag giving the largest acceptance a
 unreliable cases among accepted. Both on LOYO risks of real OOF cases only (no synthetic cases).
 
 Outputs: reports/tables/p4_*.csv|json, p5_*.csv|json, reports/figures/p4_*.png, p5_*.png,
-         models/engine_v2.yaml, models/fusion_v2.joblib, models/pramana_v2.joblib
+         models/engine_v2.yaml, models/risk_model_v2.joblib, models/pramana_v2.joblib
 """
 from __future__ import annotations
 
@@ -30,6 +30,7 @@ from sklearn.metrics import brier_score_loss, log_loss, roc_auc_score  # noqa: E
 from sklearn.preprocessing import OneHotEncoder, StandardScaler  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from pramana.serialization import load_model, save_model  # noqa: E402,F401
 from pramana import config as C  # noqa: E402
 from pramana.engine import EngineSettings, VerificationEngine  # noqa: E402
 from pramana.engine.v2 import FUSION_FEATURES, EvidenceRiskModel, FusionModel, TwoPartEngine, V2Settings, raw_features  # noqa: E402
@@ -219,7 +220,7 @@ def main():
     bundle.models["V6"] = FusionModel(C=C_best).fit(o[fitmask], y01[fitmask])
     bundle.models["V7"] = EvidenceRiskModel(C=C_mono).fit(o[fitmask], y01[fitmask])
     bundle.models["V8"], bundle.iso_fill = fit_isolation(o)
-    joblib.dump(bundle, C.MODELS_DIR / "verifier_bundle_v2.joblib")
+    save_model(bundle, C.MODELS_DIR / "verifier_bundle_v2.joblib")
     comp = comp.merge(pd.DataFrame(dec_rows), on="verifier")
     comp.to_csv(T / "p4_verifier_comparison_oof.csv", index=False)
 
@@ -296,7 +297,7 @@ def main():
     else:
         raise SystemExit(f"{chosen} selected: add a non-probabilistic risk wrapper before continuing")
     settings = V2Settings(tau_accept=tau_acc if tau_acc is not None else 0.0, tau_flag=tau_flag)
-    joblib.dump(risk_model, C.MODELS_DIR / "risk_model_v2.joblib")
+    save_model(risk_model, C.MODELS_DIR / "risk_model_v2.joblib")
     settings.to_yaml(C.MODELS_DIR / "engine_v2.yaml", extra={
         "verifier": chosen, "risk_model_C": C_mono if chosen.startswith("V7") else C_best,
         "risk_model_coefficients": risk_model.coefficients(), "oof_base_rate_unreliable": base_rate,

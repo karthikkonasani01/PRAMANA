@@ -24,6 +24,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from pramana.serialization import load_model, save_model  # noqa: E402,F401
 from pramana import config as C  # noqa: E402
 from pramana.agents import HistoricalEvidenceAgent  # noqa: E402
 from pramana.data.integrate import (_nasa_aligned, add_history_features, load_imd_state, load_nasa,  # noqa: E402
@@ -145,7 +146,7 @@ def main():
     cand = pr.candidates(u)
     tab = pr.agent_table(u, cand=cand)
     v2 = pr.engine_v2.score_table(tab)
-    bundle = joblib.load(C.MODELS_DIR / "verifier_bundle_v2.joblib")
+    bundle = load_model(C.MODELS_DIR / "verifier_bundle_v2.joblib")
     ape = np.abs(cand["y_pred"].to_numpy() - y) / y
     lbl = np.where(ape <= 0.15, "reliable", np.where(ape > 0.30, "unreliable", "borderline"))
     vm = [{"verifier": "PRAMANA v2.1 (deployed)", **pred_metrics(v2.decision.to_numpy(), v2.risk.to_numpy(), lbl, ape)}]

@@ -1,4 +1,5 @@
-# Exact versions that produced reports/ - Python 3.11.9 (Windows 11, x86-64).
+# Exact versions that produced reports/ - Python 3.11.9 (v1: Windows 11 x86-64; v2.x: Linux x86-64, same pins).
+# Check with: python scripts/check_environment.py   (models refuse to load under other major/minor versions)
 # Generated with pip freeze, filtered to this project's packages (requirements.txt + pydantic_core, starlette).
 # Install with: pip install -r requirements-lock.txt   (requires Python 3.11.9 or a compatible 3.11.x)
 fastapi==0.165.0

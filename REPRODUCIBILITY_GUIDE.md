@@ -1,0 +1,88 @@
+# Reproducibility guide — PRAMANA v2.1
+
+Everything in `reports/`, `models/` and `PAPER_READY_RESULTS.md` is produced by code from the files in `data/`. No number in the generated reports is typed by hand.
+
+## 1. Environment
+
+The results were produced with **Python 3.11.9** and the exact versions in `requirements-lock.txt` (numpy 2.4.6, pandas 3.1.1, scikit-learn 1.9.1). Use them.
+
+**Windows (the team's machine)**
+
+```bat
+cd "C:\Users\HP\Downloads\FINAL YEAR PROJECT\PRAMANA_PROJECT"
+py -3.11 -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements-lock.txt
+:: behind an HTTPS-inspecting network:  pip install --use-feature=truststore -r requirements-lock.txt
+pip install pytest-cov playwright      :: optional: coverage report and browser test
+```
+
+**Linux / macOS (any Python 3.11 works; uv shown)**
+
+```bash
+uv python install 3.11.9 && uv venv -p 3.11.9 .venv && source .venv/bin/activate
+uv pip install -r requirements-lock.txt pytest-cov
+```
+
+Other versions of numpy, scikit-learn or the OS change results only at the level of floating-point rounding. The tests allow a 1e-9 relative tolerance for that (`tests/test_determinism.py`).
+
+## 2. Commands
+
+| Purpose | Command | Time (laptop) |
+|---|---|---|
+| Smoke test: checksums, dataset build, benchmark hash, core tests | `python run_all.py --smoke` | ~2 min |
+| **Full research reproduction** (all stages 00–13) | `python run_all.py` | see `reports/tables/run_all_timing.csv` |
+| Restart from a stage | `python run_all.py --from 07` | — |
+| Selected stages | `python run_all.py --only 10 11 13` | — |
+| Tests | `pytest -q` | < 1 min |
+| Test report with coverage | `python scripts/14_test_report.py` | ~1–3 min |
+| Web app | `uvicorn pramana.api.app:app` → http://127.0.0.1:8000 (3D app), `/classic` (old dashboard) | — |
+| Browser end-to-end test | `uvicorn pramana.api.app:app --port 8765` then `python tests/e2e/browser_e2e.py` (`playwright install chromium` first, or `--chrome <path to chrome.exe>`) | ~3 min |
+| Verify raw data | `python scripts/00_dataset_manifest.py --check` | seconds |
+| Independent re-fetch of NASA POWER and SoilGrids (needs internet; writes only to `data/verification/`) | `python scripts/verify_refetch.py` | NASA ~5 min; SoilGrids ~12 min (fair-use pacing) |
+
+**Network.** `run_all.py` never downloads anything. The only scripts that use the network are `verify_refetch.py`, `fetch_nasa_power.py`, `fetch_soilgrids.py` and `12a_extract_external.py --download`.
+
+## 3. Stages
+
+The stage list is in `run_all.py`.
+
+| Stage | Script | Produces |
+|---|---|---|
+| 00 | `00_dataset_manifest.py --check` | Raw-file SHA-256 check against `reports/DATASET_MANIFEST.csv` |
+| 01, 01b | base-paper reproduction and MAE / twin investigation | `stage1_*`, `p3_base_paper_*` |
+| 02, 02b, 02m | integrated dataset, integration checks, manifest and data dictionary | `data/processed/`, `p2_*` |
+| 03 | v1 models | `models/pramana_baseline.joblib`, `pramana_enhanced.joblib`, `stage3_*` |
+| 03b–03d | rolling-origin model selection, M0–M6 comparison, significance | `p3_*`, `models/pramana_m6_residual.joblib` |
+| 04–06 | v1 engine evaluation (kept for comparison), offline demo, district review | `stage6_*`, `stage7_*`, `models/pramana.joblib` |
+| 07 | rolling-origin OOF verification cases 2004–2011 | `p4_oof_*` |
+| 08 | **frozen benchmark: hash check only, never rebuilt** | — |
+| 09, 09b | verifier comparison, v2 engine calibration, claim gate | `p4_*`, `p5_*`, `models/engine_v2.yaml`, `risk_model_v2.joblib`, `verifier_bundle_v2.joblib`, **`pramana_v2.joblib`** |
+| 10 | frozen-benchmark evaluation | `p6_*` |
+| 11 | robustness, ablation, sensitivity | `p7_*` |
+| 12a, 12 | external extract; untouched test 2015–2017 | `p7_untouched_*` |
+| 13 | generated reports and run manifest | `reports/*_REPORT.md`, `PAPER_READY_RESULTS.md`, `reports/KEY_NUMBERS.json`, `reports/run_manifest.json` |
+
+## 4. What is recorded
+
+| Item | Where |
+|---|---|
+| Python, package versions, platform, git commit, seeds, split definitions, SHA-256 of models / configs / datasets / benchmark | `reports/run_manifest.json` |
+| Run time per stage | `reports/tables/run_all_timing.csv` |
+| Raw-data checksums | `reports/DATASET_MANIFEST.csv` |
+| Frozen benchmark hash and creation time | `data/benchmark/FROZEN.json` |
+| External data source commits and checksums | `data/external/EXTRACT_INFO.json` |
+| Development history with commands and results | `DEVELOPMENT_LOG.md` and the git history |
+
+## 5. Versions of results
+
+| Version | Where | Notes |
+|---|---|---|
+| v1 (2026-11-28) | `results_archive/v1_2026-11-28/` and git tag `v1-2026-11-28` | Results and models exactly as before this work |
+| v2.1 (current) | `reports/`, `models/` | The v1 stages (01–06) still run and produce v1-comparable tables. `models/pramana.joblib` is the v1 system; `models/pramana_v2.joblib` is the deployed system. |
+
+## 6. Known reproducibility limits
+
+* The benchmark years 2012–2014 were seen during v1 development.
+* NASA POWER and SoilGrids cannot be re-downloaded from the build environment, so their values are reproduced from the shipped files, not from the APIs (`reports/DATASET_AUTHENTICITY_REPORT.md`).
+* The untouched-test extract is committed. Its 56 MB raw source is not; `scripts/12a_extract_external.py --download` fetches it from a pinned GitHub commit and checks its SHA-256.

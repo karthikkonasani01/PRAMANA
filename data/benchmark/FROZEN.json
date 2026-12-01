@@ -1,0 +1,127 @@
+{
+ "file": "data/benchmark/independent_benchmark.csv",
+ "sha256": "522dafb15e22b78b02c55b041ca8f26293a064f3d3ca3b2bc1cddfb4ecbd9b56",
+ "created_utc": "2026-12-01T15:40:30+00:00",
+ "predictor": "M6 residual (v2), trained 1997-2009, conformal calibration 2010-11",
+ "seed": 2026,
+ "rain_noise_sd_log": 0.1810081929473846,
+ "soil_ph_noise_sd": 0.10850000000000026,
+ "faostat_bounds_t_ha": {
+  "Rice": 10.6827,
+  "Wheat": 10.6677,
+  "Maize": 40.4127,
+  "Potato": 54.0003,
+  "Sweet potato": 40.0,
+  "Sorghum": 25.58,
+  "Soybean": 5.947,
+  "Cassava": 38.5818
+ },
+ "counts": [
+  {
+   "category": "A",
+   "label": "borderline",
+   "n": 82
+  },
+  {
+   "category": "A",
+   "label": "reliable",
+   "n": 308
+  },
+  {
+   "category": "A",
+   "label": "unreliable",
+   "n": 53
+  },
+  {
+   "category": "C",
+   "label": "data_error",
+   "n": 408
+  },
+  {
+   "category": "D",
+   "label": "borderline",
+   "n": 31
+  },
+  {
+   "category": "D",
+   "label": "genuine",
+   "n": 147
+  },
+  {
+   "category": "D",
+   "label": "reliable",
+   "n": 101
+  },
+  {
+   "category": "D",
+   "label": "unreliable",
+   "n": 15
+  },
+  {
+   "category": "E",
+   "label": "suspected",
+   "n": 65
+  },
+  {
+   "category": "F",
+   "label": "borderline",
+   "n": 574
+  },
+  {
+   "category": "F",
+   "label": "reliable",
+   "n": 2156
+  },
+  {
+   "category": "F",
+   "label": "unreliable",
+   "n": 371
+  },
+  {
+   "category": "G",
+   "label": "borderline",
+   "n": 180
+  },
+  {
+   "category": "G",
+   "label": "reliable",
+   "n": 414
+  },
+  {
+   "category": "G",
+   "label": "unreliable",
+   "n": 292
+  },
+  {
+   "category": "H",
+   "label": "borderline",
+   "n": 81
+  },
+  {
+   "category": "H",
+   "label": "reliable",
+   "n": 309
+  },
+  {
+   "category": "H",
+   "label": "unreliable",
+   "n": 53
+  },
+  {
+   "category": "I",
+   "label": "genuine",
+   "n": 59
+  },
+  {
+   "category": "J",
+   "label": "data_error",
+   "n": 120
+  },
+  {
+   "category": "R",
+   "label": "genuine",
+   "n": 443
+  }
+ ],
+ "rule": "frozen before any v2 verifier (V5/V6) was fitted or calibrated; do not edit - rebuild only if this script changes"
+}

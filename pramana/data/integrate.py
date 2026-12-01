@@ -235,6 +235,8 @@ def build(save: bool = True) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
             "pesticides_national_t"]
     df = df[cols].sort_values(["crop", "state", "season", "year"]).reset_index(drop=True)
     df = add_history_features(df)
+    from pramana.models.forecasters import add_history_stats   # v2: trend_log, sd_log (earlier years only)
+    df = add_history_stats(df)
 
     # district-level quality of each official state record (carried-forward / uniform / impossible district
     # figures, missing districts, composition shifts). Used to report results on trustworthy labels;

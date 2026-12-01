@@ -19,13 +19,13 @@ from pramana.agents.base import CRITICAL, WARNING, is_missing
 from pramana.data.district import load_district
 from pramana.data.integrate import season_window
 from pramana.engine import AGENTS, EngineSettings, VerificationEngine
-from pramana.models.yield_model import YieldModel
+from pramana.models.yield_model import make_yield_model
 
 CASE_FIELDS = ["crop", "state", "season", "window", "year", "rain_season_mm", "rain_annual_mm", "rain_normal_mm",
                "rain_normal_sd", "rain_dep_pct", "t2m", "tmax", "tmin_winter", "rh", "srad", "gwr", "nasa_prec_season",
                "t2m_annual", "soil_ph", "soil_oc_pct", "soil_n_g_kg", "soil_clay_pct", "soil_sand_pct", "soil_cec",
                "pesticides_national_t", "lag1_log", "mean3_log", "n_prev", "district_log", "lag1_log_missing",
-               "mean3_log_missing", "district_log_missing"]
+               "mean3_log_missing", "district_log_missing", "trend_log", "sd_log"]
 
 
 class Pramana:
@@ -39,7 +39,7 @@ class Pramana:
         train = data[data["split"] == "train"]
         val = data[data["split"] == "validation"]
         history = data[data["split"].isin(["train", "validation"])]   # never the test years
-        self.model = YieldModel(self.feature_set, self.model_params).fit(train)
+        self.model = make_yield_model(self.feature_set, self.model_params).fit(train)
         self.yield_agent = YieldPredictionAgent(self.model).calibrate(val)
         self.agents = {
             "historical": HistoricalEvidenceAgent().fit(history, district=load_district()),

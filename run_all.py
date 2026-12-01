@@ -1,55 +1,104 @@
-"""Run the whole PRAMANA pipeline from the raw data in data/raw/.
+"""Run the whole PRAMANA pipeline (v1 stages + v2 validation) from the raw data.
 
-    python run_all.py            # stages 1-6 + offline demo page (timing saved to reports/tables/run_all_timing.csv)
-    python run_all.py --from 3   # start at script 03 (needs the outputs of 01-02)
+    python run_all.py                 # everything (about 25-35 min on a laptop)
+    python run_all.py --from 07       # start at a stage id (see STAGES)
+    python run_all.py --only 10 13    # run selected stages
+    python run_all.py --smoke         # quick check (< 2 min): checksums, dataset build, tests of the saved models
 
-Then:  pytest -q                          (checks)
-       uvicorn pramana.api.app:app        (dashboard at http://127.0.0.1:8000)
+The frozen independent benchmark (data/benchmark/) is NEVER rebuilt by this runner; stage 08 only verifies
+its SHA-256 (rebuild it deliberately with `python scripts/08_build_benchmark.py` and record why).
+Network downloads are never triggered: NASA POWER / SoilGrids re-fetching is a separate, manual step
+(`python scripts/verify_refetch.py`), and stage 12a uses the committed extract in data/external/.
+Afterwards:  pytest -q   |   uvicorn pramana.api.app:app   (web app at http://127.0.0.1:8000)
 """
 from __future__ import annotations
 
 import argparse
+import json
 import subprocess
 import sys
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-STEPS = [
-    ("01_reproduce_base_paper.py", "Stage 1  reproduce the base paper and test it without leakage"),
-    ("02_build_dataset.py", "Stage 2  integrate APY + IMD + NASA POWER + SoilGrids"),
-    ("03_train_models.py", "Stage 3  baseline vs enhanced yield model"),
-    ("04_evaluate.py", "Stages 4-6  agents + engine: calibrate on 2010-11, evaluate on 2012-14"),
-    ("05_build_demo.py", "Dashboard offline demo page"),
-    ("06_district_review.py", "District-level field review of flagged cases"),
+STAGES = [
+    ("00", ["00_dataset_manifest.py", "--check"], "Raw-data checksums against reports/DATASET_MANIFEST.csv"),
+    ("01", ["01_reproduce_base_paper.py"], "Base paper reproduction and leakage-aware re-tests"),
+    ("01b", ["01b_base_paper_investigation.py"], "Base-paper MAE discrepancy and twin-leakage investigation"),
+    ("02", ["02_build_dataset.py"], "Integrated state x crop x season x year dataset"),
+    ("02b", ["02b_integration_checks.py"], "Integration and season-alignment checks"),
+    ("02m", ["00_dataset_manifest.py"], "Dataset manifest and data dictionary"),
+    ("03", ["03_train_models.py"], "v1 yield models (baseline, weather+soil, enhanced)"),
+    ("03b", ["03b_model_selection_cv.py"], "Rolling-origin model selection, years 2004-2011"),
+    ("03c", ["03c_model_comparison.py"], "M0-M6 comparison, bootstrap CIs, rolling origin 2005-2014"),
+    ("03d", ["03d_cv_significance.py"], "Significance on tuning years + M6 feature-group ablation"),
+    ("04", ["04_evaluate.py"], "v1 engine: calibration 2010-11, evaluation 2012-14 (kept for comparison)"),
+    ("05", ["05_build_demo.py"], "Offline demo page (precomputed, v1)"),
+    ("06", ["06_district_review.py"], "Automated district-level review of flagged cases"),
+    ("07", ["07_rolling_oof_cases.py"], "Rolling-origin OOF verification cases 2004-2011"),
+    ("08", ["verify_benchmark"], "Frozen independent benchmark: verify SHA-256 (never rebuilt here)"),
+    ("09", ["09_verifiers_and_calibration.py"], "Verifiers V0-V8 on OOF; v2 engine calibration"),
+    ("09b", ["09b_claim_gate.py"], "v2.1 claim gate selected on OOF years"),
+    ("10", ["10_independent_validation.py"], "Frozen-benchmark evaluation of all verifiers"),
+    ("11", ["11_robustness.py"], "Ablation, sensitivity, noise, leave-one-state-out"),
+    ("12a", ["12a_extract_external.py"], "External 2015-2017 extract (skipped if present)"),
+    ("12", ["12_untouched_2015_2017.py"], "Untouched temporal test 2015-2017"),
+    ("13", ["13_write_reports.py"], "Write v2 reports and run manifest from the tables"),
 ]
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--from", dest="start", type=int, default=1, help="first script number to run (1-6)")
-    args = ap.parse_args()
-    t0 = time.time()
-    timing = []
-    for i, (script, label) in enumerate(STEPS, start=1):
-        if i < args.start:
-            continue
-        print(f"\n=== {label}  ({script}) ===", flush=True)
-        t = time.time()
-        r = subprocess.run([sys.executable, str(ROOT / "scripts" / script)], cwd=ROOT)
-        if r.returncode != 0:
-            sys.exit(f"\n{script} failed (exit code {r.returncode}) - fix the error above and re-run with --from {i}")
-        timing.append({"step": script, "seconds": round(time.time() - t, 1)})
-        print(f"--- done in {time.time() - t:.0f} s", flush=True)
-    total = time.time() - t0
-    print(f"\nAll steps finished in {total / 60:.1f} min. Results: reports/RESULTS.md")
-    if args.start == 1:              # a full run: record its timing and refresh README/checkpoints with it
-        import platform
+def verify_benchmark() -> int:
+    import hashlib
+    info = json.loads((ROOT / "data" / "benchmark" / "FROZEN.json").read_text())
+    sha = hashlib.sha256((ROOT / "data" / "benchmark" / "independent_benchmark.csv").read_bytes()).hexdigest()
+    print("benchmark SHA-256", "matches FROZEN.json" if sha == info["sha256"] else "DIFFERS from FROZEN.json")
+    return 0 if sha == info["sha256"] else 1
 
+
+def run(stage):
+    sid, cmd, label = stage
+    print(f"\n=== {sid}  {label} ===", flush=True)
+    t = time.time()
+    if cmd[0] == "verify_benchmark":
+        rc = verify_benchmark()
+    elif sid == "12a" and (ROOT / "data" / "external" / "idp_apy_8crops_1997_2017.csv").exists():
+        print("extract present - skipped"); rc = 0
+    else:
+        rc = subprocess.run([sys.executable, str(ROOT / "scripts" / cmd[0]), *cmd[1:]], cwd=ROOT).returncode
+    if rc != 0:
+        sys.exit(f"\nstage {sid} failed (exit code {rc}) - fix the error above and re-run with --from {sid}")
+    dt = round(time.time() - t, 1)
+    print(f"--- done in {dt:.0f} s", flush=True)
+    return {"step": sid, "script": " ".join(cmd), "seconds": dt}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--from", dest="start", default=None)
+    ap.add_argument("--only", nargs="*", default=None)
+    ap.add_argument("--smoke", action="store_true")
+    a = ap.parse_args()
+    ids = [s[0] for s in STAGES]
+    if a.smoke:
+        todo = [s for s in STAGES if s[0] in ("00", "02", "08")]
+    elif a.only:
+        todo = [s for s in STAGES if s[0] in a.only]
+    elif a.start:
+        todo = STAGES[ids.index(a.start):]
+    else:
+        todo = STAGES
+    t0 = time.time()
+    timing = [run(s) for s in todo]
+    if a.smoke:
+        rc = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "tests/test_engine_v2.py", "tests/test_leakage_v2.py"], cwd=ROOT).returncode
+        sys.exit(rc)
+    total = round(time.time() - t0, 1)
+    print(f"\nFinished {len(todo)} stage(s) in {total / 60:.1f} min.")
+    if not a.start and not a.only:
+        import platform
         import pandas as pd
-        timing.append({"step": "total", "seconds": round(total, 1)})
-        pd.DataFrame(timing).assign(python=platform.python_version()).to_csv(
-            ROOT / "reports" / "tables" / "run_all_timing.csv", index=False)
+        timing.append({"step": "total", "script": "", "seconds": total})
+        pd.DataFrame(timing).assign(python=platform.python_version()).to_csv(ROOT / "reports" / "tables" / "run_all_timing.csv", index=False)
         sys.path.insert(0, str(ROOT))
         from pramana.evaluation.summary import write_all
         write_all()

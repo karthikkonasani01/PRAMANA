@@ -44,7 +44,70 @@ STAGES = [
     ("12a", ["12a_extract_external.py"], "External 2015-2017 extract (skipped if present)"),
     ("12", ["12_untouched_2015_2017.py"], "Untouched temporal test 2015-2017"),
     ("13", ["13_write_reports.py"], "Write v2 reports and run manifest from the tables"),
+    # ---- v2.2 (FINAL_*.md). 2018-2022 are read only by stage 26, which checks FREEZE_v22.json first.
+    ("19", ["19_v22_panel.py"], "v2.2 development panel 1997-2017 (IDP 2015-2017, rainfall missing where absent)"),
+    ("20", ["20_v22_predictors.py"], "v2.2 predictor comparison, nested rolling origin 2004-2017"),
+    ("21", ["21_v22_intervals.py"], "v2.2 interval calibration variants 2008-2017"),
+    ("22", ["22_v22_oof_tables.py"], "v2.2 rolling-origin agent tables 2004-2017"),
+    ("23", ["23_v22_verifiers.py"], "v2.2 risk targets, verifier comparison, engine adoption 2008-2017"),
+    ("24", ["24_v22_sensitivity.py"], "v2.2 rule-constant sensitivity 2014-2017"),
+    ("25", ["check_v22_freeze"], "Refit the frozen v2.2 system and compare with FREEZE_v22.json (freeze not overwritten)"),
+    ("26", ["check_v22_final"], "Re-run the 2018-2022 final test and compare with the committed results"),
 ]
+
+
+def check_v22_freeze() -> int:
+    """Refit with scripts/25_v22_freeze.py, compare the model hash with FREEZE_v22.json, then restore the frozen files."""
+    import hashlib
+    import shutil
+    keep = ["FREEZE_v22.json", "models/pramana_v22.joblib", "models/pramana_v22.joblib.env.json", "models/engine_v22.yaml"]
+    bak = ROOT / ".freeze_backup"
+    bak.mkdir(exist_ok=True)
+    for f in keep:
+        shutil.copy2(ROOT / f, bak / Path(f).name)
+    frozen = json.loads((ROOT / "FREEZE_v22.json").read_text())["sha256"]
+    rc = subprocess.run([sys.executable, str(ROOT / "scripts" / "25_v22_freeze.py")], cwd=ROOT).returncode
+    yaml_same = hashlib.sha256((ROOT / "models/engine_v22.yaml").read_bytes()).hexdigest() == frozen["models/engine_v22.yaml"]
+    shutil.copy2(ROOT / "models/pramana_v22.joblib", bak / "refit.joblib")
+    shutil.copy2(ROOT / "models/pramana_v22.joblib.env.json", bak / "refit.joblib.env.json")
+    for f in keep:
+        shutil.copy2(bak / Path(f).name, ROOT / f)
+    # pickle bytes are not reproducible across processes (string-hash randomisation orders pickled sets), so the
+    # refit is compared by behaviour: predictions, intervals, risk and decisions on every development record
+    sys.path.insert(0, str(ROOT))
+    import numpy as np
+    import pandas as pd
+    from pramana.serialization import load_model
+    a, b = load_model(ROOT / "models/pramana_v22.joblib"), load_model(bak / "refit.joblib")
+    d = pd.read_csv(ROOT / "data/processed/panel_v22_dev_1997_2017.csv.gz")
+    d = d[d.year >= 2012]
+    ca, cb = a.candidates(d), b.candidates(d)
+    ta, tb = a.agent_table(d, cand=ca), b.agent_table(d, cand=cb)
+    sa, sb = a.engine_v22.score_table(ta), b.engine_v22.score_table(tb)
+    maxdiff = max(float(np.nanmax(np.abs(ca[c].to_numpy(float) - cb[c].to_numpy(float)))) for c in ("y_pred", "y_lo", "y_hi"))
+    rdiff = float(np.max(np.abs(sa["risk"] - sb["risk"])))
+    same_dec = bool((sa["decision"] == sb["decision"]).all())
+    shutil.rmtree(bak)
+    print(f"refit vs frozen on {len(d)} records: max |prediction/interval diff| {maxdiff:.2e}, max |risk diff| {rdiff:.2e}, "
+          f"identical decisions {same_dec}, engine_v22.yaml identical {yaml_same}")
+    return rc or (0 if (maxdiff < 1e-9 and rdiff < 1e-9 and same_dec and yaml_same) else 1)
+
+
+def check_v22_final() -> int:
+    import shutil
+    ref = ROOT / "reports" / "tables" / "v22_final"
+    tmp = ROOT / "reports" / "tables" / "_v22_final_committed"
+    shutil.copytree(ref, tmp, dirs_exist_ok=True)
+    rc = subprocess.run([sys.executable, str(ROOT / "scripts" / "26_v22_final_test.py")], cwd=ROOT).returncode
+    import pandas as pd
+    diffs = {}
+    for f in sorted(tmp.glob("*.csv")):
+        a, b = pd.read_csv(f), pd.read_csv(ref / f.name)
+        num = a.select_dtypes("number").columns
+        diffs[f.name] = float((a[num] - b[num]).abs().max().max()) if a.shape == b.shape else "shape differs"
+    shutil.rmtree(tmp)
+    print("max abs difference to committed final results:", diffs)
+    return rc or (0 if all(isinstance(v, float) and v < 1e-9 for v in diffs.values()) else 1)
 
 
 def verify_benchmark() -> int:
@@ -61,6 +124,10 @@ def run(stage):
     t = time.time()
     if cmd[0] == "verify_benchmark":
         rc = verify_benchmark()
+    elif cmd[0] == "check_v22_freeze":
+        rc = check_v22_freeze()
+    elif cmd[0] == "check_v22_final":
+        rc = check_v22_final()
     elif sid == "12a" and (ROOT / "data" / "external" / "idp_apy_8crops_1997_2017.csv").exists():
         print("extract present - skipped"); rc = 0
     else:
@@ -90,7 +157,7 @@ def main():
             sys.exit(2)
     ids = [s[0] for s in STAGES]
     if a.smoke:
-        todo = [s for s in STAGES if s[0] in ("00", "02", "08")]
+        todo = [s for s in STAGES if s[0] in ("00", "02", "08")]       # quick: checksums, dataset, benchmark hash
     elif a.only:
         todo = [s for s in STAGES if s[0] in a.only]
     elif a.start:

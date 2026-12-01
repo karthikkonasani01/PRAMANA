@@ -31,7 +31,7 @@ const presets = () => once("presets", () => api.get("/api/presets"));
 const geo = () => once("geo", () => api.get("/app/data/india_states.json"));
 
 const AGENTS = {
-  yield_prediction: { name: "Yield Prediction", src: "Histogram gradient boosting, conformal 80% interval", step: "step_yield" },
+  yield_prediction: { name: "Yield Prediction", src: "3-year mean × weather/soil correction (ridge), conformal 80% interval", step: "step_yield" },
   historical: { name: "Historical Evidence", src: "Official yields of earlier years, state and districts (data.gov.in)", step: "step_historical" },
   crop_requirement: { name: "Crop Requirement", src: "FAO ECOCROP ranges, heat limits, irrigation share", step: "step_crop" },
   weather: { name: "Weather", src: "IMD rainfall and NASA POWER weather vs. the local normal", step: "step_weather" },
@@ -396,10 +396,12 @@ async function runPage(id) {
         <p class="explain">${esc(r.explanation)}</p>
       </div>
       <div class="panel"><h3>${esc(t("verdict"))}</h3>
-        <div class="acs"><span class="v">${fmt(acs)}</span><span class="muted">${esc(t("score"))}</span></div>
+        ${r.v2 ? riskBlock(r) : ""}
+        <div class="acs" style="${r.v2 ? "margin-top:18px" : ""}"><span class="v" style="${r.v2 ? "font-size:28px" : ""}">${fmt(acs)}</span><span class="muted" style="margin-left:8px">${esc(t("score"))}${r.v2 ? " (consistency, not a probability; v1 engine says " + esc(r.v1?.decision || "") + ")" : ""}</span></div>
         <div class="acsbar" style="--tf:${tf * 100}%;--ta:${ta * 100}%"><span class="pin" style="left:${acs * 100}%"></span>
           <span class="tick" style="left:${tf * 100}%">${fmt(tf)}</span></div>
         <div class="facts"><span>weighted agents <b>${fmt(r.weighted_agent_score)}</b></span><span>− uncertainty <b>${fmt(r.uncertainty_penalty)}</b></span></div>
+        ${(r.missing_evidence || []).length ? `<div class="missing"><b>${esc(t("missing_title"))}</b><ul>${r.missing_evidence.map(m => `<li>${esc(m)}</li>`).join("")}</ul></div>` : ""}
         ${(r.vetoes || []).length ? `<div class="vetoes">${r.vetoes.map(v => `<div>${SEV.CRITICAL}<span>${esc(v)}</span></div>`).join("")}</div>` : ""}
         <ul class="reasons">${(r.reasons || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       </div>
@@ -452,11 +454,24 @@ function districtBlock(r) {
     ${d.districts.map(x => `<tr><td>${esc(x.district)}</td><td class="num">${Math.round(x.area_ha).toLocaleString("en-IN")}</td><td class="num">${fmt(x.yield_t_ha)}</td><td class="num">${x.normal_t_ha == null ? "–" : fmt(x.normal_t_ha)}</td></tr>`).join("")}
     </tbody></table></div></div>`;
 }
+function riskBlock(r) {
+  const v = r.v2, risk = v.risk_of_large_error, ta = v.tau_accept, tf = v.tau_flag;
+  return `<div class="acs"><span class="v">${fmt(100 * risk, 0)}%</span><span class="muted">${esc(t("risk_label"))}</span></div>
+    <div class="riskbar" style="--ta:${ta * 100}%;--tf:${tf * 100}%"><span class="pin" style="left:${Math.min(100, risk * 100)}%"></span>
+      <span class="tick" style="left:${ta * 100}%">ACCEPT ≤ ${fmt(100 * ta, 0)}%</span><span class="tick" style="left:${tf * 100}%">FLAG ≥ ${fmt(100 * tf, 0)}%</span></div>
+    <p class="faint" style="font-size:12px;margin-top:8px">${esc(v.risk_definition)}. ${v.part_a_veto ? "A critical agronomic finding forces FLAG. " : ""}${v.sufficient_evidence ? "" : "Evidence is not sufficient to accept. "}</p>`;
+}
 function provBlock(r) {
   const p = r.provenance || {};
-  const items = [["Model", `${p.model_file || ""} · sha256 ${p.model_sha256 || "–"}`], ["Configuration", `sha256 ${p.config_sha256 || "–"}`],
-    ["Dataset", `sha256 ${p.dataset_sha256 || "–"}`], ["Thresholds", `ACCEPT ≥ ${fmt(p.thresholds?.accept, 3)} · FLAG < ${fmt(p.thresholds?.flag, 3)}`],
-    ["Calibrated on", p.calibrated_on], ["Weights", Object.entries(p.weights || {}).map(([k, v]) => `${k} ${v}`).join(" · ")],
+  const th = p.thresholds || {};
+  const thText = th.accept_risk_at_most != null ? `ACCEPT if risk ≤ ${fmt(th.accept_risk_at_most, 3)} · FLAG if risk ≥ ${fmt(th.flag_risk_at_least, 3)}`
+    : `ACCEPT ≥ ${fmt(th.accept, 3)} · FLAG < ${fmt(th.flag, 3)}`;
+  const items = [["Model", `${p.model_file || ""} · v${p.model_version || r.model_version || "1.0"} · sha256 ${p.model_sha256 || "–"}`],
+    ["Predictor", p.predictor || ""], ["Configuration", `sha256 ${p.config_sha256 || "–"}`],
+    ["Dataset", `sha256 ${p.dataset_sha256 || "–"}`], ["Thresholds", thText],
+    ["Calibrated on", p.calibrated_on], ["ACS weights", Object.entries(p.acs_weights || p.weights || {}).map(([k, v]) => `${k} ${v}`).join(" · ")],
+    ["Units", Object.entries(r.units || {}).slice(0, 6).map(([k, v]) => `${k}: ${v}`).join(" · ")],
+    ["Data caveats", (p.data_caveats || []).join(" | ")],
     ["Python / scikit-learn", `${p.python || ""} / ${p.scikit_learn || ""}`], ["Raw data", p.raw_data]];
   return `<ul class="prov">${items.map(([k, v]) => `<li><span>${esc(k)}</span><b>${esc(v)}</b></li>`).join("")}</ul>
     <p class="faint" style="font-size:12.5px;margin-top:10px"><b style="color:var(--ink-2)">${esc(t("same_answer"))}.</b> ${esc(p.deterministic || "")}</p>`;
@@ -577,7 +592,20 @@ async function resultsPage() {
     ["stage6_methods_comparison.png", "PRAMANA against single checks and against itself with one part removed, at equal budgets."],
     ["stage6_contradiction_types.png", "Every type of injected contradiction and how often it was flagged."],
     ["stage1_protocols.png", "The base paper reproduced, then re-tested without duplicate-row leakage."]];
-  view.innerHTML = `<div class="page"><div class="page-title"><h1>${esc(t("nav_results"))}</h1><span class="meta">test years 2012–2014 · from reports/tables</span></div>
+  const pct = v => v == null ? "–" : `${fmt(v, 1)}%`;
+  const un = R.v2_untouched_summary || {};
+  const ver = (R.v2_untouched_verification || []).filter(v => !/, 20/.test(v.verifier)).map(v => `<tr class="${/v2.1/.test(v.verifier) ? "me" : ""}"><td>${esc(v.verifier)}</td><td class="num">${pct(v.AUROC_pct)}</td><td class="num">${pct(v.accept_pct)}</td><td class="num">${pct(v.review_pct)}</td><td class="num">${pct(v.flag_pct)}</td><td class="num">${pct(v.false_rejection_pct)}</td><td class="num">${pct(v.unreliable_among_accepted_pct)}</td><td class="num">${pct(v.MAPE_accepted_pct)}</td></tr>`).join("");
+  const pm = (R.v2_untouched_prediction || []).filter(m => m.years === "2015-2017").map(m => `<tr class="${/M6.*frozen/.test(m.model) ? "me" : ""}"><td>${esc(m.model)}</td><td class="num">${fmt(m.R2_pct, 1)}%</td><td class="num">${fmt(m.MAPE_pct, 1)}%</td><td class="num">${fmt(m.MdAPE_pct, 1)}%</td><td class="num">${fmt(m.MALE, 3)}</td></tr>`).join("");
+  const cl = (R.v2_untouched_claims || []).map(c => `<tr><td>${esc(c.group)}</td><td>${esc(c.engine)}</td><td class="num">${pct(c.accept_pct)}</td><td class="num">${pct(c.review_pct)}</td><td class="num">${pct(c.flag_pct)}</td></tr>`).join("");
+  const v2html = ver ? `<div class="panel"><h3>v2.1 on untouched years 2015–2017 (${un.records || ""} official records never used for any decision)</h3>
+      <p class="sub">India Data Portal APY (DES) yields, IMD rainfall to 2017; NASA POWER inputs missing for 2016–2017. Labels: reliable ≤15% error, unreliable &gt;30%.</p>
+      <div class="scroll"><table class="data"><thead><tr><th>Verifier</th><th class="num">AUROC</th><th class="num">Accept</th><th class="num">Review</th><th class="num">Flag</th><th class="num">Good ones flagged</th><th class="num">Unreliable among accepted</th><th class="num">MAPE accepted</th></tr></thead><tbody>${ver}</tbody></table></div></div>
+    <div class="grid-2" style="margin-top:16px"><div class="panel"><h3>Predictors, 2015–2017</h3><div class="scroll"><table class="data"><thead><tr><th>Model</th><th class="num">R²</th><th class="num">MAPE</th><th class="num">Median APE</th><th class="num">mean |log err|</th></tr></thead><tbody>${pm}</tbody></table></div>
+      <p class="faint" style="font-size:12px;margin-top:8px">M6 is only slightly better than last year's yield; see reports/MODEL_COMPARISON_REPORT.md.</p></div>
+      <div class="panel"><h3>Claimed yields, 2015–2017</h3><div class="scroll"><table class="data"><thead><tr><th>Candidate</th><th>Engine</th><th class="num">Accept</th><th class="num">Review</th><th class="num">Flag</th></tr></thead><tbody>${cl}</tbody></table></div></div></div>
+    <h2 style="margin:32px 0 12px">v1 results (archived, test years 2012–2014)</h2>` : "";
+  view.innerHTML = `<div class="page"><div class="page-title"><h1>${esc(t("nav_results"))}</h1><span class="meta">from reports/tables</span></div>
+    ${v2html}
     <div class="panel"><h3>Yield models</h3><div class="scroll"><table class="data"><thead><tr><th>Model</th><th class="num">R²</th><th class="num">MAPE</th><th class="num">RMSE t/ha</th><th class="num">80% range covers</th></tr></thead><tbody>${models}</tbody></table></div></div>
     <div class="panel" style="margin-top:16px"><h3>Verification methods at the same budget</h3><div class="scroll"><table class="data"><thead><tr><th>Method</th><th class="num">Contradictions flagged</th><th class="num">Unreliable flagged</th><th class="num">Good ones flagged</th><th class="num">Unreliable among accepted</th><th class="num">AUROC</th></tr></thead><tbody>${rowsFair}</tbody></table></div></div>
     <div class="figs">${figs.map(([f, c]) => `<div class="panel"><img src="/figures/${f}" alt="${esc(c)}" loading="lazy"><p>${esc(c)}</p></div>`).join("")}</div>

@@ -22,6 +22,10 @@ from pramana.engine import AGENTS, EngineSettings, VerificationEngine
 from pramana.engine.v2 import RISK_INPUTS
 from pramana.models.yield_model import make_yield_model
 
+UNITS = {"yield": "t/ha", "rainfall": "mm", "rain_dep_pct": "% of 1961-2010 normal", "temperature": "deg C",
+         "rh": "%", "srad": "MJ/m2/day", "gwr": "0-1 (root-zone wetness)", "soil_ph": "pH (water)", "soil_oc_pct": "%",
+         "soil_n_g_kg": "g/kg total N", "avail_NPK": "kg/ha (soil test)", "risk": "probability 0-1"}
+
 CASE_FIELDS = ["crop", "state", "season", "window", "year", "rain_season_mm", "rain_annual_mm", "rain_normal_mm",
                "rain_normal_sd", "rain_dep_pct", "t2m", "tmax", "tmin_winter", "rh", "srad", "gwr", "nasa_prec_season",
                "t2m_annual", "soil_ph", "soil_oc_pct", "soil_n_g_kg", "soil_clay_pct", "soil_sand_pct", "soil_cec",
@@ -104,6 +108,26 @@ class Pramana:
         why = w.extras.get("stress_reasons") or "this season's weather"
         reports["historical"] = self.agents["historical"].apply_weather_effect(h, y, effect, why)
 
+    def evidence_row(self, case: dict, reps: dict) -> dict:
+        """One agent-table row (agent scores, flags, raw evidence) - shared by agent_table and verify_case."""
+        row = VerificationEngine.table_row(reps, self.yield_agent.u_model(case["rel_width"]), case["ood"])
+        row["flags"] = ";".join(sorted({f for r in reps.values() for f in r.flags}))
+        row["n_critical"] = sum(e.severity == CRITICAL for r in reps.values() for e in r.evidence)
+        row["n_warning"] = sum(e.severity == WARNING for r in reps.values() for e in r.evidence)
+        hx = reps["historical"].extras if "historical" in reps else {}
+        row["hist_abs_z"] = hx.get("anomaly_score_abs_z", np.nan)
+        row["hist_expected"] = hx.get("expected_yield_t_ha", np.nan)
+        row["weather_effect_pct"] = hx.get("weather_effect_pct", 0.0)
+        row["weather_stress"] = reps["weather"].extras.get("stress_index", np.nan) if "weather" in reps else np.nan
+        for c in RISK_INPUTS:                    # raw evidence for the v2 risk model (engine/v2.py)
+            v = case.get(c)
+            row[f"in_{c}"] = v if isinstance(v, str) else (np.nan if is_missing(v) else float(v))
+        row["s_historical_raw"] = row["s_historical"] if row["c_historical"] == 0 else hx.get("score_without_reconciliation", row["s_historical"])
+        row["warn_historical_raw"] = bool(hx.get("warning_without_reconciliation", row["warn_historical"]))
+        for k in ("y_pred", "y_lo", "y_hi", "rel_width", "y_cf_normal"):
+            row[k] = case.get(k)
+        return row
+
     def agent_table(self, df: pd.DataFrame, cand: pd.DataFrame | None = None, keep_reports: bool = False):
         """Per-case agent results. `cand` may override y_pred (e.g. a corrupted candidate)."""
         cand = self.candidates(df) if cand is None else cand
@@ -111,24 +135,11 @@ class Pramana:
         for idx in df.index:
             case = self._case(df.loc[idx], cand.loc[idx])
             reps = self.run_agents(case)
-            row = VerificationEngine.table_row(reps, self.yield_agent.u_model(case["rel_width"]), case["ood"])
-            row["flags"] = ";".join(sorted({f for r in reps.values() for f in r.flags}))
-            row["n_critical"] = sum(e.severity == CRITICAL for r in reps.values() for e in r.evidence)
-            row["n_warning"] = sum(e.severity == WARNING for r in reps.values() for e in r.evidence)
-            row["hist_abs_z"] = reps["historical"].extras.get("anomaly_score_abs_z", np.nan)
-            row["hist_expected"] = reps["historical"].extras.get("expected_yield_t_ha", np.nan)
-            hx = reps["historical"].extras
-            row["weather_effect_pct"] = hx.get("weather_effect_pct", 0.0)
-            row["weather_stress"] = reps["weather"].extras.get("stress_index", np.nan) if "weather" in reps else np.nan
-            for c in RISK_INPUTS:                    # raw evidence for the v2 risk model (engine/v2.py)
-                v = case.get(c)
-                row[f"in_{c}"] = v if isinstance(v, str) else (np.nan if is_missing(v) else float(v))
-            row["s_historical_raw"] = row["s_historical"] if row["c_historical"] == 0 else hx.get("score_without_reconciliation", row["s_historical"])
-            row["warn_historical_raw"] = bool(hx.get("warning_without_reconciliation", row["warn_historical"]))
+            row = self.evidence_row(case, reps)
             rows.append(row)
             if keep_reports:
                 reports.append(reps)
-        t = pd.DataFrame(rows, index=df.index)
+        t = pd.DataFrame(rows, index=df.index).drop(columns=["y_pred", "y_lo", "y_hi", "rel_width", "y_cf_normal"])
         t = pd.concat([t, cand[["y_pred", "y_lo", "y_hi", "rel_width", "y_cf_normal"]]], axis=1)
         return (t, reports) if keep_reports else t
 
@@ -213,9 +224,52 @@ class Pramana:
         out["model_prediction_t_ha"] = round(model_pred, 4)
         out["candidate_yield_t_ha"] = round(case["y_pred"], 4)
         out["candidate_source"] = "user supplied" if inp.get("candidate_yield") not in (None, "") else "PRAMANA yield model"
+        if getattr(self, "engine_v2", None) is not None:
+            out.update(self._verify_v2(case, reports, out))
+        out["units"] = UNITS
+        out["model_version"] = getattr(self, "version", "1.0")
         out["timings_ms"] = {"yield_prediction": t_model, **getattr(self, "_last_timings_ms", {}),
                              "total": round(1000 * (time.perf_counter() - t_start), 2)}
         return out
+
+    def _verify_v2(self, case: dict, reports: dict, v1_out: dict) -> dict:
+        """v2.1 two-part decision for one case; the v1 result is kept under 'v1' for comparison."""
+        row = pd.DataFrame([self.evidence_row(case, reports)])
+        sc = self.engine_v2.score_table(row).iloc[0]
+        s = self.engine_v2.s
+        missing = []
+        for a, r in reports.items():
+            if r.abstained:
+                missing.append(f"{a.replace('_', ' ').title()} agent had no usable evidence (abstained).")
+        if all(is_missing(case.get(k)) for k in ("t2m", "tmax", "rh", "srad", "gwr")):
+            missing.append("NASA POWER temperature, humidity, radiation and soil-wetness inputs are missing.")
+        if case.get("lag1_log_missing") == 1:
+            missing.append("No official yield for this crop, state and season in the last 3 years.")
+        if case.get("ood", 0) >= 1.0:
+            missing.append("This crop-state-season was never seen when the model was trained.")
+        if case.get("soil_source") != "field_test":
+            missing.append("Soil values are state averages of modelled SoilGrids maps (provenance unverified), not a soil test.")
+        dec, risk = str(sc["decision"]), float(sc["risk"])
+        head = {"ACCEPT": "ACCEPT - low estimated risk of a large error and enough independent evidence.",
+                "REVIEW": "REVIEW - the case is ambiguous or lacks evidence; a person should check it before use.",
+                "FLAG": "FLAG - the candidate contradicts the agronomic evidence or has a high estimated error risk."}[dec]
+        why = {"agronomic contradiction (Part A veto)": "Critical finding: " + (v1_out["vetoes"][0] if v1_out["vetoes"] else "agronomic contradiction."),
+               "high estimated error risk": f"Estimated risk of a >30% error {100 * risk:.0f}% (flag at {100 * s.tau_flag:.0f}%).",
+               "low estimated error risk, sufficient evidence": f"Estimated risk of a >30% error {100 * risk:.0f}% (accept at or below {100 * s.tau_accept:.0f}%).",
+               "historical evidence warns (claim gate)": "The Historical Evidence agent warns about this value, so it is not accepted without a check.",
+               "insufficient evidence": "Not enough independent evidence to accept: " + (missing[0] if missing else "history missing."),
+               "intermediate risk": f"Estimated risk of a >30% error {100 * risk:.0f}% is between the accept ({100 * s.tau_accept:.0f}%) and flag ({100 * s.tau_flag:.0f}%) limits."}
+        expl = head + " " + why.get(str(sc["decision_reason"]), "")
+        return {"decision": dec, "explanation": expl,
+                "decision_engine": "PRAMANA v2.1 two-part engine (Part A agronomic vetoes + Part B calibrated error-risk model)",
+                "v1": {"decision": v1_out["decision"], "agronomic_consistency_score": v1_out["agronomic_consistency_score"],
+                       "explanation": v1_out["explanation"]},
+                "v2": {"decision": dec, "decision_reason": str(sc["decision_reason"]), "risk_of_large_error": round(risk, 4),
+                       "risk_definition": "estimated probability that the candidate is more than 30% from the official yield "
+                                          "(logistic model calibrated on rolling-origin cases 2004-2011)",
+                       "tau_accept": round(s.tau_accept, 4), "tau_flag": round(s.tau_flag, 4), "part_a_veto": bool(sc["veto"]),
+                       "sufficient_evidence": bool(sc["sufficient_evidence"]), "claim_gate": bool(getattr(s, "claim_gate", False))},
+                "missing_evidence": missing}
 
     # ------------------------------------------------------------------ persistence
     def save(self, path):

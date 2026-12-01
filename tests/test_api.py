@@ -12,8 +12,10 @@ def client(pr):            # `pr` skips the module when the model has not been t
 
 
 # "normal" is ACCEPT with the pinned versions (requirements-lock.txt) and may be REVIEW with others
-EXPECTED = {"normal": {"ACCEPT", "REVIEW"}, "drought_ok": {"ACCEPT", "REVIEW"}, "unit_error": {"FLAG"}, "season": {"FLAG"}, "drought": {"FLAG"},
-            "soil": {"FLAG"}, "audit": {"FLAG"},
+# Documented decisions of the deployed engine (v2.1). Contradictions that are Part A vetoes must be FLAG;
+# contradictions that are only warnings (season mismatch, bumper claim in a drought) must never be ACCEPTed.
+EXPECTED = {"normal": {"ACCEPT", "REVIEW"}, "drought_ok": {"ACCEPT", "REVIEW"}, "unit_error": {"FLAG"},
+            "season": {"REVIEW", "FLAG"}, "drought": {"REVIEW", "FLAG"}, "soil": {"FLAG"}, "audit": {"FLAG"},
             "district": {"ACCEPT", "REVIEW", "FLAG"}}
 
 
@@ -45,6 +47,8 @@ def test_presets_give_the_documented_decisions(client, preset_id):
     assert out["decision"] in EXPECTED[preset_id]
     assert 0 <= out["agronomic_consistency_score"] <= 1
     assert set(out["agents"]) == {"historical", "crop_requirement", "weather", "soil", "yield_prediction"}
+    assert out["model_version"].startswith("2") and 0 <= out["v2"]["risk_of_large_error"] <= 1
+    assert out["v1"]["decision"] in {"ACCEPT", "REVIEW", "FLAG"} and "units" in out
 
 
 def test_verify_returns_the_full_evidence_trail_and_accepts_overrides(client):

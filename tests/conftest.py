@@ -28,6 +28,15 @@ def pr():
     return Pramana.load(path)
 
 
+@pytest.fixture(scope="session")
+def pr2():
+    from pramana.pipeline import Pramana
+    path = C.MODELS_DIR / "pramana_v2.joblib"
+    if not path.exists():
+        pytest.skip("models/pramana_v2.joblib is missing - run `python run_all.py` first")
+    return Pramana.load(path)
+
+
 def flags_of(result: dict) -> set:
     return {f for a in result["agents"].values() for f in a["flags"]}
 

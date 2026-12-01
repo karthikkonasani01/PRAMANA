@@ -78,11 +78,15 @@ class VerifyRequest(BaseModel):
     save: bool = Field(True, description="Store this check in History")
 
 
+MODEL_FILE = "pramana_v2.joblib" if (C.MODELS_DIR / "pramana_v2.joblib").exists() else "pramana.joblib"
+
+
 @lru_cache(maxsize=1)
 def model() -> Pramana:
-    path = C.MODELS_DIR / "pramana.joblib"
+    """The deployed system: PRAMANA v2.1 (models/pramana_v2.joblib) if built, else the v1 model."""
+    path = C.MODELS_DIR / MODEL_FILE
     if not path.exists():
-        raise RuntimeError("models/pramana.joblib not found - run scripts 02, 03 and 04 first (or `python run_all.py`).")
+        raise RuntimeError(f"models/{MODEL_FILE} not found - run `python run_all.py` first.")
     return Pramana.load(path)
 
 
@@ -189,12 +193,20 @@ def provenance_info() -> dict:
     import sklearn
     cfg = b"".join((C.CONFIG_DIR / f).read_bytes() for f in sorted(os.listdir(C.CONFIG_DIR)) if f.endswith(".yaml"))
     pr = model()
-    return {"model_file": "models/pramana.joblib", "model_sha256": _sha(C.MODELS_DIR / "pramana.joblib"),
+    v2 = getattr(pr, "engine_v2", None)
+    return {"model_file": f"models/{MODEL_FILE}", "model_sha256": _sha(C.MODELS_DIR / MODEL_FILE),
+            "model_version": getattr(pr, "version", "1.0"),
+            "predictor": "M6 residual: 3-year mean x weather/soil/history correction (ridge), trained 1997-2009"
+                         if v2 else "M5 HistGradientBoosting, trained 1997-2009",
             "config_sha256": hashlib.sha256(cfg).hexdigest()[:12],
             "dataset_sha256": _sha(C.INTEGRATED),
-            "raw_data": "data/raw/SOURCES.md (SHA-256 of every source file)",
-            "thresholds": {"accept": pr.engine.s.accept_threshold, "flag": pr.engine.s.flag_threshold},
-            "weights": pr.engine.s.weights, "calibrated_on": "validation years 2010-2011",
+            "raw_data": "reports/DATASET_MANIFEST.csv (SHA-256 of every source file); provenance: reports/DATASET_PROVENANCE_REPORT.md",
+            "thresholds": ({"accept_risk_at_most": v2.s.tau_accept, "flag_risk_at_least": v2.s.tau_flag} if v2 else
+                           {"accept": pr.engine.s.accept_threshold, "flag": pr.engine.s.flag_threshold}),
+            "acs_weights": pr.engine.s.weights,
+            "calibrated_on": "rolling-origin out-of-fold cases 2004-2011" if v2 else "validation years 2010-2011",
+            "data_caveats": ["SoilGrids values: provenance UNVERIFIED (see DATASET_AUTHENTICITY_REPORT)",
+                             "NASA POWER values: not independently re-fetched (API unreachable from the build environment)"],
             "python": platform.python_version(), "scikit_learn": sklearn.__version__,
             "deterministic": "rule-based engine, seeded models: the same inputs always give the same decision"}
 
@@ -316,10 +328,17 @@ def results():
     for key, fname in [("by_scenario", "stage6_pramana_by_scenario.csv"), ("fair", "stage6_methods_fair_comparison.csv"),
                        ("contradictions", "stage6_contradiction_types.csv"), ("prediction", "stage6_prediction_quality.csv"),
                        ("reproduction", "stage1_protocol_summary.csv"), ("models", "stage3_prediction_metrics.csv"),
-                       ("trusted", "stage6_trusted_records.csv")]:
+                       ("trusted", "stage6_trusted_records.csv"),
+                       ("v2_models_benchmark", "p3_benchmark_metrics.csv"), ("v2_validation", "p6_benchmark_headline.csv"),
+                       ("v2_untouched_prediction", "p7_untouched_prediction_metrics.csv"),
+                       ("v2_untouched_verification", "p7_untouched_verification_metrics.csv"),
+                       ("v2_untouched_claims", "p7_untouched_claims.csv")]:
         p = t / fname
         if p.exists():
             out[key] = pd.read_csv(p).replace({np.nan: None}).to_dict("records")
+    for key, fname in (("v2_untouched_summary", "p7_untouched_summary.json"), ("v2_calibration", "p5_calibration_summary.json")):
+        if (t / fname).exists():
+            out[key] = json.loads((t / fname).read_text())
     facts = t / "stage1_facts.json"
     if facts.exists():
         out["stage1_facts"] = json.loads(facts.read_text())

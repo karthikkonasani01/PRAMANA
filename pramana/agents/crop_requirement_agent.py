@@ -103,13 +103,26 @@ class CropRequirementAgent(Agent):
         if window == "RB" and not is_missing(tx):
             thr = cc["heat_threshold_tmax"]
             s = ramp_down(tx, thr, thr + 8)
-            sev = WARNING if tx > thr + 4 else (INFO if tx > thr else OK)
-            if tx > thr:
-                flags.append("TERMINAL_HEAT")
-            items.append(Evidence("terminal_heat", "condition", s, sev,
-                                  f"Feb-Mar maximum temperature {tx:.1f} C (stress above {thr} C).",
-                                  value=tx, expected=f"<= {thr} C", source="heat-stress literature"))
-            cond.append(s)
+            if getattr(self, "heat_advisory_only", False):
+                # v2.2: the literature thresholds refer to daily / hourly maximum temperature or degree-days at a
+                # growth stage; the only temperature input is a monthly-extreme Feb-Mar value, and 5 of the 8 crop
+                # thresholds are not supported by their sources (AGRONOMIC_THRESHOLD_REGISTER.csv AGR-033..040).
+                # The check is shown as advisory evidence and never changes the score or the decision.
+                items.append(Evidence("terminal_heat", "condition", 1.0, INFO,
+                                      f"Advisory: Feb-Mar monthly-extreme maximum temperature {tx:.1f} C (literature "
+                                      f"daily threshold {thr} C is not directly comparable).", value=tx,
+                                      expected=f"<= {thr} C (daily Tmax; advisory only)", source="heat-stress literature",
+                                      weight=0.0))
+                if tx > thr:
+                    flags.append("TERMINAL_HEAT_ADVISORY")
+            else:
+                sev = WARNING if tx > thr + 4 else (INFO if tx > thr else OK)
+                if tx > thr:
+                    flags.append("TERMINAL_HEAT")
+                items.append(Evidence("terminal_heat", "condition", s, sev,
+                                      f"Feb-Mar maximum temperature {tx:.1f} C (stress above {thr} C).",
+                                      value=tx, expected=f"<= {thr} C", source="heat-stress literature"))
+                cond.append(s)
 
         # 4. frost (rabi window, frost-sensitive crops)
         tn = case.get("tmin_winter")

@@ -200,6 +200,73 @@ class ResidualYieldModel(YieldModel):
 
 
 def make_yield_model(feature_set: str = "enhanced", params: dict | None = None) -> YieldModel:
+    if feature_set == "history_residual":
+        return HistoryResidualYieldModel(params=params)
     if feature_set == "residual":
         return ResidualYieldModel(params=params)
     return YieldModel(feature_set, params or {})
+
+
+# ----------------------------------------------------------------------------- v2.2 predictor (M6-H)
+# Selected by nested rolling-origin validation on target years 2004-2017 (scripts/20_v22_predictors.py,
+# reports/FINAL_MODEL_BENCHMARKS.md): weather, NASA and soil groups gave no measurable gain over history dynamics.
+M6H_CONFIG = {"base": "mean3", "learner": "ridge", "params": {"alpha": 1000.0}, "shrink": 1.0, "groups": ("hist",)}
+HISTORY_OOD = ["momentum", "district_gap", "sd_log", "n_prev"]
+SIGMA_FLOOR = 0.05
+
+
+class HistoryResidualYieldModel(YieldModel):
+    """M6-H: log yield = log(3-year mean) + ridge(history dynamics). No weather or soil input.
+
+    predict_interval returns the *unit* normalised interval pred * exp(+-sigma_i), sigma_i = max(sd of the last <= 5
+    earlier log yields, 0.05) (crop median when fewer than 3 records). The Yield agent scales it by the conformal
+    quantile of |log residual| / sigma from earlier years (variant N5, scripts/21_v22_intervals.py)."""
+
+    def __init__(self, params: dict | None = None):
+        super().__init__("history_residual", {}, (0.1, 0.9))
+        self.config = dict(M6H_CONFIG, **(params or {}))
+
+    def fit(self, train: pd.DataFrame) -> "HistoryResidualYieldModel":
+        from pramana.models.forecasters import ResidualModel
+        c = self.config
+        self.res_ = ResidualModel(c["base"], c["learner"], c["params"], c["shrink"], groups=tuple(c["groups"])).fit(
+            train, fit_intervals=False)
+        self.sd_med_ = train.groupby("crop")["sd_log"].median()
+        self.columns_ = ["crop", "season", "lag1_log", "mean3_log", "district_log", "sd_log", "n_prev",
+                         "lag1_log_missing", "mean3_log_missing", "district_log_missing"]
+        X = self._hist_x(train)
+        self.ood_scaler_ = StandardScaler().fit(X)
+        Z = self.ood_scaler_.transform(X)
+        self.ood_k_ = 10
+        self.ood_nn_ = NearestNeighbors(n_neighbors=self.ood_k_ + 1).fit(Z)
+        d, _ = self.ood_nn_.kneighbors(Z)
+        self.ood_ref_ = np.sort(d[:, 1:].mean(axis=1))
+        self.seen_combos_ = set(zip(train["crop"], train["state"], train["season"]))
+        self.train_years_ = (int(train["year"].min()), int(train["year"].max()))
+        return self
+
+    def _hist_x(self, df: pd.DataFrame) -> np.ndarray:
+        sd = df["sd_log"].fillna(df["crop"].map(self.sd_med_)).fillna(0.15)
+        X = np.column_stack([df["lag1_log"] - df["mean3_log"], df["district_log"] - df["mean3_log"], sd, df["n_prev"]])
+        return np.nan_to_num(X.astype(float), nan=0.0)
+
+    def sigma(self, df: pd.DataFrame) -> np.ndarray:
+        s = df["sd_log"].fillna(df["crop"].map(self.sd_med_)).fillna(0.15).to_numpy(float)
+        return np.maximum(s, SIGMA_FLOOR)
+
+    def predict(self, df: pd.DataFrame) -> np.ndarray:
+        return self.res_.predict(df)
+
+    def predict_interval(self, df: pd.DataFrame):
+        p, s = self.predict(df), self.sigma(df)
+        return p * np.exp(-s), p * np.exp(s)
+
+    def ood_score(self, df: pd.DataFrame) -> np.ndarray:
+        Z = self.ood_scaler_.transform(self._hist_x(df))
+        d, _ = self.ood_nn_.kneighbors(Z, n_neighbors=self.ood_k_)
+        pct = np.searchsorted(self.ood_ref_, d.mean(axis=1), side="right") / len(self.ood_ref_)
+        unseen = np.array([(c, s, se) not in self.seen_combos_ for c, s, se in zip(df["crop"], df["state"], df["season"])])
+        return np.where(unseen, 1.0, pct)
+
+    def counterfactual_normal_weather(self, df: pd.DataFrame) -> np.ndarray:
+        return self.predict(df)          # the prediction does not use weather

@@ -31,7 +31,7 @@ const presets = () => once("presets", () => api.get("/api/presets"));
 const geo = () => once("geo", () => api.get("/app/data/india_states.json"));
 
 const AGENTS = {
-  yield_prediction: { name: "Yield Prediction", src: "3-year mean × weather/soil correction (ridge), conformal 80% interval", step: "step_yield" },
+  yield_prediction: { name: "Yield Prediction", src: "3-year mean × history-dynamics correction (ridge), normalised conformal 80% interval", step: "step_yield" },
   historical: { name: "Historical Evidence", src: "Official yields of earlier years, state and districts (data.gov.in)", step: "step_historical" },
   crop_requirement: { name: "Crop Requirement", src: "FAO ECOCROP ranges, heat limits, irrigation share", step: "step_crop" },
   weather: { name: "Weather", src: "IMD rainfall and NASA POWER weather vs. the local normal", step: "step_weather" },

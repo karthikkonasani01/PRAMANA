@@ -2,7 +2,7 @@
 // Kannada strings should be checked by a native speaker before a public demo.
 export const STRINGS = {
   en: {
-    risk_label: "estimated risk of a >30% error (v2.1 decision variable)", missing_title: "Missing or weak evidence",
+    risk_label: "estimated chance of a >30% error", missing_title: "Missing or weak evidence",
     nav_check: "Check a field", nav_history: "History", nav_results: "Results", nav_classic: "Classic dashboard",
     lang: "English",
     hero_kicker: "Final-year project · CSE",

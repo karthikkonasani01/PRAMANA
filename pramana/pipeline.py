@@ -39,26 +39,49 @@ class Pramana:
         self.feature_set = feature_set
         # v2 agent behaviour (established-cultivation demotion of the ECOCROP temperature veto); on by default
         # with the v2 predictor, off for the v1 configuration so v1 results stay reproducible
-        self.v2_agents = (feature_set == "residual") if v2_agents is None else v2_agents
+        self.v2_agents = (feature_set in ("residual", "history_residual")) if v2_agents is None else v2_agents
         self.model_params = model_params or {}
         self.engine = VerificationEngine(engine_settings)
 
     # ------------------------------------------------------------------ training
-    def fit(self, data: pd.DataFrame) -> "Pramana":
+    def fit(self, data: pd.DataFrame, district: pd.DataFrame | None = None, pool_years: int = 5) -> "Pramana":
         train = data[data["split"] == "train"]
         val = data[data["split"] == "validation"]
         history = data[data["split"].isin(["train", "validation"])]   # never the test years
         self.model = make_yield_model(self.feature_set, self.model_params).fit(train)
-        self.yield_agent = YieldPredictionAgent(self.model).calibrate(val)
+        if self.feature_set == "history_residual":
+            self.yield_agent = YieldPredictionAgent(self.model).calibrate_normalized(
+                self.residual_pool(history, pool_years))
+        else:
+            self.yield_agent = YieldPredictionAgent(self.model).calibrate(val)
         self.agents = {
-            "historical": HistoricalEvidenceAgent().fit(history, district=load_district()),
+            "historical": HistoricalEvidenceAgent().fit(history, district=load_district() if district is None else district),
             "crop_requirement": CropRequirementAgent().fit(train),
             "weather": WeatherAgent().fit(train),
             "soil": SoilAgent().fit(train),
         }
         self.agents["crop_requirement"].demote_when_established = getattr(self, "v2_agents", False)
+        # v2.2: heat thresholds are advisory (monthly-extreme Tmax vs daily literature thresholds)
+        self.agents["crop_requirement"].heat_advisory_only = self.feature_set == "history_residual"
         self.reference_ = data.copy()     # for filling missing inputs in the API
         return self
+
+    def residual_pool(self, history: pd.DataFrame, n_years: int = 5) -> pd.DataFrame:
+        """v2.2: genuine forecast errors of the last n_years known years; year t is predicted by a model trained on
+        years <= t-3 (the same lead as the deployed model)."""
+        from pramana.models.forecasters import refill_history
+        rows = []
+        for t in sorted(history["year"].unique())[-n_years:]:
+            sub = history[history["year"] <= t]
+            sub = refill_history(sub, sub["year"] <= t - 3)
+            tr = sub[sub["year"] <= t - 3]
+            if tr.empty:
+                continue
+            m = make_yield_model(self.feature_set, self.model_params).fit(tr)
+            te = sub[sub["year"] == t]
+            rows.append(pd.DataFrame({"year": t, "yield_t_ha": te["yield_t_ha"].to_numpy(), "pred": m.predict(te),
+                                      "sigma": m.sigma(te)}))
+        return pd.concat(rows, ignore_index=True)
 
     # ------------------------------------------------------------------ batch
     def candidates(self, df: pd.DataFrame) -> pd.DataFrame:
@@ -70,7 +93,8 @@ class Pramana:
         for k in ("soil_source", "avail_N_kg_ha", "avail_P_kg_ha", "avail_K_kg_ha"):
             if k in row.index:
                 case[k] = row[k]
-        case.update({k: float(cand[k]) for k in ["y_pred", "y_model", "y_lo", "y_hi", "rel_width", "ood", "y_cf_normal"] if k in cand.index})
+        case.update({k: float(cand[k]) for k in ["y_pred", "y_model", "y_lo", "y_hi", "rel_width", "ood", "y_cf_normal",
+                                                 "interval_calibrated"] if k in cand.index})
         return case
 
     # stress needed before the Weather agent's evidence may shift the historical expectation
@@ -126,6 +150,7 @@ class Pramana:
         row["warn_historical_raw"] = bool(hx.get("warning_without_reconciliation", row["warn_historical"]))
         for k in ("y_pred", "y_lo", "y_hi", "rel_width", "y_cf_normal"):
             row[k] = case.get(k)
+        row["interval_calibrated"] = float(case.get("interval_calibrated", 1.0))
         return row
 
     def agent_table(self, df: pd.DataFrame, cand: pd.DataFrame | None = None, keep_reports: bool = False):
@@ -141,10 +166,82 @@ class Pramana:
                 reports.append(reps)
         t = pd.DataFrame(rows, index=df.index).drop(columns=["y_pred", "y_lo", "y_hi", "rel_width", "y_cf_normal"])
         t = pd.concat([t, cand[["y_pred", "y_lo", "y_hi", "rel_width", "y_cf_normal"]]], axis=1)
+        if "y_model" in cand:
+            t["y_model"] = cand["y_model"].to_numpy()
         return (t, reports) if keep_reports else t
 
     # ------------------------------------------------------------------ single case
+    WEATHER_FIELDS = ["rain_season_mm", "rain_annual_mm", "rain_normal_mm", "rain_normal_sd", "rain_dep_pct", "t2m", "tmax",
+                      "tmin_winter", "rh", "srad", "gwr", "nasa_prec_season", "t2m_annual", "rain_annual_partial"]
+    HISTORY_FIELDS = ["lag1_log", "mean3_log", "n_prev", "district_log", "lag1_log_missing", "mean3_log_missing",
+                      "district_log_missing", "trend_log", "sd_log"]
+
     def complete_case(self, inp: dict) -> dict:
+        if getattr(self, "feature_set", "") == "history_residual":
+            return self._complete_case_v22(inp)
+        return self._complete_case_v1(inp)
+
+    def _complete_case_v22(self, inp: dict) -> dict:
+        """v2.2: never fill an input with an average of other years. Sources, in order:
+        user value -> the official record itself -> the same state's observed rainfall for that season and year ->
+        history computed from earlier official yields -> MISSING. ``case['input_provenance']`` records each source."""
+        ref = self.reference_
+        case = dict(inp)
+        case["window"] = season_window(case["crop"], case["season"])
+        prov = {k: "user supplied" for k, v in inp.items() if v not in (None, "") and k in CASE_FIELDS}
+        m = ref[(ref.state == case["state"]) & (ref.crop == case["crop"]) & (ref.season == case["season"]) & (ref.year == case["year"])]
+        if not m.empty:
+            r = m.iloc[0]
+            for k in CASE_FIELDS:
+                if case.get(k) in (None, "") and k in r.index and not is_missing(r[k]):
+                    case[k] = r[k] if isinstance(r[k], str) else float(r[k])
+                    prov.setdefault(k, "official record (dataset)" if k not in self.WEATHER_FIELDS else "observed (IMD, dataset record)")
+        else:
+            w = ref[(ref.state == case["state"]) & (ref.window == case["window"]) & (ref.year == case["year"])]
+            for k in ["rain_season_mm", "rain_annual_mm", "rain_normal_mm", "rain_normal_sd", "rain_dep_pct", "rain_annual_partial"]:
+                if case.get(k) in (None, "") and not w.empty and k in w and w[k].notna().any():
+                    case[k] = float(w[k].dropna().iloc[0])
+                    prov.setdefault(k, "observed (IMD, same state and season, that year)")
+            h = ref[(ref.state == case["state"]) & (ref.crop == case["crop"]) & (ref.season == case["season"])
+                    & (ref.year < case["year"])].sort_values("year")
+            ly, yrs = np.log(h["yield_t_ha"].to_numpy(float)), h["year"].to_numpy()
+            near = yrs >= case["year"] - 5
+            if case.get("lag1_log") in (None, ""):
+                ok = len(yrs) and yrs[-1] >= case["year"] - 3
+                case["lag1_log"], case["lag1_log_missing"] = (float(ly[-1]), 0.0) if ok else (np.nan, 1.0)
+                case["n_prev"] = float(near.sum())
+                if near.sum():
+                    case["mean3_log"], case["mean3_log_missing"] = float(ly[near][-3:].mean()), 0.0
+                else:
+                    case["mean3_log"], case["mean3_log_missing"] = np.nan, 1.0
+                case["sd_log"] = float(np.std(ly[-5:], ddof=1)) if len(ly) >= 3 else np.nan
+                case["district_log"], case["district_log_missing"] = case["mean3_log"], 1.0
+                case["trend_log"] = case["mean3_log"]
+                if case["lag1_log_missing"] == 1:
+                    case["lag1_log"] = case["mean3_log"]
+                for k in self.HISTORY_FIELDS:
+                    prov.setdefault(k, "computed from earlier official yields" if near.sum() else "missing (no earlier official yield)")
+        if any(is_missing(case.get(k)) for k in ("mean3_log",)):
+            # no history at all: the model falls back to the crop's training mean; flagged as missing evidence
+            tr = ref[(ref["split"] == "train") & (ref["crop"] == case["crop"])]
+            fb = float(np.log(tr["yield_t_ha"]).mean()) if len(tr) else 0.0
+            for k in ("lag1_log", "mean3_log", "district_log", "trend_log"):
+                if is_missing(case.get(k)):
+                    case[k] = fb
+            case.update({"lag1_log_missing": 1.0, "mean3_log_missing": 1.0, "district_log_missing": 1.0,
+                         "n_prev": float(case.get("n_prev") or 0)})
+            prov["history"] = "missing: crop average used as a placeholder (not evidence)"
+        for k in CASE_FIELDS:
+            if k not in case or is_missing(case.get(k)):
+                if k not in ("crop", "state", "season", "window"):
+                    case[k] = np.nan
+                prov.setdefault(k, "missing")
+        if case.get("rain_normal_mm") and not is_missing(case.get("rain_season_mm")) and "rain_dep_pct" not in inp:
+            case["rain_dep_pct"] = 100.0 * (case["rain_season_mm"] / case["rain_normal_mm"] - 1.0)
+        case["input_provenance"] = prov
+        return case
+
+    def _complete_case_v1(self, inp: dict) -> dict:
         """Fill missing inputs from the reference dataset (same state/crop/season/year if known,
         otherwise same state + season window + year, otherwise state averages)."""
         ref = self.reference_
@@ -215,7 +312,8 @@ class Pramana:
         if inp.get("candidate_yield") not in (None, ""):
             case["y_pred"] = float(inp["candidate_yield"])
             cand = cand.copy(); cand["y_pred"] = case["y_pred"]
-        case.update({k: float(cand[k]) for k in ["y_pred", "y_model", "y_lo", "y_hi", "rel_width", "ood", "y_cf_normal"]})
+        case.update({k: float(cand[k]) for k in ["y_pred", "y_model", "y_lo", "y_hi", "rel_width", "ood", "y_cf_normal",
+                                                 "interval_calibrated"] if k in cand.index})
         reports = self.run_agents(case)
         yrep = self.yield_agent.report(case)
         res = self.engine.verify(reports, yrep, self.yield_agent.u_model(case["rel_width"]), case["ood"])
@@ -224,13 +322,58 @@ class Pramana:
         out["model_prediction_t_ha"] = round(model_pred, 4)
         out["candidate_yield_t_ha"] = round(case["y_pred"], 4)
         out["candidate_source"] = "user supplied" if inp.get("candidate_yield") not in (None, "") else "PRAMANA yield model"
-        if getattr(self, "engine_v2", None) is not None:
+        if getattr(self, "engine_v22", None) is not None:
+            out.update(self._verify_v22(case, reports, out))
+        elif getattr(self, "engine_v2", None) is not None:
             out.update(self._verify_v2(case, reports, out))
         out["units"] = UNITS
         out["model_version"] = getattr(self, "version", "1.0")
         out["timings_ms"] = {"yield_prediction": t_model, **getattr(self, "_last_timings_ms", {}),
                              "total": round(1000 * (time.perf_counter() - t_start), 2)}
         return out
+
+    def _verify_v22(self, case: dict, reports: dict, v1_out: dict) -> dict:
+        """v2.2 decision for one case (engine/v22.py). Output keeps the v2.1 'v2' block for the web app."""
+        row = pd.DataFrame([self.evidence_row(case, reports)])
+        row["y_model"] = case.get("y_model")
+        sc = self.engine_v22.score_table(row).iloc[0]
+        s = self.engine_v22.s
+        prov = case.get("input_provenance", {})
+        missing = []
+        for a, r in reports.items():
+            if r.abstained:
+                missing.append(f"{a.replace('_', ' ').title()} agent had no usable evidence (abstained).")
+        if is_missing(case.get("rain_dep_pct")):
+            missing.append("IMD rainfall for this season and year is not available (missing - not assumed normal).")
+        if case.get("lag1_log_missing") == 1 or case.get("mean3_log_missing") == 1:
+            missing.append("No official yield for this crop, state and season in recent years: history evidence is weak or absent.")
+        if not bool(case.get("interval_calibrated", 1.0)):
+            missing.append("The prediction range is not a calibrated 80% interval (fewer than 3 earlier official records).")
+        missing.append("NASA POWER weather and SoilGrids soil are not used in v2.2 (provenance could not be verified).")
+        if case.get("soil_source") == "field_test":
+            missing.append("A soil test was supplied: the Soil agent uses it as user-reported evidence.")
+        dec, risk, z = str(sc["decision"]), float(sc["risk"]), float(sc["candidate_z"])
+        head = {"ACCEPT": "ACCEPT - consistent with the evidence and a low estimated chance of a large error.",
+                "REVIEW": "REVIEW - ambiguous, or not enough evidence to decide; a person should check it before use.",
+                "FLAG": "FLAG - the evidence contradicts this value or a large error is likely; do not use without correction."}[dec]
+        expl = head + " Reason: " + str(sc["decision_reason"]) + "."
+        if bool(sc["is_claim"]):
+            expl += (f" The value is {z:.2f} interval half-widths from the model prediction "
+                     f"({'inside' if z <= 1 else 'outside'} the 80% interval; FLAG beyond {s.z_flag:.2f}).")
+        return {"decision": dec, "explanation": expl,
+                "decision_engine": "PRAMANA v2.2 (Part A agronomic vetoes + calibrated three-class error-risk model + "
+                                   "interval check for claimed values; abstains when local history is missing)",
+                "v1": {"decision": v1_out["decision"], "agronomic_consistency_score": v1_out["agronomic_consistency_score"],
+                       "explanation": v1_out["explanation"]},
+                "v2": {"decision": dec, "decision_reason": str(sc["decision_reason"]), "risk_of_large_error": round(risk, 4),
+                       "risk_definition": "Estimated chance that this value is more than 30% away from the official "
+                                          "yield (three-class logistic model on all rolling-origin cases 2004-2017; "
+                                          "calibrated, not a guarantee)",
+                       "tau_accept": round(s.tau_accept, 4), "tau_flag": round(s.tau_flag, 4), "part_a_veto": bool(sc["veto"]),
+                       "sufficient_evidence": bool(sc["sufficient_evidence"]), "claim_gate": bool(s.claim_gate),
+                       "is_claim": bool(sc["is_claim"]), "candidate_z": round(z, 3), "z_flag": round(s.z_flag, 3)},
+                "input_provenance": prov,
+                "missing_evidence": missing}
 
     def _verify_v2(self, case: dict, reports: dict, v1_out: dict) -> dict:
         """v2.1 two-part decision for one case; the v1 result is kept under 'v1' for comparison."""

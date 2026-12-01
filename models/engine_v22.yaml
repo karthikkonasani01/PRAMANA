@@ -1,0 +1,49 @@
+tau_accept: 0.13400402414486923
+tau_flag: 0.24937405302229193
+z_flag: 2.3814765415891013
+min_hist_confidence: 0.3
+require_calibrated_interval: true
+claim_gate: true
+abstain_rule: no_history
+claim_max_risk: true
+active_agents:
+- historical
+- crop_requirement
+- weather
+- soil
+risk_model: three-class logistic, C=0.1, all rolling-origin cases 2004-2017
+risk_coefficients:
+  intercept: -0.8655751916000417
+  rain_dep_pct: -0.018877382614541798
+  rain_missing: -0.12423331497519706
+  sd_log: 0.05112823336857454
+  n_prev: -0.027435333964469226
+  lag1_log_missing: 0.3035648467090629
+  district_log_missing: 0.17611393692763586
+  dev_mean3: 0.10757235857816164
+  dev_lag1: 0.22690992250023617
+  log_rel_width: -0.00530564340025122
+  ood: 0.17346108880828293
+  interval_calibrated: 0.07314600710346676
+  hist_abs_z: 0.04773646899736005
+  weather_stress: 0.05820062354781022
+  crop=Cassava: 0.04220519328843276
+  crop=Maize: -0.024196353184891665
+  crop=Potato: 0.05655800590707288
+  crop=Rice: -0.08238127652352042
+  crop=Sorghum: 0.00907490805130926
+  crop=Soybean: 0.06314380528535471
+  crop=Sweet potato: 0.06792073154601717
+  crop=Wheat: -0.036164446509992156
+interval_q: 1.7785591911496008
+interval_pool_years:
+- 2013
+- 2014
+- 2015
+- 2016
+- 2017
+predictor: 'M6-H {"base": "mean3", "learner": "ridge", "params": {"alpha": 1000.0},
+  "shrink": 1.0, "groups": ["hist"]}'
+train_years:
+- 1997
+- 2015

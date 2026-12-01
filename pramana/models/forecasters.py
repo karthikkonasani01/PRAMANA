@@ -110,15 +110,40 @@ class ResidualModel:
     shrink: float = 1.0
     use_state: bool = False
 
+    groups: tuple | None = None      # None = the v2.1 feature list (NUM); otherwise names from GROUPS
+
     NUM = ["rain_dep_pct", "log_rain_ratio", "rain_deficit", "rain_excess", "rainfed_x_dep",
            "t2m_anom", "tmax_anom", "tmin_winter_anom", "rh_anom", "srad_anom", "gwr_anom", "heat_excess",
            "soil_ph", "soil_oc_pct", "soil_clay_pct", "clay_x_dep",
            "momentum", "district_gap", "sd_log", "n_prev", "lag1_log_missing", "mean3_log_missing", "district_log_missing"]
+    # v2.2 feature groups (each group's benefit is tested separately, scripts/20_v22_development.py)
+    GROUPS = {
+        "rain": ["rain_dep_pct", "log_rain_ratio", "rain_deficit", "rain_excess", "rainfed_x_dep"],
+        "nasa": ["t2m_anom", "tmax_anom", "tmin_winter_anom", "rh_anom", "srad_anom", "gwr_anom", "heat_excess"],
+        "soil": ["soil_ph", "soil_oc_pct", "soil_clay_pct", "clay_x_dep"],
+        "hist": ["momentum", "district_gap", "sd_log", "n_prev", "lag1_log_missing", "mean3_log_missing", "district_log_missing"],
+        "missing": ["rain_missing"],
+        # agronomic rain response: drought harms more than surplus helps, scaled by the crop's rain dependence
+        "agro": ["deficit_mag", "excess_mag", "rainfed_x_deficit", "kharif_x_dep"],
+        "crop_rain": ["dep_x_" + c for c in ("Rice", "Wheat", "Maize", "Potato", "Sweet potato", "Sorghum", "Soybean", "Cassava")],
+        "trend": ["trend_gap"],
+    }
+
+    def num_features(self) -> list:
+        g = getattr(self, "groups", None)
+        if g is None:
+            return list(self.NUM)
+        return [f for name in g for f in self.GROUPS[name]]
 
     # ---------------------------------------------------------------- features
     def _derive(self, df: pd.DataFrame) -> pd.DataFrame:
         from pramana import config as C
         crops = C.crop_config()["crops"]
+        df = df.copy()
+        for c in df.columns:
+            if c not in ("crop", "season", "state", "window", "split", "record_category", "record_issue", "source") \
+                    and df[c].dtype == object:
+                df[c] = pd.to_numeric(df[c], errors="coerce")
         x = pd.DataFrame(index=df.index)
         x["rain_dep_pct"] = df["rain_dep_pct"].clip(-90, 200)
         x["log_rain_ratio"] = np.log((df["rain_season_mm"] + 10) / (df["rain_normal_mm"] + 10))
@@ -138,6 +163,16 @@ class ResidualModel:
         x["momentum"] = df["lag1_log"] - df["mean3_log"]
         x["district_gap"] = df["district_log"] - df["mean3_log"]
         x["sd_log"] = df["sd_log"].fillna(df["crop"].map(self.sd_med_)).fillna(0.15)
+        if getattr(self, "groups", None) is not None:
+            dep = df["rain_dep_pct"].clip(-90, 200) / 100
+            x["rain_missing"] = df["rain_dep_pct"].isna().astype(float)
+            x["deficit_mag"] = np.maximum(-dep, 0)
+            x["excess_mag"] = np.maximum(dep - 0.2, 0)
+            x["rainfed_x_deficit"] = rf * x["deficit_mag"]
+            x["kharif_x_dep"] = (df["window"] == "KH").astype(float) * dep
+            for c in ("Rice", "Wheat", "Maize", "Potato", "Sweet potato", "Sorghum", "Soybean", "Cassava"):
+                x["dep_x_" + c] = (df["crop"] == c).astype(float) * dep
+            x["trend_gap"] = (df["trend_log"] - df["mean3_log"]).clip(-1, 1)
         for c in ("n_prev", "lag1_log_missing", "mean3_log_missing", "district_log_missing"):
             x[c] = df[c]
         x["crop"], x["season"] = df["crop"].to_numpy(), df["season"].to_numpy()
@@ -151,7 +186,7 @@ class ResidualModel:
         return ["crop", "season"] + (["state"] if self.use_state else [])
 
     def _pipe(self, loss="squared_error", alpha=0.5):
-        pre = ColumnTransformer([("num", StandardScaler(), self.NUM),
+        pre = ColumnTransformer([("num", StandardScaler(), self.num_features()),
                                  ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), self._cats())])
         return Pipeline([("prep", pre), ("m", _learner(self.learner, self.params, loss, alpha))])
 
@@ -159,13 +194,17 @@ class ResidualModel:
         return df[BASELINES[self.baseline]].to_numpy(dtype=float)
 
     # ---------------------------------------------------------------- api
-    def fit(self, train: pd.DataFrame, interval_alphas=(0.1, 0.9)) -> "ResidualModel":
+    def fit(self, train: pd.DataFrame, interval_alphas=(0.1, 0.9), fit_intervals: bool = True) -> "ResidualModel":
         self.clim_ = train.groupby(["state", "window"])[ANOM_COLS].mean()
         self.sd_med_ = train.groupby("crop")["sd_log"].median()
         X = self._derive(train)
         r = np.log(train["yield_t_ha"].to_numpy()) - self.base_log(train)
         self.point_ = self._pipe().fit(X, r)
         # interval: quantile gradient boosting on the residual target (heteroscedastic), whatever the point learner
+        self.train_years_ = (int(train["year"].min()), int(train["year"].max()))
+        if not fit_intervals:
+            self.q_ = None
+            return self
         q_learner = self.learner if self.learner in ("hgb", "gbr") else "gbr"
         self.q_ = [Pipeline([("prep", self._pipe().named_steps["prep"]),
                              ("m", _learner(q_learner, {} if q_learner != self.learner else self.params, "quantile", a))]).fit(X, r)

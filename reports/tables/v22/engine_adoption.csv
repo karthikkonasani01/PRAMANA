@@ -1,0 +1,19 @@
+candidate,check,pass
+v2.2a engine,false rejection <= 5.5%,True
+v2.2a engine,genuine claims flagged <= v2.1 structure,True
+v2.2a engine,entry errors accepted <= v2.1 structure + 0.5,False
+v2.2a engine,no-history FLAG < v2.1 structure,True
+v2.2a engine,AUROC diff CI lower bound > -1 point,False
+v2.2a engine,ADOPT,False
+v2.2b engine,false rejection <= 5.5%,True
+v2.2b engine,genuine claims flagged <= v2.1 structure,True
+v2.2b engine,entry errors accepted <= v2.1 structure + 0.5,True
+v2.2b engine,no-history FLAG < v2.1 structure,True
+v2.2b engine,AUROC diff CI lower bound > -1 point,True
+v2.2b engine,ADOPT,True
+v2.2c engine,false rejection <= 5.5%,True
+v2.2c engine,genuine claims flagged <= v2.1 structure,True
+v2.2c engine,entry errors accepted <= v2.1 structure + 0.5,True
+v2.2c engine,no-history FLAG < v2.1 structure,True
+v2.2c engine,AUROC diff CI lower bound > -1 point,True
+v2.2c engine,ADOPT,True

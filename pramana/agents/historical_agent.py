@@ -33,6 +33,12 @@ from pramana.agents.base import CRITICAL, INFO, OK, WARNING, Agent, AgentReport,
 class HistoricalEvidenceAgent(Agent):
     name = "historical"
 
+    # decision constants (register AGR-126 and the envelope rows); class attributes so that the v2.2 sensitivity
+    # analysis (scripts/24_v22_sensitivity.py) can vary them; defaults are the v2.1 values
+    Z_WARN = 3.5
+    ENVELOPE_HI = 2.5
+    ENVELOPE_LO = 0.25
+
     def __init__(self, min_years_full: int = 8, sigma_floor: float = 0.06):
         self.min_years_full = min_years_full
         self.sigma_floor = sigma_floor          # 6% minimum spread in log-space
@@ -99,7 +105,7 @@ class HistoricalEvidenceAgent(Agent):
         flags = []
         if abs(z) > 6:
             sev = WARNING; flags.append("FAR_FROM_HISTORICAL_TREND")
-        elif abs(z) > 3.5:
+        elif abs(z) > HistoricalEvidenceAgent.Z_WARN:
             sev = WARNING; flags.append("UNUSUAL_VS_HISTORY")
         elif abs(z) > 2:
             sev = INFO
@@ -236,7 +242,7 @@ class HistoricalEvidenceAgent(Agent):
                 s_env = ramp_down(1 / ratio_lo, 1.15, 4.0)
             else:
                 s_env = 1.0
-            if (ratio_hi > 2.5 or ratio_lo < 0.25) and n >= 5:
+            if (ratio_hi > self.ENVELOPE_HI or ratio_lo < self.ENVELOPE_LO) and n >= 5:
                 sev = CRITICAL; flags.append("OUTSIDE_HISTORICAL_ENVELOPE")
             elif ratio_hi > 1.5 or ratio_lo < 0.5:
                 sev = WARNING

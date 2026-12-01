@@ -12,7 +12,7 @@ def client(pr):            # `pr` skips the module when the model has not been t
 
 
 # "normal" is ACCEPT with the pinned versions (requirements-lock.txt) and may be REVIEW with others
-# Documented decisions of the deployed engine (v2.1). Contradictions that are Part A vetoes must be FLAG;
+# Documented decisions of the deployed engine (v2.1 and v2.2). Contradictions that are Part A vetoes must be FLAG;
 # contradictions that are only warnings (season mismatch, bumper claim in a drought) must never be ACCEPTed.
 EXPECTED = {"normal": {"ACCEPT", "REVIEW"}, "drought_ok": {"ACCEPT", "REVIEW"}, "unit_error": {"FLAG"},
             "season": {"REVIEW", "FLAG"}, "drought": {"REVIEW", "FLAG"}, "soil": {"FLAG"}, "audit": {"FLAG"},
@@ -34,8 +34,13 @@ def test_meta(client):
 
 def test_case_inputs(client):
     r = client.get("/api/case", params={"crop": "Rice", "state": "Punjab", "season": "Kharif", "year": 2012}).json()
-    assert r["record_exists"] and r["split"] == "test"
-    assert r["inputs"]["t2m"] is not None and r["inputs"]["soil_ph"] is not None
+    assert r["record_exists"]
+    assert r["inputs"]["rain_season_mm"] is not None          # IMD rainfall: verified source, always used
+    if client.get("/api/provenance").json()["model_version"] == "2.2":
+        # v2.2 primary configuration: NASA POWER and SoilGrids are excluded (provenance unverified)
+        assert r["inputs"]["t2m"] is None and r["inputs"]["soil_ph"] is None
+    else:
+        assert r["split"] == "test" and r["inputs"]["t2m"] is not None and r["inputs"]["soil_ph"] is not None
 
 
 @pytest.mark.parametrize("preset_id", list(EXPECTED))
@@ -106,7 +111,10 @@ def test_result_carries_timings_explanation_and_provenance(client):
     r = client.post("/api/verify", json={"crop": "Rice", "state": "Punjab", "season": "Kharif", "year": 2012, "save": False}).json()
     assert {"yield_prediction", "historical", "crop_requirement", "weather", "soil", "total"} <= set(r["timings_ms"])
     groups = {g["group"] for g in r["what_moved"]}
-    assert {"weather", "recent_yields", "soil"} <= groups
+    if r["model_version"] == "2.2":       # weather-free predictor: only history inputs can move the prediction
+        assert "recent_yields" in groups and not ({"weather", "soil"} & groups)
+    else:
+        assert {"weather", "recent_yields", "soil"} <= groups
     assert r["provenance"]["model_sha256"] and r["provenance"]["config_sha256"]
     m = client.get("/api/meta").json()
     assert "Punjab" in m["state_locations"]

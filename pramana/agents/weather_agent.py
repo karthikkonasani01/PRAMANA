@@ -162,8 +162,17 @@ class WeatherAgent(Agent):
                 flags.append("SOIL_MOISTURE_DEFICIT")
 
         # ---------------------------------------------------------------- 5. weather response direction
-        y, y_cf = case.get("y_pred"), case.get("y_cf_normal")
-        if stress >= 0.25 and not is_missing(y) and not is_missing(y_cf) and y_cf > 0:
+        y, y_cf, y_mod = case.get("y_pred"), case.get("y_cf_normal"), case.get("y_model")
+        weather_free = (not is_missing(y_cf) and not is_missing(y_mod) and abs(y_cf - y_mod) <= 1e-9 * max(1.0, abs(y_mod)))
+        if stress >= 0.25 and weather_free and not is_missing(y) and abs(y - y_mod) <= 1e-9 * max(1.0, abs(y_mod)):
+            # v2.2: the predictor does not use weather, so there is no weather response to check. A stressful season
+            # is reported to the reviewer; it is not treated as evidence that the prediction is wrong.
+            items.append(Evidence("weather_response", "consistency", 1.0, INFO,
+                                  f"Stress this season: {', '.join(stress_txt)}. The v2.2 predictor uses recent official "
+                                  "yields only, so this stress is NOT reflected in the prediction; a reviewer may expect "
+                                  "a lower yield.", value=0.0, expected="(not checked: weather-free predictor)",
+                                  source="IMD rainfall (observed)", weight=0.0))
+        elif stress >= 0.25 and not is_missing(y) and not is_missing(y_cf) and y_cf > 0:
             delta = y / y_cf - 1
             # no penalty if the model lowers its prediction by >= 5% under stress; full penalty
             # (scaled by stress) if it raises it by 25% or more

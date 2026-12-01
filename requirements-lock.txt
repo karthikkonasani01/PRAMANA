@@ -1,0 +1,19 @@
+# Exact versions that produced reports/ - Python 3.11.9 (Windows 11, x86-64).
+# Generated with pip freeze, filtered to this project's packages (requirements.txt + pydantic_core, starlette).
+# Install with: pip install -r requirements-lock.txt   (requires Python 3.11.9 or a compatible 3.11.x)
+fastapi==0.165.0
+httpx==0.29.0
+joblib==1.6.0
+matplotlib==3.11.2
+numpy==2.4.6
+pandas==3.1.1
+pydantic==2.14.4
+pydantic_core==2.50.5
+pytest==9.2.0
+PyYAML==6.0.4
+requests==2.34.2
+scikit-learn==1.9.1
+scipy==1.17.1
+starlette==1.10.0
+tabulate==0.10.0
+uvicorn==0.54.0

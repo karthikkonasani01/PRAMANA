@@ -1,0 +1,36 @@
+{
+  "log": {
+    "raw_rows_all_countries": 28242,
+    "india_rows": 4048,
+    "duplicates_removed": 664,
+    "after_dedup": 3384,
+    "outliers_removed": 242,
+    "after_outliers": 3142,
+    "n_crops": 8
+  },
+  "differences": {
+    "crops_in_file": [
+      "Cassava",
+      "Maize",
+      "Potatoes",
+      "Rice, paddy",
+      "Sorghum",
+      "Soybeans",
+      "Sweet potatoes",
+      "Wheat"
+    ],
+    "n_crops_in_file": 8,
+    "n_crops_stated_in_paper": 6,
+    "rainfall_unique_values": [
+      1083.0
+    ],
+    "paper_table1_rainfall": {
+      "mean": 1149.49,
+      "std": 100.19,
+      "min": 935.9,
+      "max": 1401.4
+    },
+    "rows_per_crop_year_median": 19.0
+  },
+  "twin_rate_paper_split": 1.0
+}

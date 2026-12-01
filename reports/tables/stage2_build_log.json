@@ -1,0 +1,19 @@
+{
+  "apy_state_records": 3003,
+  "implausible_removed": 7,
+  "final_records": 2996,
+  "missing_rain": 0,
+  "missing_nasa": 0,
+  "missing_soil": 0,
+  "by_split": {
+    "train": 2210,
+    "test": 443,
+    "validation": 343
+  },
+  "states": 32,
+  "record_category": {
+    "consistent record": 2023,
+    "real season event": 498,
+    "record problem": 475
+  }
+}

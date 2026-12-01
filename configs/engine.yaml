@@ -1,0 +1,41 @@
+# PRAMANA Verification Engine settings.
+#
+#   ACS = sum_a  w_a * c_a * s_a / sum_a w_a * c_a   -   U
+#   U   = lambda_model * u_model + lambda_ood * u_ood + lambda_coverage * (1 - evidence coverage)
+#
+# w_a  agent weight (below), c_a agent confidence, s_a agent score.
+# Weights are priors justified in the report (historical evidence is the most direct check
+# of an output; soil is weakest because only state averages are available) and are
+# stress-tested by the sensitivity analysis in scripts/04_evaluate.py.
+
+weights:
+  historical: 0.35
+  crop_requirement: 0.25
+  weather: 0.25
+  soil: 0.15
+
+uncertainty_penalty:
+  lambda_model: 0.10
+  lambda_ood: 0.10
+  lambda_coverage: 0.10
+  ood_ramp: [0.90, 0.99]       # no penalty below the 90th percentile of training distances
+
+decision:
+  # Thresholds on the ACS. Defaults; scripts/04_evaluate.py re-calibrates them on the
+  # validation years and stores the result in models/engine_calibrated.yaml.
+  accept_threshold: 0.80
+  flag_threshold: 0.55
+  # A CRITICAL finding from any agent always gives FLAG (veto).
+  critical_veto: true
+  # If warnings come from two or more different agents, the case cannot be ACCEPTED.
+  corroboration_rule: true
+
+calibration:
+  # FLAG threshold: highest value that flags at most this share of reliable validation cases.
+  max_false_rejection: 0.05
+  # ACCEPT threshold: smallest value with at most this share of unreliable cases among
+  # accepted validation cases.
+  max_unreliable_share_in_accept: 0.10
+  # Ground truth used for calibration and evaluation (absolute % error of the candidate).
+  reliable_ape: 0.15
+  unreliable_ape: 0.30

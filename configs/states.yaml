@@ -1,0 +1,70 @@
+# State-level spatial configuration for PRAMANA.
+#
+# imd_subdivisions: IMD meteorological sub-divisions whose rainfall is averaged (simple
+#   mean) to give a state value. Spelling follows the IMD file (incl. "MATATHWADA").
+# nasa_points / soilgrids: the representative cropland points used for NASA POWER and
+#   SoilGrids are listed in scripts/fetch_nasa_power.py and scripts/fetch_soilgrids.py.
+#
+# Known limitation: a simple mean of sub-divisions is not area-weighted, and a few
+# sub-divisions span two states (e.g. KONKAN & GOA). This is documented in the report.
+
+imd_subdivisions:
+  Andaman and Nicobar Islands: [ANDAMAN & NICOBAR ISLANDS]
+  Andhra Pradesh: [COASTAL ANDHRA PRADESH, RAYALSEEMA]
+  Arunachal Pradesh: [ARUNACHAL PRADESH]
+  Assam: [ASSAM & MEGHALAYA]
+  Bihar: [BIHAR]
+  Chandigarh: [HARYANA DELHI & CHANDIGARH]
+  Chhattisgarh: [CHHATTISGARH]
+  Dadra and Nagar Haveli: [GUJARAT REGION]
+  Goa: [KONKAN & GOA]
+  Gujarat: [GUJARAT REGION, SAURASHTRA & KUTCH]
+  Haryana: [HARYANA DELHI & CHANDIGARH]
+  Himachal Pradesh: [HIMACHAL PRADESH]
+  Jammu and Kashmir: [JAMMU & KASHMIR]
+  Jharkhand: [JHARKHAND]
+  Karnataka: [COASTAL KARNATAKA, NORTH INTERIOR KARNATAKA, SOUTH INTERIOR KARNATAKA]
+  Kerala: [KERALA]
+  Madhya Pradesh: [WEST MADHYA PRADESH, EAST MADHYA PRADESH]
+  Maharashtra: [KONKAN & GOA, MADHYA MAHARASHTRA, MATATHWADA, VIDARBHA]
+  Manipur: [NAGA MANI MIZO TRIPURA]
+  Meghalaya: [ASSAM & MEGHALAYA]
+  Mizoram: [NAGA MANI MIZO TRIPURA]
+  Nagaland: [NAGA MANI MIZO TRIPURA]
+  Odisha: [ORISSA]
+  Puducherry: [TAMIL NADU]
+  Punjab: [PUNJAB]
+  Rajasthan: [WEST RAJASTHAN, EAST RAJASTHAN]
+  Sikkim: [SUB HIMALAYAN WEST BENGAL & SIKKIM]
+  Tamil Nadu: [TAMIL NADU]
+  Telangana: [TELANGANA]
+  Tripura: [NAGA MANI MIZO TRIPURA]
+  Uttar Pradesh: [EAST UTTAR PRADESH, WEST UTTAR PRADESH]
+  Uttarakhand: [UTTARAKHAND]
+  West Bengal: [GANGETIC WEST BENGAL, SUB HIMALAYAN WEST BENGAL & SIKKIM]
+
+# APY season name -> weather window. Crop year Y in the APY data is the agricultural
+# year Y-(Y+1): kharif is Jun-Sep of Y, rabi is Oct of Y to Mar of Y+1.
+#   KH = Jun-Sep (Y)      RB = Oct (Y) - Mar (Y+1)      SM = Mar-May (Y)      AN = Jan-Dec (Y)
+season_window:
+  Kharif: KH
+  Autumn: KH
+  Rabi: RB
+  Summer: SM
+  Whole Year: AN
+  Winter: RB          # Winter rice (Sali/Aman) is monsoon-grown -> overridden below
+season_window_overrides:
+  Rice:
+    Winter: KH
+
+# Long-period average (normal) rainfall: years used for the state-season climatology.
+rainfall_normal_years: [1961, 2010]
+
+# Time split used everywhere (crop years).
+split:
+  train: [1997, 2009]
+  validation: [2010, 2011]
+  test: [2012, 2014]
+
+# Minimum harvested area for a state-crop-season record to be used (hectares).
+min_area_ha: 1000

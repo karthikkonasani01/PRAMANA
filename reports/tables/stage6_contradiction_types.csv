@@ -1,0 +1,9 @@
+kind,cases,flagged_pct,detected_pct,vetoed_pct
+above_ceiling,50,100.0,100.0,100.0
+crop_climate,50,100.0,100.0,100.0
+impossible_soil,50,100.0,100.0,100.0
+impossible_weather,50,100.0,100.0,100.0
+unit_error_div10,50,100.0,100.0,76.0
+season_mismatch,50,100.0,100.0,10.0
+unit_error_x10,50,100.0,100.0,94.0
+drought_bumper,50,98.0,98.0,0.0

@@ -1,0 +1,128 @@
+# Agronomic knowledge used by the Crop Requirement and Soil agents.
+#
+# Sources
+#  [ECOCROP]  FAO ECOCROP database, values copied from data/raw/ecocrop/EcoCrop_DB.csv
+#             (mirror: github.com/OpenCLIM/ecocrop). Temperatures are growing-season
+#             mean temperatures (deg C); rainfall is ANNUAL precipitation (mm); pH in water.
+#             TMIN/TOPMN/TOPMX/TMAX = absolute min / optimal min / optimal max / absolute max.
+#             KTMP = killing temperature (deg C).
+#  [DES]      Directorate of Economics & Statistics, Govt. of India, Table 14.4 "State-wise
+#             percent coverage of irrigated area under principal crops 2007-08".
+#             rainfed_dependency = 1 - irrigated share. "assumed" marks values not in DES.
+#  [HEAT]     Heat-stress thresholds for the daily maximum temperature, informed by
+#             Lobell et al. 2012 (Nature Climate Change 2:186) for wheat (>34 C),
+#             Jagadish et al. 2007 (J. Exp. Bot. 58:1627) for rice anthesis (>35 C), and
+#             Hatfield & Prueger 2015 (Weather & Climate Extremes 10:4) for other crops.
+#             These are defaults to be refined; they enter the sensitivity analysis.
+#  [CEILING]  Upper bound for a STATE-AVERAGE yield (t/ha). Set well above the best Indian
+#             state averages; a prediction above it is physically implausible.
+#             APY "Rice" is reported as rice (not paddy).
+#
+# season_status: primary (normal season), secondary (grown somewhere, less common),
+# anything not listed is "invalid" for the crop.
+
+crops:
+  Rice:
+    ecocrop: {scientific_name: Oryza sativa, TMIN: 10, TOPMN: 20, TOPMX: 30, TMAX: 36,
+              RMIN: 1000, ROPMN: 1500, ROPMX: 2000, RMAX: 4000,
+              PHMIN: 4.5, PHOPMN: 5.5, PHOPMX: 7.0, PHMAX: 9.0, KTMP: null}
+    heat_threshold_tmax: 35
+    yield_ceiling_t_ha: 6.5
+    plausible_min_t_ha: 0.2
+    rainfed_dependency: 0.431
+    season_status: {primary: [Kharif, Autumn, Winter], secondary: [Rabi, Summer, Whole Year]}
+  Wheat:
+    ecocrop: {scientific_name: Triticum aestivum, TMIN: 5, TOPMN: 15, TOPMX: 23, TMAX: 27,
+              RMIN: 300, ROPMN: 750, ROPMX: 900, RMAX: 1600,
+              PHMIN: 5.5, PHOPMN: 6.0, PHOPMX: 7.0, PHMAX: 8.5, KTMP: 0}
+    heat_threshold_tmax: 34
+    yield_ceiling_t_ha: 7.0
+    plausible_min_t_ha: 0.2
+    rainfed_dependency: 0.091
+    season_status: {primary: [Rabi], secondary: [Winter, Whole Year, Summer]}
+  Maize:
+    ecocrop: {scientific_name: Zea mays, TMIN: 10, TOPMN: 18, TOPMX: 33, TMAX: 47,
+              RMIN: 400, ROPMN: 600, ROPMX: 1200, RMAX: 1800,
+              PHMIN: 4.5, PHOPMN: 5.0, PHOPMX: 7.0, PHMAX: 8.5, KTMP: null}
+    heat_threshold_tmax: 38
+    yield_ceiling_t_ha: 10.0
+    plausible_min_t_ha: 0.2
+    rainfed_dependency: 0.765
+    season_status: {primary: [Kharif, Rabi], secondary: [Summer, Autumn, Winter, Whole Year]}
+  Potato:
+    ecocrop: {scientific_name: Solanum tuberosum, TMIN: 7, TOPMN: 15, TOPMX: 25, TMAX: 30,
+              RMIN: 250, ROPMN: 500, ROPMX: 800, RMAX: 2000,
+              PHMIN: 4.2, PHOPMN: 5.0, PHOPMX: 6.2, PHMAX: 8.5, KTMP: 0}
+    heat_threshold_tmax: 32
+    yield_ceiling_t_ha: 50.0
+    plausible_min_t_ha: 2.0
+    rainfed_dependency: 0.15          # assumed (mostly irrigated in the Indo-Gangetic plains)
+    season_status: {primary: [Rabi, Winter, Whole Year], secondary: [Kharif, Summer, Autumn]}
+  Sweet potato:
+    ecocrop: {scientific_name: Ipomoea batatas, TMIN: 10, TOPMN: 18, TOPMX: 28, TMAX: 38,
+              RMIN: 350, ROPMN: 750, ROPMX: 2000, RMAX: 5000,
+              PHMIN: 4.0, PHOPMN: 5.0, PHOPMX: 7.0, PHMAX: 8.7, KTMP: 5}
+    heat_threshold_tmax: 38
+    yield_ceiling_t_ha: 40.0
+    plausible_min_t_ha: 1.0
+    rainfed_dependency: 0.5           # assumed
+    season_status: {primary: [Kharif, Whole Year, Rabi], secondary: [Summer, Winter, Autumn]}
+  Sorghum:
+    ecocrop: {scientific_name: Sorghum bicolor, TMIN: 8, TOPMN: 22, TOPMX: 35, TMAX: 40,
+              RMIN: 300, ROPMN: 400, ROPMX: 600, RMAX: 700,
+              PHMIN: 5.0, PHOPMN: 5.5, PHOPMX: 7.5, PHMAX: 8.0, KTMP: null}
+    heat_threshold_tmax: 40
+    yield_ceiling_t_ha: 5.0
+    plausible_min_t_ha: 0.1
+    rainfed_dependency: 0.915
+    season_status: {primary: [Kharif, Rabi], secondary: [Summer, Whole Year, Autumn]}
+  Soybean:
+    ecocrop: {scientific_name: Glycine max, TMIN: 10, TOPMN: 20, TOPMX: 33, TMAX: 38,
+              RMIN: 450, ROPMN: 600, ROPMX: 1500, RMAX: 1800,
+              PHMIN: 4.5, PHOPMN: 5.5, PHOPMX: 6.5, PHMAX: 8.4, KTMP: null}
+    heat_threshold_tmax: 38
+    yield_ceiling_t_ha: 4.0
+    plausible_min_t_ha: 0.1
+    rainfed_dependency: 0.988
+    season_status: {primary: [Kharif], secondary: [Whole Year, Rabi]}
+  Cassava:
+    ecocrop: {scientific_name: Manihot esculenta, TMIN: 10, TOPMN: 20, TOPMX: 29, TMAX: 35,
+              RMIN: 500, ROPMN: 1000, ROPMX: 1500, RMAX: 5000,
+              PHMIN: 4.0, PHOPMN: 5.5, PHOPMX: 8.0, PHMAX: 9.0, KTMP: 0}
+    heat_threshold_tmax: 40
+    yield_ceiling_t_ha: 60.0
+    plausible_min_t_ha: 2.0
+    rainfed_dependency: 0.6           # assumed (rainfed in Kerala, partly irrigated in Tamil Nadu)
+    season_status: {primary: [Whole Year, Kharif], secondary: [Rabi, Summer, Autumn, Winter]}
+
+# State overrides of rainfed_dependency from [DES] 2007-08 (1 - irrigated %/100).
+rainfed_dependency_state:
+  Punjab: {Rice: 0.006, Maize: 0.356, Wheat: 0.014}
+  Madhya Pradesh: {Rice: 0.846, Sorghum: 0.998, Maize: 0.980, Wheat: 0.161, Soybean: 0.998}
+  Maharashtra: {Rice: 0.736, Sorghum: 0.909, Maize: 0.853, Wheat: 0.252, Soybean: 0.996}
+  Uttar Pradesh: {Rice: 0.228, Sorghum: 0.993, Maize: 0.683, Wheat: 0.024, Soybean: 0.987}
+  West Bengal: {Rice: 0.516, Maize: 0.826, Wheat: 0.260}
+  Odisha: {Rice: 0.536, Maize: 0.841, Wheat: 0.000}
+
+# Indian soil-test fertility ratings (Rajendiran, Dotaniya & Vassanda Coumar 2020,
+# Indian Farming 70(3):18-21, adopted from Dhyan-Singh et al. 2005).
+# Organic carbon in %, available N/P/K in kg/ha.
+soil_fertility_ratings:
+  organic_carbon_pct: {low: 0.50, high: 0.75}
+  available_N_kg_ha: {low: 280, high: 560}
+  available_P_kg_ha: {low: 10, high: 25}
+  available_K_kg_ha: {low: 120, high: 280}
+
+# Physical plausibility limits used for input validation (anything outside is an error).
+plausibility:
+  rain_annual_mm: [50, 12000]
+  rain_season_mm: [0, 9000]
+  t2m_c: [-15, 45]
+  tmax_c: [-5, 52]
+  tmin_c: [-35, 35]
+  rh_pct: [0, 100]
+  gwr: [0, 1]
+  soil_ph: [3.0, 11.0]
+  soil_oc_pct: [0.0, 15.0]
+  soil_clay_pct: [0, 100]
+  soil_sand_pct: [0, 100]

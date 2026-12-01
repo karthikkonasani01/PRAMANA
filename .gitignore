@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+data/raw/*/cache/
+*.refetched.csv
+runs/
+.venv/
+__pycache__/
+.pytest_cache/
+.coverage

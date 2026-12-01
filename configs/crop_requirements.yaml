@@ -1,3 +1,12 @@
+# v2 NOTE (Phase 8, see reports/AGRONOMIC_THRESHOLD_REGISTER.csv and AGRONOMIC_KNOWLEDGE_REPORT.md):
+#  - ECOCROP values: verified against data/raw/ecocrop/EcoCrop_DB.csv (0 of 104 differ).
+#  - heat_threshold_tmax: compared with the Feb-Mar (Rabi) or season mean of NASA POWER *monthly maximum* T2M_MAX,
+#    not with daily or anthesis-hour temperatures used in the cited papers, so the numbers are ENGINEERING
+#    ASSUMPTIONS informed by (not taken from) the literature. Maize/soybean 38 C and the potato, sweet potato and
+#    cassava values are not supported by the cited source (register status NOT SUPPORTED).
+#  - yield_ceiling_t_ha and plausible_min_t_ha: expert-set constants (rice and wheat partly supported by published
+#    yield potentials). Their decision effect is bounded by the Crop Requirement agent ablation (ROBUSTNESS report).
+#  - Values were NOT changed in v2: changing them would alter v1-comparable behaviour without a validated metric.
 # Agronomic knowledge used by the Crop Requirement and Soil agents.
 #
 # Sources

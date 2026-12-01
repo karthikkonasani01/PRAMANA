@@ -70,3 +70,32 @@ returned data, in the order (+,+), (+,−), (−,+), (−,−)).
 - data.gov.in releases: Government Open Data License – India.
 - FAO ECOCROP: Food and Agriculture Organization of the United Nations.
 - Kaggle datasets: see each dataset page for its licence and citation.
+
+---
+
+## v2 verification status (2026-12-01)
+
+Full details: `reports/DATASET_PROVENANCE_REPORT.md`, `reports/DATASET_AUTHENTICITY_REPORT.md`, `reports/PROVENANCE_MIRROR_CHECKS.csv`.
+
+| File | Matched to a public copy? | Status |
+|---|---|---|
+| `base_kaggle/*.csv` (5 files) | Exact SHA-256 match: github.com/gnatnib/crop_yield_prediction @ 8477c251 (+3 more repos for yield_df.csv) | Integrity VERIFIED; Kaggle page/licence not readable (UNVERIFIED) |
+| `district_apy/crop_production_district.csv` | Exact match: ritveek19/EDA_CropProduction @ 072b0d24 (+2 repos); 1997–2014 totals agree with the DES-sourced India Data Portal extract for 97–98% of keys | Integrity VERIFIED; data.gov.in licence page unreachable (GODL-India UNVERIFIED) |
+| `imd_rainfall/*.csv` | Exact match: Osprey-DS/Rainfall-Measurement-in-INDIA-in-the-time-of-1901-to-2015 (master) and Subhankar29/Block-chain-based-smart-farmer-Insurance (master); values identical to an independent 1901–2017 copy | Integrity VERIFIED; licence UNVERIFIED |
+| `ecocrop/EcoCrop_DB.csv` | Exact match: OpenCLIM/ecocrop main @ f13577f4 (OGL v3.0, DOI 10.5281/zenodo.10843625) | VERIFIED as the OpenCLIM copy |
+| `nasa_power/...csv` | No public copy; API refused from the build environment | **UNVERIFIED** — only 1 of 693 rows is rebuilt from a saved API answer (`tests/fixtures/`); the API version v2.10.1 rests on a note in that fixture |
+| `soilgrids/...csv` | No public copy; API refused from the build environment | **UNVERIFIED and FLAGGED** — ISRIC documentation (FAQ last updated 2026-01-27) says the SoilGrids REST service was temporarily paused, which conflicts with "downloaded November 2026" above. No cached API answers are shipped. The results do not depend on these values (ROBUSTNESS_AND_ABLATION_REPORT) |
+
+Corrections to the text above:
+* "downloaded November 2026" (NASA POWER, SoilGrids) is the project's own record and cannot be confirmed; no request log exists.
+* The tests rebuild **one** NASA row from a saved answer and **one** SoilGrids row from numbers typed into the test, not from saved API answers.
+* In the district APY file, "production (t)" is not tonnes for every crop (coconut in nuts, cotton and jute in bales). The 8 PRAMANA crops are in tonnes.
+* NASA POWER asks for this acknowledgement: "The data was obtained from National Aeronautics and Space Administration (NASA) Langley Research Center's Prediction Of Worldwide Energy Resources (POWER) project funded through the NASA Earth Science Division."
+* To verify NASA POWER and SoilGrids independently, run `python scripts/verify_refetch.py` on a machine with normal internet access. It writes the raw answers, timestamps, checksums and a comparison to `data/verification/<UTC time>/` and never touches this folder. If the SoilGrids REST API is still paused, it records the exact error; ISRIC's WCS service is the documented alternative (not implemented).
+
+## External data added in v2 (untouched test 2015–2017)
+
+| File | Source | Licence | Status |
+|---|---|---|---|
+| `data/external/idp_apy_8crops_1997_2017.csv` (extract) | India Data Portal "Crop Wise Area Production Yield" (source: DES, MoA&FW), public copy github.com/Suryansh2301/crop-prediction @ e7223397 (SHA-256 in `data/external/EXTRACT_INFO.json`) | Open Data Commons Attribution (confirmed on the IDP page) | Matches the local APY file on the overlap (99.2% of state yields within 1%) |
+| `data/external/raw/Sub_Division_IMD_2017.csv` | IMD sub-divisional monthly rainfall 1901–2017 (data.gov.in), public GitHub copy | as IMD row above | Value-identical to the local file for 1901–2015 |

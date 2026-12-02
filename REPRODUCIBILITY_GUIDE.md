@@ -133,3 +133,15 @@ python scripts/check_environment.py           # packages vs lock + every model l
 * `FREEZE_v22.json` was written at 23:00:43 UTC on 2026-12-01 and committed under tag `v2.2-freeze` before 2018–2022 data were extracted.
 * The final test was run once. Its output is committed unchanged under tag `v2.2-final-test`.
 * Changing any frozen file makes `26_v22_final_test.py` refuse to run.
+
+### Clean-environment reproduction of v2.2 (2026-12-02)
+
+**Setup:** fresh clone of 98bdfc7 and a fresh uv environment from `requirements-lock.txt`.
+
+**Results**
+* `check_environment.py`: OK.
+* `pytest`: 160 passed.
+* `run_all.py` stages 00–26 took ≈ 71 min.
+* **Identical:** all v2.1 tables; all v2.2 development outputs; the stage-25 refit (behaviour); the stage-26 final test (every table and per-case file, difference 0.0).
+* **Restore step needed:** the first stage-26 attempt was refused by the freeze check because of byte-unstable regenerated artifacts. Hence the restore step described above.
+* **Known difference:** KNOWN-1 (one v1-baseline decision; `FINAL_SOFTWARE_TEST_REPORT.md` §3).

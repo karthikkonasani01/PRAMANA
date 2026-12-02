@@ -37,9 +37,9 @@ Before/after numbers are in `V2_1_VS_V2_2_COMPARISON.md`.
 * Scripts:
   * `scripts/19_v22_panel.py` … `28_v22_figures.py`
   * `scripts/check_environment.py`
-* Tests: `tests/test_serialization.py` (20), `tests/test_v22.py` (18). The API and E2E tests are version-aware, and the E2E test requires ACCEPT, REVIEW and FLAG.
+* Tests: `tests/test_serialization.py` (22), `tests/test_v22.py` (18). The API and E2E tests are version-aware, and the E2E test requires ACCEPT, REVIEW and FLAG.
 * `FREEZE_v22.json`: SHA-256 of 58 files frozen before the 2018–2022 test.
-* `run_all.py` stages 19–26. Stage 25 checks that a refit is behaviourally identical to the frozen model; stage 26 re-runs the final test and compares it with the committed results.
+* `run_all.py` stages 19–26. Stage 25 checks that a refit is behaviourally identical to the frozen model; stage 26 re-runs the final test and compares it with the committed results. Before stage 26, byte-unstable frozen data and model artifacts are restored from tag `v2.2-freeze` after a content check; code and configuration never are.
 * Reports:
   * `FINAL_DATASET_VERIFICATION.md`
   * `FINAL_MODEL_BENCHMARKS.md`
@@ -56,6 +56,7 @@ Before/after numbers are in `V2_1_VS_V2_2_COMPARISON.md`.
 ### Known problems (not fixed: found on the final test)
 * **The v2.2 accept rule is too permissive on 2018–2022 model predictions:** 70.7% false acceptance, against 40.0% for v2.1. The risk model under-predicts when rainfall is missing for every case.
 * **FLAG recall is lower than v2.1's.**
+* **KNOWN-1:** the weather-free note also triggers for the v1 baseline model (one v1 comparison decision differs on regeneration; v2.1 and v2.2 not affected). The fix touches a frozen file, so it is deferred to the next freeze (`FINAL_SOFTWARE_TEST_REPORT.md` §3).
 
 ### Moved
 * `models/fusion_v2.joblib` (written by an earlier version of script 09, loaded by nothing) moved to `results_archive/v2.1_2026-12-02/models/`.

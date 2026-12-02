@@ -60,7 +60,7 @@ The v2.1 values were measured on untouched 2015–2017 data. The v2.2 values for
 
 | # | Change | Issue it addressed | Evidence | Kept? |
 |---|---|---|---|---|
-| 1 | Version-checked portable serialisation | Models failed under pandas 2.x (StringDtype TypeError) or could load silently in other versions | `reports/v22/serialization_check.txt`; 20 tests | **Yes** |
+| 1 | Version-checked portable serialisation | Models failed under pandas 2.x (StringDtype TypeError) or could load silently in other versions | `reports/v22/serialization_check.txt`; 22 tests | **Yes** |
 | 2 | NASA POWER and SoilGrids excluded | Provenance unverifiable | No measurable accuracy loss (ΔMALE CIs include 0) | **Yes** |
 | 3 | M6-H predictor (history dynamics only) | Weather and soil groups added nothing; the simplest defensible model | Final: significantly better than M1, M2 and v2.1 | **Yes** |
 | 4 | Normalised conformal interval (N5) and "not calibrated" flag | 70% coverage | Final 86.1% vs 73.9% | **Yes** |

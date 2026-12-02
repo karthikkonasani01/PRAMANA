@@ -145,3 +145,13 @@ python scripts/check_environment.py           # packages vs lock + every model l
 * **Identical:** all v2.1 tables; all v2.2 development outputs; the stage-25 refit (behaviour); the stage-26 final test (every table and per-case file, difference 0.0).
 * **Restore step needed:** the first stage-26 attempt was refused by the freeze check because of byte-unstable regenerated artifacts. Hence the restore step described above.
 * **Known difference:** KNOWN-1 (one v1-baseline decision; `FINAL_SOFTWARE_TEST_REPORT.md` §3).
+
+### Getting the full history (tags `v2.1`, `v2.2-freeze`, `v2.2-final-test`)
+The project zip has no `.git` folder. The history is delivered separately as `PRAMANA_PROJECT_history.bundle`:
+```bash
+git clone -b v2.2-dev PRAMANA_PROJECT_history.bundle PRAMANA_PROJECT
+cd PRAMANA_PROJECT
+git tag                                                          # v1-2026-11-28, v2.1, v2.2-freeze, v2.2-final-test
+python scripts/12a_extract_external.py --download                # 56 MB IDP raw file (SHA-checked), needed by stage 26
+```
+`python scripts/29_v22_audit.py` checks the freeze, the timeline and every headline number. It needs the git history.

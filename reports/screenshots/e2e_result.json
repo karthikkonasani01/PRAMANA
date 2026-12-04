@@ -9,8 +9,8 @@
   },
   {
    "case": "karnataka_sweet_potato_2013",
-   "api_decision": "FLAG",
-   "page_badge": "FLAG",
+   "api_decision": "REVIEW",
+   "page_badge": "REVIEW",
    "risk_gauge_shown": true,
    "pass": true
   },

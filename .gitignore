@@ -10,3 +10,4 @@ runs/
 data/external/raw/crop-wise-area-production-yield.csv
 .freeze_backup
 reports/tables/_v22_final_committed
+.freeze23_backup

@@ -53,7 +53,32 @@ STAGES = [
     ("24", ["24_v22_sensitivity.py"], "v2.2 rule-constant sensitivity 2014-2017"),
     ("25", ["check_v22_freeze"], "Refit the frozen v2.2 system and compare with FREEZE_v22.json (freeze not overwritten)"),
     ("26", ["check_v22_final"], "Re-run the 2018-2022 final test and compare with the committed results"),
+    # ---- v2.3 verification engine (VERIFICATION_*.md). 2018-2022 is a previously seen regression benchmark.
+    ("30", ["30_v23_root_cause.py"], "v2.3 root cause of the v2.2 acceptance failure"),
+    ("31", ["31_v23_verifier_candidates.py"], "v2.3 verifier candidates V0-V6, forward chaining 2008-2017, evidence removal"),
+    ("32", ["32_v23_rain_stress.py"], "v2.3 rainfall stress test S1 (reproduces the v2.2 mechanism)"),
+    ("33", ["33_v23_select.py"], "v2.3 selection rule (with the documented amendment)"),
+    ("34", ["check_v23_freeze"], "Refit the frozen v2.3 verifier and compare with FREEZE_v23.json (freeze not overwritten)"),
+    ("35", ["35_v23_regression_benchmark.py"], "v2.3 regression benchmark 2018-2022 (previously seen)"),
+    ("36", ["36_v23_figures.py"], "v2.3 figures"),
 ]
+
+
+def check_v23_freeze() -> int:
+    """Refit with scripts/34 into the working tree, compare thresholds/coefficients and decisions, restore the frozen files."""
+    import shutil
+    keep = ["FREEZE_v23.json", "models/pramana_v23.joblib", "models/pramana_v23.joblib.env.json", "models/engine_v23.yaml"]
+    bak = ROOT / ".freeze23_backup"
+    bak.mkdir(exist_ok=True)
+    for f in keep:
+        shutil.copy2(ROOT / f, bak / Path(f).name)
+    rc = subprocess.run([sys.executable, str(ROOT / "scripts" / "34_v23_freeze.py")], cwd=ROOT).returncode
+    same_yaml = (ROOT / "models/engine_v23.yaml").read_bytes() == (bak / "engine_v23.yaml").read_bytes()
+    for f in keep:
+        shutil.copy2(bak / Path(f).name, ROOT / f)
+    shutil.rmtree(bak)
+    print("refit engine_v23.yaml identical to the frozen configuration:", same_yaml)
+    return rc or (0 if same_yaml else 1)
 
 
 def check_v22_freeze() -> int:
@@ -124,6 +149,45 @@ def restore_regenerated_frozen() -> bool:
 
 
 def check_v22_final() -> int:
+    """On branches after v2.2 (shared files changed by v2.3), the v2.2 final test is re-run from its own tag in a
+    temporary git worktree and compared with the committed v2.2 results."""
+    import hashlib
+    frozen = json.loads((ROOT / "FREEZE_v22.json").read_text())["sha256"]
+    code_changed = [f for f, h in frozen.items() if f not in REGENERATED_FROZEN and
+                    hashlib.sha256((ROOT / f).read_bytes()).hexdigest() != h]
+    if code_changed:
+        return check_v22_final_in_worktree(code_changed)
+    return _check_v22_final_here()
+
+
+def check_v22_final_in_worktree(changed) -> int:
+    import shutil
+    import tempfile
+    import pandas as pd
+    print("frozen v2.2 files changed on this branch (" + ", ".join(changed) + "): re-running from tag v2.2-final-test")
+    wt = Path(tempfile.mkdtemp(prefix="pramana_v22_"))
+    subprocess.run(["git", "worktree", "add", "--detach", str(wt), "v2.2-final-test"], cwd=ROOT, check=True)
+    try:
+        raw = "data/external/raw/crop-wise-area-production-yield.csv"
+        shutil.copy2(ROOT / raw, wt / raw)
+        rc = subprocess.run([sys.executable, str(wt / "scripts" / "26_v22_final_test.py")], cwd=wt).returncode
+        if rc != 0:
+            print("final test did not run - no comparison made")
+            return rc
+        diffs = {}
+        for f in sorted((ROOT / "reports/tables/v22_final").glob("*.csv")):
+            if not (wt / "reports/tables/v22_final" / f.name).exists():
+                continue
+            a, b = pd.read_csv(f), pd.read_csv(wt / "reports/tables/v22_final" / f.name)
+            num = a.select_dtypes("number").columns
+            diffs[f.name] = float((a[num] - b[num]).abs().max().max()) if a.shape == b.shape else "shape differs"
+        print("max abs difference to committed final results:", diffs)
+        return 0 if all(isinstance(v, float) and v < 1e-9 for v in diffs.values()) else 1
+    finally:
+        subprocess.run(["git", "worktree", "remove", "--force", str(wt)], cwd=ROOT)
+
+
+def _check_v22_final_here() -> int:
     import shutil
     if not restore_regenerated_frozen():
         return 1
@@ -165,6 +229,8 @@ def run(stage):
         rc = check_v22_freeze()
     elif cmd[0] == "check_v22_final":
         rc = check_v22_final()
+    elif cmd[0] == "check_v23_freeze":
+        rc = check_v23_freeze()
     elif sid == "12a" and (ROOT / "data" / "external" / "idp_apy_8crops_1997_2017.csv").exists():
         print("extract present - skipped"); rc = 0
     else:

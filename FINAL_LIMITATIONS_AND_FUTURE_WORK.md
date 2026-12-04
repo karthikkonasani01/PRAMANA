@@ -1,4 +1,10 @@
-# Final limitations and future work (v2.3 research release)
+# Final limitations and future work (v2.3 research release, updated by the final validation cycle)
+
+> **Update 2026-12-05:** `LIMITATION_RESOLUTION_MATRIX.md` gives the status of every item after the final validation cycle.
+> * **Now resolved:** post-2017 rainfall data (IMD gridded data acquired), and NASA POWER and SoilGrids provenance (verified).
+> * **Now improved:** a limited independent evaluation on 2023–25 exists (`FINAL_VALIDATION_REPORT.md` §4.3).
+>
+> Rows below that are superseded are marked ⟶.
 
 **Categories:** **(L)** acceptable documented limitation of the evaluated scope · **(N)** negative experimental finding · **(B)** genuine unresolved blocker.
 
@@ -7,9 +13,9 @@
 | | Limitation | Consequence |
 |---|---|---|
 | L | State × crop × season × year official yields (DES APY). Not field or district level. | Claims are limited to state-level verification of official statistics and model predictions |
-| L | IMD sub-division rainfall ends in 2017. No compatible downloadable series exists for 2018 onward; only PDF reports or annual totals. | 2018–2022 has no rainfall evidence. The Weather agent cannot be evaluated after 2017. |
+| L ⟶ RESOLVED | IMD sub-division rainfall ends in 2017. ⟶ Official IMD 0.25° gridded rainfall and 1° Tmax for 1997–2024 were acquired and reduced to states (`data/external/imd_gridded/`). They were tested in the verifier (no gain) and are not part of the frozen system. | 2018–2022 has no rainfall evidence. The Weather agent cannot be evaluated after 2017. |
 | L | Soil evidence is limited to user-supplied soil tests. SoilGrids is excluded, and Soil Health Card N/P/K exist only for 2023–25. | The Soil agent rarely contributes; ablation shows no effect |
-| B | NASA POWER and SoilGrids provenance unverified (re-download blocked; the SoilGrids REST-API pause conflicts with the recorded download date) | Excluded from the primary system. Re-run `scripts/verify_refetch.py` on an internet-connected machine before any reuse. |
+| B ⟶ RESOLVED | NASA POWER and SoilGrids provenance unverified. ⟶ Verified from the live official APIs on 2026-12-05 (`reports/tables/final/provenance_recheck.json`). Both remain excluded (no benefit). | Excluded from the primary system. Re-run `scripts/verify_refetch.py` on an internet-connected machine before any reuse. |
 | B | Licences of the Kaggle base-paper files and of the ECOCROP copy are unverified | Do not redistribute those raw files publicly. `FINAL_DATASET_MANIFEST.csv` tells readers where to obtain them. |
 | L | Official yields can themselves be wrong (v1 district review) | Some apparent verifier errors may be label errors |
 
@@ -38,7 +44,7 @@
 | L | **Unsupported evidence patterns:** 103 of 1,020 cases (2018–22) have patterns with too little calibration data. Their risk is labelled "risk score", not a probability. 23 were accepted, 2 of them unreliable. See the alternative below. |
 | L | **Submitted-value risk** is a plausibility score, not a calibrated probability: no claim-specific labelled data exist beyond injected errors |
 | L | The injected entry-error typology is synthetic; real entry-error rates are unknown |
-| B | **No genuinely untouched evaluation of v2.3.** 2018–2022 was inspected before v2.3 was designed. |
+| B ⟶ IMPROVED | **No genuinely untouched evaluation of v2.3.** ⟶ A pre-registered evaluation on 132 unseen 2023–25 official records now exists. It is limited: 11 unreliable cases, 5 crops, major states. |
 | L | Verification is predictor-specific (M6-H); no cross-predictor evaluation of v2.3 |
 
 ### The availability-aware abstention alternative (V6): documented, not adopted

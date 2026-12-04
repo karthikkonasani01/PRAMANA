@@ -1,5 +1,23 @@
 # Changelog
 
+## Final validation cycle (2026-12-05, tag `final-research-validation`)
+No change to models, thresholds, decisions or the web app; the deployed system is the v2.3 release.
+* **Data (browser acquisition from official sites):**
+  * IMD 0.25° rainfall and 1° Tmax, 1997–2024, reduced to state × season (`scripts/39`).
+  * NASA POWER and SoilGrids provenance verified.
+  * UPAg 2018-19 to 2024-25 state yields, with a compatibility check against the panel (`scripts/42`).
+* **Verifier:** bottleneck diagnosis plus a bounded comparison of 8 candidates (`scripts/40`). None qualifies, so v2.3 is retained.
+* **Base paper:** MAE hypotheses H7–H11 tested (`scripts/41`).
+* **Independent evaluation:** pre-registered (tag `final-validation-prereg`) one-time evaluation on 132 unseen 2023–25 records (`scripts/43`).
+* **Tests:** 8 new (190 total).
+* **Reports:**
+  * `FINAL_VALIDATION_REPORT.md`
+  * `VERIFICATION_PERFORMANCE_BOTTLENECK_REPORT.md`
+  * `LIMITATION_RESOLUTION_MATRIX.md`
+  * `V23_VS_FINAL_COMPARISON.md`
+  * `FINAL_PROJECT_COMPLETION_REPORT.md`
+  * Updated: `FINAL_DATASET_VERIFICATION.md`, `FINAL_SUPPORTED_RESEARCH_CLAIMS.md`, `FINAL_LIMITATIONS_AND_FUTURE_WORK.md`.
+
 ## v2.3 final research release (2026-12-05, tag `v2.3-release`)
 No model, threshold or decision changes.
 * **Claim risk wording:** now a plausibility score, never a calibrated probability (`risk_type`).

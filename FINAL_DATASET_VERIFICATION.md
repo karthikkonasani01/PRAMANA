@@ -1,87 +1,85 @@
-# Final dataset verification (v2.2, Task 1)
+# Final dataset verification (final validation cycle, 2026-12-05)
 
-**Scope**
-* Every dataset that PRAMANA uses.
-* What could be verified independently, how, and with what result.
-* What could not be verified, and what v2.2 does about it.
+This version supersedes the v2.2 document. The v2.2 text is in git history at tag `v2.3-release`.
 
 **Evidence**
+* `FINAL_DATASET_MANIFEST.csv` (v2.3 release)
+* `reports/tables/final/provenance_recheck.json`
+* `data/external/imd_gridded/SOURCE.md`
+* `data/external/upag/SOURCE.md`
 * `reports/PROVENANCE_MIRROR_CHECKS.csv`
-* `reports/DATASET_MANIFEST.csv`
-* `data/verification/*`
 * `data/external/EXTRACT_INFO.json`
-* `FREEZE_v22.json`
 
-## 1. Verification status
+**How acquisition ran in this cycle.** The workspace shell cannot reach government or NASA hosts (the proxy refuses them). Every attempt below therefore ran in the built-in browser on the user's computer, against the official sites. Large raw files were reduced in the browser. Every table that came back was checked against a SHA-256 computed in the browser before transfer. No mirror, cache or hand-copied value was used.
 
-| Dataset | Used in v2.2 | Independent verification | Status | Licence |
+## 1. Status of every dataset
+
+| Dataset | Role in the frozen system | Verification | Status | Licence / terms |
 |---|---|---|---|---|
-| DES district APY 1997–2014 (data.gov.in copy) | Yes: yields, history | Byte-identical (SHA-256) to 3 public GitHub copies. Totals agree with the DES-sourced India Data Portal series for 97–98% of keys. | **VERIFIED** | GODL-India (data.gov.in releases) |
-| India Data Portal APY extract (DES), pinned commit e7223397 | Yes: 2015–2017 development, 2018–2022 final test | Raw file SHA-256 fe10fbf1… is checked on every extraction. On 1997–2014 it agrees with the project data (99.2% of state yields within 1%). Units are Hectare/Tonnes in every row (asserted in the code). | **VERIFIED** (copy and content) | ODC-By (named on the IDP page, Phase 1) |
-| IMD sub-division monthly rainfall 1901–2015 and 1901–2017 releases | Yes: Weather agent and the panel (rainfall only) | Byte-identical to 2 public copies; values identical to an independent 1901–2017 copy | **VERIFIED** | GODL-India |
-| FAO ECOCROP (OpenCLIM copy) | Yes: Crop Requirement ranges | Byte-identical to the OpenCLIM repository | **VERIFIED** (copy) | FAO terms, not re-read in v2.2 |
-| Kaggle "Crop Yield Prediction Dataset" (patelris) | Base-paper reproduction only | Byte-identical to 4 public GitHub copies. The Kaggle page names FAO and World Bank as sources. | Integrity **VERIFIED**; licence **UNVERIFIED** | Not visible on any page reachable here |
-| NASA POWER monthly point data | **No** (excluded from v2.2) | Re-fetch blocked (section 2). Rainfall agrees with IMD gauges (Phase 1). | **UNVERIFIED** | Open; citation requested (section 3) |
-| SoilGrids 2.0 state means | **No** (excluded from v2.2) | Re-fetch blocked. Its recorded download date conflicts with the ISRIC FAQ (REST API paused). | **UNVERIFIED and FLAGGED** | CC BY 4.0 (Poggio et al. 2021) |
-| Soil Health Card N/P/K | No | Available only for 2023–25; unreachable from here; no moisture data | Not used; **nothing imputed** | ODC-By (IDP) |
+| DES district APY 1997–2014 (data.gov.in copy) | Yields, history | Byte-identical to 3 public copies; agrees with the IDP/DES series | **VERIFIED** | GODL-India |
+| India Data Portal APY extract (DES), pinned commit | 2015–2017 development; 2018–2022 test | Pinned SHA-256; units asserted | **VERIFIED** | ODC-By |
+| IMD sub-divisional rainfall 1901–2017 | Weather agent (to 2017) | Byte-identical to public copies | **VERIFIED** | GODL-India |
+| **IMD gridded rainfall 0.25° and Tmax 1°, 1997–2024** | **Experiments only** (E1/E2, shock analysis); not in the frozen system | 56 official yearly files; byte counts and SHA-256 recorded (`imd_source_files_sha256.csv`); 28/28 reduced year lines hash-verified; agreement with the sub-divisional series (below) | **ACQUIRED AND VERIFIED** (new) | IMD research download with requested citation (Pai et al. 2014); raw files not redistributed |
+| **UPAg state yields 2018-19 to 2024-25** (5 crops, major states) | **Independent evaluation only** | Official MoA&FW portal (DA&FW source); hash-verified transfer; 66 of 179 series match the DES panel on 2018–2022 (median \|log ratio\| 0.0003) | **ACQUIRED AND VERIFIED** (new) | Public government dashboard; no open licence stated, so cite and do not redistribute in bulk |
+| NASA POWER monthly point data | Excluded from the frozen system | Rebuilt from the live official API v2.10.1 (the recorded version): 13,858 / 13,860 values identical; 2 differ by 0.01 at a rounding boundary | **VERIFIED** (was UNVERIFIED) | No restrictions; citation requested |
+| ISRIC SoilGrids 2.0 point values | Excluded from the frozen system | Rebuilt from the live REST API at the 53 recorded locations: **byte-identical** (SHA-256 bae38ae8…) | **VERIFIED** (was UNVERIFIED and FLAGGED). The REST service was live on 2026-12-05, so the recorded download is reproducible. | CC BY 4.0 |
+| DataMeet India state boundaries | Experiments (cell → state) | SHA-256 efef67f6…; cell map reproducible byte for byte | Used with attribution; not official Survey of India boundaries | CC BY 4.0 |
+| FAO ECOCROP (OpenCLIM copy) | Crop Requirement ranges | Byte-identical to repository | Copy VERIFIED; **licence UNVERIFIED** | Do not redistribute |
+| Kaggle "Crop Yield Prediction Dataset" | Base-paper reproduction only | Byte-identical to 4 public copies | Integrity VERIFIED; **licence UNVERIFIED** | Do not redistribute |
+| Soil Health Card N/P/K | Not used | Only 2023–25; no time overlap | Not used; nothing imputed | ODC-By |
 
-## 2. Re-acquisition attempts in v2.2 (2026-12-02)
+**NASA POWER and SoilGrids stay excluded** even though their provenance is now resolved:
+* re-introducing them would change the frozen predictor and agents;
+* development evidence showed no measurable benefit (Δ mean |log error| −0.0006 and +0.0003, CIs including 0).
 
-Every endpoint was requested through the workspace's network proxy. Each request was refused before reaching the site (`CONNECT tunnel failed, response 403`). The log is in `data/verification/<UTC>_v22-attempt/attempts.log`.
+## 2. IMD gridded data: processing and validity
 
-| Endpoint | Purpose | Result |
+**Grids**
+* Rainfall: 135 × 129 cells, 6.5–38.5 °N, 66.5–100 °E, mm per day, −999 missing.
+* Tmax: 31 × 31 cells, 7.5–37.5 °N, 67.5–97.5 °E, °C, 99.9 missing.
+* Both are little-endian float32 with longitude varying fastest. The layout was confirmed: 294 of 316 land cells are valid on day 1 in this orientation, against 143 in the transposed one.
+
+**Aggregation:** mean over each state's cells (cell centre inside the DataMeet polygon). The Andaman & Nicobar Islands have no valid rainfall cells, so their rainfall is missing.
+
+**Features**
+* Seasonal totals; the longest June–September run of days below 2.5 mm; rainy days (≥ 2.5 mm).
+* Mean Tmax for June–September and February–March.
+* Heat days: ≥ 35 °C in June–September, ≥ 34 °C in February–March, ≥ 40 °C in March–May.
+* Departures and anomalies against 1997–2017 crop-year normals. Normals use crop years ≤ 2017 only (test `test_imd_normals_use_development_years_only`).
+
+**Crop calendar**
+* KH = June–September of year Y.
+* RB = October–December of Y plus January–March of Y+1 (test `test_rabi_window_uses_next_years_january_to_march`).
+* SM = April–May (approximation).
+* AN = calendar year.
+
+**Availability:** the values are known only after the season ends. They are suitable for post-season verification and are never used by the predictor.
+
+**Agreement with the sub-divisional series, 1997–2017** (`imd_vs_subdivision.csv`):
+
+| Window | Median within-state r | Median ratio (gridded / sub-divisional) |
 |---|---|---|
-| `power.larc.nasa.gov/api/temporal/monthly/point` (JSON) | NASA POWER monthly re-fetch | Blocked (403 at proxy) |
-| `power.larc.nasa.gov/api/temporal/daily/point` (CSV) | Daily Tmax for degree-days (Task 6) | Blocked |
-| `rest.isric.org/soilgrids/v2.0/properties/query` | SoilGrids REST | Blocked. The documentation page returned "robots.txt unreachable" via the fetch tool. |
-| `maps.isric.org` WCS GetCapabilities | Authorised WCS alternative to REST | Blocked |
-| `files.isric.org/soilgrids/latest/data/` | Official downloadable rasters (VRT/GeoTIFF) | Blocked |
-| `imdpune.gov.in` gridded temperature | Daily temperature (Task 6) | Blocked |
-| `data.gov.in` | Licence page, newer rainfall | Blocked |
+| June–September | 0.87 | 0.99 |
+| October–March | 0.96 | 1.06 |
+| Whole year | 0.95 | 0.99 |
+| Summer | 0.77 | 0.82 (March excluded) |
 
-**Result: BLOCKED.** No restriction was bypassed: no mirrors or caches were used, and the files were not rebuilt by hand.
+## 3. Unseen yield records (2023 onward)
 
-The user's Windows PC, which could run `scripts/verify_refetch.py`, was offline at every check: the start of v2.2, the freeze and report writing.
+* **DES APY report portal (`data.desagri.gov.in/website/crops-apy-report-web`):** did not load, even after site access was granted in the browser. **BLOCKED.**
+* **UPAg Open API (`data.upag.gov.in`):** requires a registered account (username and password). Creating or using an account is the user's decision, so it was not used.
+* **UPAg "APY Major States" public dashboard:** state yields by season for rice, wheat, maize, jowar and soybean, 2018-19 to 2024-25.
+  * Of 179 panel series for these crops, 110 overlap with UPAg and 66 meet the compatibility rule (≥ 3 overlapping years, median |log ratio| ≤ 0.05, maximum ≤ 0.15).
+  * Autumn and Winter rice have no UPAg counterpart.
+  * Potato, cassava and sweet potato are absent.
+  * Result: **132 genuinely unseen records** (66 × 2023-24, 66 × 2024-25), evaluated once after pre-registration (`FINAL_VALIDATION_REPORT.md` §4.3).
+* **Cross-source discrepancies:** 34 of 462 overlapping 2018–2022 records differ by more than 15% between DES and UPAg (`official_source_discrepancies.csv`). They are kept as a documented data limitation; neither source was "corrected".
 
-### SoilGrids provenance conflict
+## 4. Manual acquisition instructions (for what remains blocked)
 
-* **The conflict is unresolved.** v2.1 recorded a REST download in November 2026, while the ISRIC FAQ (updated 2026-01-27) says the REST API was paused.
-* **Legitimate options remain.** The official WCS service (`maps.isric.org`) and the downloadable rasters (`files.isric.org/soilgrids/latest/`) are the routes to rebuild state means. Both were blocked here.
-
-### Missing weather for 2016–2022
-
-* **Gaps:**
-  * 358 of the 563 records of 2015–2017 lack NASA temperature.
-  * Every 2018–2022 season lacks both NASA weather and IMD sub-division rainfall.
-* **What exists:** monthly sub-division rainfall after 2017 is published only in IMD reports and parliamentary answers (PDF), or as annual totals in the RBI Handbook. None is a downloadable, checksummed series compatible with the 1901–2017 file.
-* **Not done:** transcribing PDF tables would create un-auditable values, so it was not done. **Nothing was fabricated or imputed:** rainfall is marked missing (`rain_missing = 1`).
-
-## 3. What v2.2 does about unverified inputs
-
-**NASA POWER and SoilGrids are excluded from the primary configuration** (`pramana.data.panel.mask_unverified`). The predictor, every agent and every threshold run without them.
-
-The cost was measured fairly on development years (`FINAL_MODEL_BENCHMARKS.md`):
-
-| Comparison, rolling origin 2004–2017 | Change in mean \|log error\| | 95% CI |
-|---|---|---|
-| Adding NASA POWER anomalies | −0.0006 | −0.0022 to 0.0011 |
-| Adding SoilGrids soil | +0.0003 | −0.0001 to 0.0007 |
-
-Neither difference is distinguishable from zero, so the exclusion costs no measurable accuracy.
-
-**Soil Agent.** In v2.2 it uses only a soil test supplied by the user, labelled "user supplied". Otherwise it abstains and the case lists "soil missing".
-
-## 4. Licence notes
-
-| Source | Licence | Required action |
-|---|---|---|
-| NASA POWER | AWS Open Data registry: <cite index="40-2">there are no restrictions on the use, access, and/or download of data from the NASA POWER Project</cite>; the project requests citation. NASA's Earth science policy: <cite index="47-2">unless the content is marked with a use restriction or license, data provided from a NASA-led mission are licensed as Creative Commons Zero (CC0)</cite>. | Cite the POWER project if NASA data are used again |
-| GODL-India (data.gov.in: APY, IMD) | <cite index="34-1">Gazette notified on February 13, 2017</cite>; it <cite index="34-1">allows users to consume datasets available on OGD platform for commercial as well as non-commercial purposes</cite>. | Attribution: provider, source and licence must be stated; see `data/raw/SOURCES.md` |
-| Kaggle (patelris) | The dataset page shows only that the data come from FAO and the World Bank. A licence was not visible from here. | **UNVERIFIED**: record it from a browser before any redistribution |
-
-## 5. Remaining actions (need an internet-connected machine)
-
-1. Run `python scripts/verify_refetch.py`. It saves request URLs, raw responses, UTC times and SHA-256 values to `data/verification/`.
-2. **SoilGrids:** rebuild the state means from WCS or the official rasters. Compare them with `data/raw/soilgrids/`; only then could soil re-enter.
-3. **IMD gridded daily rainfall and temperature for 2018 onward:** these would let the Weather agent and degree-day heat checks work in recent years.
-4. **Licences:** save the Kaggle and data.gov.in licence pages.
+| Item | Official link | What to get | Destination |
+|---|---|---|---|
+| DES APY 2023-24 onward, all crops and states, district level | https://data.desagri.gov.in/website/crops-apy-report-web | Report "Crop Production Statistics", years 2023-24 and 2024-25, all states, crops Rice, Wheat, Maize, Jowar, Soyabean, Potato, Tapioca, Sweet Potato, all seasons, district-wise; export CSV/XLSX | `data/external/raw/des_apy_2023_2025/` (record the SHA-256 in `EXTRACT_INFO.json`) |
+| UPAg Open API (state and district) | https://data.upag.gov.in/redoc | Register an account; source `dafw_district` / `dafw_state` | Same folder |
+| Kaggle licence | https://www.kaggle.com/datasets/patelris/crop-yield-prediction-dataset | Screenshot or save the licence field | `data/verification/licences/` |
+| ECOCROP terms | FAO ECOCROP / OpenCLIM repository page | Save the terms page | `data/verification/licences/` |

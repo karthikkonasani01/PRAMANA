@@ -311,6 +311,7 @@ class Pramana:
         model_pred = float(cand["y_pred"])
         if inp.get("candidate_yield") not in (None, ""):
             case["y_pred"] = float(inp["candidate_yield"])
+            case["candidate_is_claim"] = True
             cand = cand.copy(); cand["y_pred"] = case["y_pred"]
         case.update({k: float(cand[k]) for k in ["y_pred", "y_model", "y_lo", "y_hi", "rel_width", "ood", "y_cf_normal",
                                                  "interval_calibrated"] if k in cand.index})
@@ -339,10 +340,23 @@ class Pramana:
         out = self._verify_v22(case, reports, v1_out)
         row = pd.DataFrame([self.evidence_row(case, reports)])
         row["y_model"] = case.get("y_model")
+        row["candidate_is_claim"] = bool(case.get("candidate_is_claim", False))
         sc = self.engine_v23.score_table(row).iloc[0]
         if bool(sc["is_claim"]):
             out["decision_engine"] = out["decision_engine"].replace("PRAMANA v2.2", "PRAMANA v2.3 (claim check unchanged from v2.2)")
-            out["v2"]["engine_version"] = "2.3"
+            if out["v2"].get("is_claim") is False:       # submitted value equal to the prediction (release fix)
+                head = {"ACCEPT": "ACCEPT - consistent with the evidence and a low estimated chance of a large error.",
+                        "REVIEW": "REVIEW - ambiguous, or not enough evidence to decide; a person should check it before use.",
+                        "FLAG": "FLAG - the evidence contradicts this value or a large error is likely; do not use without correction."}
+                out["decision"] = str(sc["decision"])
+                out["explanation"] = (head[out["decision"]] + " Reason: " + str(sc["decision_reason"]) +
+                                      ". The submitted value equals the model prediction (0 interval half-widths away).")
+                out["v2"].update({"decision": str(sc["decision"]), "decision_reason": str(sc["decision_reason"]), "is_claim": True})
+            out["v2"].update({"engine_version": "2.3", "risk_is_calibrated_probability": False,
+                              "risk_type": "claim plausibility score (not a calibrated probability)",
+                              "risk_definition": "Plausibility score for a submitted value: the error-risk model was trained "
+                                                 "on model-prediction errors, so this is not a calibrated probability that "
+                                                 "the submitted value is wrong"})
             return out
         s = self.engine_v23.s
         dec, risk = str(sc["decision"]), float(sc["risk"])
@@ -356,7 +370,8 @@ class Pramana:
                                   "model + risk-coverage thresholds; claimed values checked as in v2.2)")
         out["v2"].update({
             "decision": dec, "decision_reason": str(sc["decision_reason"]), "risk_of_large_error": round(risk, 4),
-            "risk_is_calibrated_probability": calibrated, "evidence_pattern": str(sc["evidence_pattern"]),
+            "risk_is_calibrated_probability": calibrated, "risk_type": str(sc["risk_type"]),
+            "evidence_pattern": str(sc["evidence_pattern"]),
             "risk_definition": ("Estimated chance that this prediction is more than 30% away from the official yield "
                                 "(logistic model on history and interval evidence, no weather input; Platt-calibrated on "
                                 "2014-2017 out-of-fold cases)" if calibrated else

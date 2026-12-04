@@ -59,9 +59,56 @@ STAGES = [
     ("32", ["32_v23_rain_stress.py"], "v2.3 rainfall stress test S1 (reproduces the v2.2 mechanism)"),
     ("33", ["33_v23_select.py"], "v2.3 selection rule (with the documented amendment)"),
     ("34", ["check_v23_freeze"], "Refit the frozen v2.3 verifier and compare with FREEZE_v23.json (freeze not overwritten)"),
-    ("35", ["35_v23_regression_benchmark.py"], "v2.3 regression benchmark 2018-2022 (previously seen)"),
+    ("35", ["check_v23_benchmark"], "v2.3 regression benchmark 2018-2022 (previously seen); from tag v2.3-freeze-2 if frozen code changed"),
     ("36", ["36_v23_figures.py"], "v2.3 figures"),
+    # ---- final research release
+    ("37", ["37_release_audit.py"], "Release audit: recompute every quoted v2.3 figure from case-level files"),
+    ("38", ["38_final_dataset_manifest.py"], "FINAL_DATASET_MANIFEST.csv"),
 ]
+
+
+def check_v23_benchmark() -> int:
+    """Run scripts/35 here if FREEZE_v23 is intact; otherwise (release fixes changed frozen code) run it from tag
+    v2.3-freeze-2 in a git worktree, compare with the committed tables, and confirm that the current engine gives the
+    same model-prediction and claim decisions on the saved cases."""
+    import hashlib
+    import shutil
+    import tempfile
+    import pandas as pd
+    frozen = json.loads((ROOT / "FREEZE_v23.json").read_text())["sha256"]
+    changed = [f for f, h in frozen.items() if hashlib.sha256((ROOT / f).read_bytes()).hexdigest() != h]
+    if not changed:
+        return subprocess.run([sys.executable, str(ROOT / "scripts" / "35_v23_regression_benchmark.py")], cwd=ROOT).returncode
+    print("frozen v2.3 files changed (" + ", ".join(changed) + "): re-running the benchmark from tag v2.3-freeze-2")
+    wt = Path(tempfile.mkdtemp(prefix="pramana_v23_"))
+    subprocess.run(["git", "worktree", "add", "--detach", str(wt), "v2.3-freeze-2"], cwd=ROOT, check=True)
+    try:
+        rc = subprocess.run([sys.executable, str(wt / "scripts" / "35_v23_regression_benchmark.py")], cwd=wt).returncode
+        if rc != 0:
+            return rc
+        diffs = {}
+        for f in sorted((ROOT / "reports/tables/v23_regression").glob("*.csv")):
+            g = wt / "reports/tables/v23_regression" / f.name
+            if g.exists():
+                a, b = pd.read_csv(f), pd.read_csv(g)
+                num = [c for c in a.select_dtypes("number").columns if "runtime" not in c and "second" not in c]
+                diffs[f.name] = float((a[num] - b[num]).abs().max().max()) if a.shape == b.shape else "shape differs"
+        print("frozen-tag benchmark vs committed tables (timing columns excluded):", diffs)
+    finally:
+        subprocess.run(["git", "worktree", "remove", "--force", str(wt)], cwd=ROOT)
+    sys.path.insert(0, str(ROOT))
+    from pramana.serialization import load_model
+    pr = load_model(ROOT / "models" / "pramana_v23.joblib")
+    R = pd.read_csv(ROOT / "reports/tables/v23_regression/cases_model_predictions.csv.gz")
+    P = pd.read_csv(ROOT / "reports/tables/v22_final/cases_pred.csv.gz", low_memory=False)
+    same_pred = bool((pr.engine_v23.score_table(P)["decision"].to_numpy() ==
+                      R[R.candidate == "v2.3 (frozen engine)"]["decision"].to_numpy()).all())
+    same_claims = all(bool((pr.engine_v23.score_table(t)["decision"].to_numpy() == t["v22_decision"].to_numpy()).all())
+                      for t in (pd.read_csv(ROOT / f"reports/tables/v22_final/cases_{k}.csv.gz", low_memory=False)
+                                for k in ("claims", "errors", "nohist")))
+    print("current engine: prediction decisions identical to frozen", same_pred, "| claim decisions identical to v2.2", same_claims)
+    ok = all(isinstance(v, float) and v < 1e-9 for v in diffs.values()) and same_pred and same_claims
+    return 0 if ok else 1
 
 
 def check_v23_freeze() -> int:
@@ -231,6 +278,8 @@ def run(stage):
         rc = check_v22_final()
     elif cmd[0] == "check_v23_freeze":
         rc = check_v23_freeze()
+    elif cmd[0] == "check_v23_benchmark":
+        rc = check_v23_benchmark()
     elif sid == "12a" and (ROOT / "data" / "external" / "idp_apy_8crops_1997_2017.csv").exists():
         print("extract present - skipped"); rc = 0
     else:

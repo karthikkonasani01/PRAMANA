@@ -137,6 +137,10 @@ class EngineV23:
         base = self.v22.score_table(t)                          # claims, vetoes and v2.2 fields exactly as before
         s = self.s
         claim = base["is_claim"].to_numpy()
+        # Release fix: a submitted value that happens to equal the model prediction is still a SUBMITTED value.
+        # The pipeline passes candidate_is_claim; v2.2 infers claims only from candidate != prediction.
+        explicit = (_b(t["candidate_is_claim"]) if "candidate_is_claim" in t else np.zeros(len(t), bool))
+        claim_eq = explicit & ~claim
         veto = base["veto"].to_numpy()
         risk = self.risk_model.predict_risk(t)
         pattern = availability_pattern(t).to_numpy()
@@ -161,12 +165,29 @@ class EngineV23:
         reason[p & ~fl & ~ac & gate & ~sufficient] = "insufficient evidence (abstain)"
         # claims: unchanged v2.2 decision
         dec[claim], reason[claim] = base["decision"].to_numpy()[claim], base["decision_reason"].to_numpy()[claim]
+        # submitted value equal to the prediction (candidate_z = 0): the documented v2.2 claim rule
+        # (inside the interval -> ACCEPT if claim risk <= v2.2 tau_accept, sufficient evidence, no Historical warning)
+        if claim_eq.any():
+            s22 = self.v22.s
+            ok = claim_eq & base["sufficient_evidence"].to_numpy() & ~hw & (base["risk"].to_numpy() <= s22.tau_accept)
+            dec[claim_eq] = REVIEW
+            reason[claim_eq] = np.where(~base["sufficient_evidence"].to_numpy()[claim_eq], "insufficient evidence (abstain)",
+                                        np.where(hw[claim_eq], "historical evidence warns (claim gate)",
+                                                 "claimed value has an elevated error risk"))
+            dec[ok], reason[ok] = ACCEPT, "claimed value inside the calibrated interval, consistent with history"
+        claim = claim | claim_eq
         # Part A vetoes (identical to v2.2)
         dec[veto], reason[veto] = FLAG, "agronomic contradiction (Part A veto)"
         out = base.copy()
         out["risk_v22"] = base["risk"]
         out["risk"] = np.where(claim, base["risk"], risk)
-        out["risk_is_calibrated_probability"] = np.where(claim, True, supported)
+        out["is_claim"] = claim
+        # Release fix: the inherited risk model was trained on MODEL-PREDICTION errors; no claim-specific calibration
+        # exists, so for submitted values the risk is a plausibility score, never a calibrated probability.
+        out["risk_is_calibrated_probability"] = np.where(claim, False, supported)
+        out["risk_type"] = np.where(claim, "claim plausibility score (not a calibrated probability)",
+                                    np.where(supported, "calibrated probability of a > 30% prediction error",
+                                             "risk score (evidence pattern without calibration data)"))
         out["evidence_pattern"] = pattern
         out["sufficient_evidence"] = np.where(claim, base["sufficient_evidence"], sufficient)
         out["decision"], out["decision_reason"] = dec, reason

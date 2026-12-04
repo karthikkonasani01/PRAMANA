@@ -1,0 +1,31 @@
+check,result,value,expected
+R2_pct recomputed (quoted 96.5866),PASS,96.586581,96.5866
+MAPE_pct recomputed (quoted 11.2778),PASS,11.277766,11.2778
+MAE_t_ha recomputed (quoted 0.508781),PASS,0.508781,0.508781
+RMSE_t_ha recomputed (quoted 1.188399),PASS,1.188399,1.188399
+AUROC_pct recomputed (quoted 73.4617),PASS,73.461728,73.4617
+AUPRC_pct recomputed (quoted 24.0276),PASS,24.027596,24.0276
+false_acceptance_pct recomputed (quoted 52.0),PASS,52.0,52.0
+false_rejection_pct recomputed (quoted 2.5349),PASS,2.534854,2.5349
+flag_recall_pct recomputed (quoted 10.6667),PASS,10.666667,10.6667
+non_acceptance_recall_pct recomputed (quoted 48.0),PASS,48.0,48.0
+acceptance_coverage_pct recomputed (quoted 79.7059),PASS,79.705882,79.7059
+accepted_MAPE_pct recomputed (quoted 8.9895),PASS,8.989477,8.9895
+unreliable_among_accepted_pct recomputed (quoted 4.8),PASS,4.797048,4.8
+entry_errors_accepted_pct recomputed (quoted 0.2188),PASS,0.218818,0.2188
+entry_errors_flagged_pct recomputed (quoted 88.2932),PASS,88.293217,88.2932
+genuine_flagged_pct recomputed (quoted 2.6471),PASS,2.647059,2.6471
+current engine decisions = frozen benchmark decisions,PASS,"1,020 cases",
+claim decisions identical to v2.2 (genuine + entry errors),PASS,"1,934 cases",
+predictor outputs identical v2.2 vs v2.3,PASS,1065,
+models/pramana_v23.joblib unchanged since FREEZE_v23,PASS,models/pramana_v23.joblib,
+models/engine_v23.yaml unchanged since FREEZE_v23,PASS,models/engine_v23.yaml,
+models/pramana_v22.joblib unchanged since FREEZE_v23,PASS,models/pramana_v22.joblib,
+models/engine_v22.yaml unchanged since FREEZE_v23,PASS,models/engine_v22.yaml,
+thresholds unchanged,PASS,"tau_accept 0.1917783434973717, tau_flag 0.26859364580422784",
+Platt parameters unchanged,PASS,"a = 0.6673, b = -0.4452",
+historical tags preserved,PASS,"['v1-2026-11-28', 'v2.1', 'v2.2-final-test', 'v2.2-freeze', 'v2.3-freeze', 'v2.3-freeze-2']",
+both v2.3 freeze records preserved,PASS,first attempt + amended,
+development data never include 2018+,PASS,max year 2017,
+unsupported-pattern counts (917 / 103 / 23 accepted),PASS,"(917, 103, 23)",
+claim risk never labelled a calibrated probability,PASS,genuine claims,

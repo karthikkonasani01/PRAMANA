@@ -2,7 +2,7 @@
 // Kannada strings should be checked by a native speaker before a public demo.
 export const STRINGS = {
   en: {
-    risk_label: "estimated chance of a >30% error", risk_score_label: "risk score (not a calibrated probability for this evidence pattern)", missing_title: "Missing or weak evidence",
+    risk_label: "estimated chance of a >30% error", risk_score_label: "risk score (not a calibrated probability for this evidence pattern)", claim_score_label: "plausibility score for the submitted value (not a calibrated probability)", missing_title: "Missing or weak evidence",
     nav_check: "Check a field", nav_history: "History", nav_results: "Results", nav_classic: "Classic dashboard",
     lang: "English",
     hero_kicker: "Final-year project · CSE",
@@ -44,7 +44,7 @@ export const STRINGS = {
     score: "Consistency score", reported: "Reported", model_est: "Model estimate",
   },
   kn: {
-    risk_label: "30% ಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ದೋಷದ ಅಂದಾಜು ಅಪಾಯ", risk_score_label: "ಅಪಾಯ ಅಂಕ (ಈ ಸಾಕ್ಷ್ಯ ಮಾದರಿಗೆ ಮಾಪನಾಂಕಿತ ಸಂಭವನೀಯತೆ ಅಲ್ಲ)", missing_title: "ಕಾಣೆಯಾದ ಅಥವಾ ದುರ್ಬಲ ಸಾಕ್ಷ್ಯ",
+    risk_label: "30% ಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ದೋಷದ ಅಂದಾಜು ಅಪಾಯ", risk_score_label: "ಅಪಾಯ ಅಂಕ (ಈ ಸಾಕ್ಷ್ಯ ಮಾದರಿಗೆ ಮಾಪನಾಂಕಿತ ಸಂಭವನೀಯತೆ ಅಲ್ಲ)", claim_score_label: "ಸಲ್ಲಿಸಿದ ಮೌಲ್ಯದ ಸಂಭಾವ್ಯತಾ ಅಂಕ (ಮಾಪನಾಂಕಿತ ಸಂಭವನೀಯತೆ ಅಲ್ಲ)", missing_title: "ಕಾಣೆಯಾದ ಅಥವಾ ದುರ್ಬಲ ಸಾಕ್ಷ್ಯ",
     nav_check: "ಹೊಲವನ್ನು ಪರಿಶೀಲಿಸಿ", nav_history: "ಇತಿಹಾಸ", nav_results: "ಫಲಿತಾಂಶಗಳು", nav_classic: "ಹಳೆಯ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
     lang: "ಕನ್ನಡ",
     hero_kicker: "ಅಂತಿಮ ವರ್ಷದ ಯೋಜನೆ · CSE",

@@ -456,7 +456,7 @@ function districtBlock(r) {
 }
 function riskBlock(r) {
   const v = r.v2, risk = v.risk_of_large_error, ta = v.tau_accept, tf = v.tau_flag;
-  const label = v.risk_is_calibrated_probability === false ? t("risk_score_label") : t("risk_label");
+  const label = v.is_claim ? t("claim_score_label") : (v.risk_is_calibrated_probability === false ? t("risk_score_label") : t("risk_label"));
   return `<div class="acs"><span class="v">${fmt(100 * risk, 0)}%</span><span class="muted">${esc(label)}</span></div>
     <div class="riskbar" style="--ta:${ta * 100}%;--tf:${tf * 100}%"><span class="pin" style="left:${Math.min(100, risk * 100)}%"></span>
       <span class="tick acc" style="left:${ta * 100}%">ACCEPT ≤ ${fmt(100 * ta, 0)}%</span><span class="tick flg" style="left:${tf * 100}%">FLAG ≥ ${fmt(100 * tf, 0)}%</span></div>

@@ -1,5 +1,18 @@
 # Changelog
 
+## v2.3 final research release (2026-12-05, tag `v2.3-release`)
+No model, threshold or decision changes.
+* **Claim risk wording:** now a plausibility score, never a calibrated probability (`risk_type`).
+* **Submitted value equal to the model prediction:** now decided by the claim rule (`candidate_is_claim`).
+* **Final documents:**
+  * Release audit: 30/30 recomputation checks.
+  * `PAPER_READY_RESULTS_V23.md` replaces the v2.1 results, which are archived as superseded.
+  * `FINAL_*` documents and `FINAL_DATASET_MANIFEST.csv`.
+  * Four verified methods references.
+* **Pipeline and tests:**
+  * `run_all.py` stage 35 re-runs from tag `v2.3-freeze-2` when frozen code has changed; stages 37–38 added.
+  * 5 regression tests (182 total).
+
 ## v2.3-verification (2026-12-05)
 
 Model-prediction verifier only. Branch `v2.3-verification`; tags `v2.3-freeze`, `v2.3-freeze-2`.

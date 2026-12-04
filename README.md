@@ -24,7 +24,7 @@ Start with **`FINAL_PROJECT_COMPLETION_REPORT.md`**, `V2_1_VS_V2_2_COMPARISON.md
 **v2.1 (December 2026, tag `v2.1`)** rebuilt the project's evidence base after an independent audit (`PROJECT_AUDIT_REPORT.md`):
 naive forecasting baselines, a rolling-origin design, a frozen independent benchmark, an untouched 2015–2017 test,
 a two-part verification engine and documented data provenance. Start with **`FINAL_PROJECT_REPORT.md`** and
-**`PAPER_READY_RESULTS.md`**; the v1 results are archived in `results_archive/v1_2026-11-28/`.
+**`PAPER_READY_RESULTS_V23.md`** (current) and `FINAL_PROJECT_STATUS.md`; the v1 results are archived in `results_archive/v1_2026-11-28/`.
 
 ```
  inputs (crop, state, season, year; IMD rainfall, official yield history; v2.1 also NASA POWER + SoilGrids)
@@ -66,7 +66,7 @@ a two-part verification engine and documented data provenance. Start with **`FIN
 * v2.1 vs the simple conformal check: -1.1 (CI -4.0 to 1.9). **No significant difference on real errors.** v2.1's added value is in handling claimed yields.
 * Prediction, mean |log error|: M6 0.166, last year's yield 0.173, 3-year mean 0.172, v1 model 0.179. **The ML gain over history is small.**
 
-Full results: `reports/INDEPENDENT_VALIDATION_REPORT.md`, `reports/MODEL_COMPARISON_REPORT.md`. Limits and unsupported claims: `PAPER_READY_RESULTS.md` §2 and §9.
+Full results: `reports/INDEPENDENT_VALIDATION_REPORT.md`, `reports/MODEL_COMPARISON_REPORT.md`. Limits and unsupported claims (v2.1): `reports/PAPER_READY_RESULTS_v21_superseded.md`; current: `PAPER_READY_RESULTS_V23.md`.
 <!-- V2:END -->
 
 ## Quick start

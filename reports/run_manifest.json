@@ -1,8 +1,8 @@
 {
- "written_utc": "2026-12-01T23:33:03+00:00",
- "git_commit": "98bdfc7c8c2e3bbf43db904cd09730e2db2ce2e1",
+ "written_utc": "2026-12-04T20:23:27+00:00",
+ "git_commit": "647277bc448cc6238b97c54c99eb613de1b5f3d3",
  "python": "3.11.9",
- "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+ "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
  "packages": {
   "numpy": "2.4.6",
   "pandas": "3.1.1",
@@ -49,6 +49,7 @@
   "models/engine_calibrated.yaml": "85d177c1e92d373bb72821e8415bb0e41df25d04dec5ee7882b9af7b030fc7e6",
   "models/engine_v2.yaml": "9cc24cae20f84b02ebee17377035e2dcd1c08119caa512f6ed7baa646621a7c3",
   "models/engine_v22.yaml": "2b61019098c082731aacfe36c44841364f430cad8b146f94067cd07700b98dd0",
+  "models/engine_v23.yaml": "5d81bf30f609d6e01b4aeb0b9790f023eb4b54acc2b98d5b5a05f11b6b4a517a",
   "models/pramana.joblib": "71cfee40c015b954b67b8234ed0b385b7c6c373e22e7bc72dfa9dd1a56a1729e",
   "models/pramana.joblib.env.json": "2ff60e73a7693d9077fcfdb3c9c4f93f3095c128a310ef3972b526c0f2a89382",
   "models/pramana_baseline.joblib": "0dc66049cd6eeb0289c9a0a7e21706952b227297fce8e9a7d03c678966415636",
@@ -61,6 +62,8 @@
   "models/pramana_v2.joblib.env.json": "3371e06be03b7ef23df3190a5bdedae1492a795afdedb1ea9cf9ed40a3d73af0",
   "models/pramana_v22.joblib": "72844a1d5339b8b1a522aa8c166b64e2f5483caba8b24ed46dd47cf8f0055e2a",
   "models/pramana_v22.joblib.env.json": "10deb81a3e3ea485830ead22bc858c333cf3ae0489d9cd4519645e099d82f4ef",
+  "models/pramana_v23.joblib": "21145d611c2c7718052b2256f14f64ec857e11b42ece13966c72341553d87bdd",
+  "models/pramana_v23.joblib.env.json": "0e237b0a9bdeb648a01ad859a1342821c0efb13cdbb8d535c6641eb97d3f1859",
   "models/risk_model_v2.joblib": "1e3b0ee74ded0034d1f4f8f028730830bdfacfda00515f5dea2a85345acb3509",
   "models/risk_model_v2.joblib.env.json": "4ea992186bc049815056df13e2377c52636024225de6aa150c1088b8b5dd05b2",
   "models/verifier_bundle_v2.joblib": "481671a1407d5e5dbaab3119e60e6f0e2be57438c1f5166824b9777747007d7b",

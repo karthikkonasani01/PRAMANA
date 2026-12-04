@@ -1,5 +1,5 @@
 {
- "frozen_at_utc": "2026-12-04T19:31:19Z",
+ "frozen_at_utc": "2026-12-04T19:33:43Z",
  "statement": "v2.3 verifier selected on development data (<= 2017) and frozen before scoring the 2018-2022 regression benchmark. 2018-2022 is NOT untouched: it was the v2.2 final test and its v2.2 results were inspected. No genuinely untouched period exists.",
  "environment": {
   "python": "3.11.9",
@@ -9,7 +9,7 @@
   "joblib": "1.6.0"
  },
  "sha256": {
-  "pramana/engine/v23.py": "eb0f89554858c14dd7e706e6913e21304bf75253604c3681d04ce4077d1ac73b",
+  "pramana/engine/v23.py": "00c8ec2b5eb37e1febfcc154b62cf1537bfaa5e400f6ff1bfb5b05b3e37f895e",
   "pramana/engine/v22.py": "520e79f38bd01c87a9f8c8293b1a405a768cba4636f9087bfaa489023ea1b17d",
   "pramana/pipeline.py": "925f5647c7373253ab2ff451e20b706778543a606cf77f2630cad9d8011ad59e",
   "pramana/api/app.py": "5876bff996c9640f44ef08264396963c0bce271466b9f791c63db83a8e5944b2",
@@ -23,8 +23,9 @@
   "models/engine_v22.yaml": "2b61019098c082731aacfe36c44841364f430cad8b146f94067cd07700b98dd0",
   "reports/tables/v22/oof_cases.csv.gz": "532afb5b88a56d90a6e5564054ec32c379667456f4c0501392064deb413002e7",
   "reports/tables/v23/selection_amended.json": "9a750cab173ff22945cd0ad0aacc0481aa42d9129bc2ccb69922277f5772eabf",
-  "models/pramana_v23.joblib": "0589ac5e514f80a93124ff2581fe890eb2e3cc805c9e7d7b202a027842dc76fc",
-  "models/pramana_v23.joblib.env.json": "2af06f94a438057df56296e697ce8efba3fb5f48e321b41b26d76aa17574b334",
+  "models/pramana_v23.joblib": "21145d611c2c7718052b2256f14f64ec857e11b42ece13966c72341553d87bdd",
+  "models/pramana_v23.joblib.env.json": "0e237b0a9bdeb648a01ad859a1342821c0efb13cdbb8d535c6641eb97d3f1859",
   "models/engine_v23.yaml": "5d81bf30f609d6e01b4aeb0b9790f023eb4b54acc2b98d5b5a05f11b6b4a517a"
- }
+ },
+ "amendment": "Second freeze. The first freeze (tag v2.3-freeze; record in reports/tables/v23_regression/FREEZE_v23_first_attempt.json) contained an implementation deviation: EngineV23 gated ACCEPT/FLAG on supported evidence patterns, i.e. it implemented V6, which the development selection (scripts/33) had rejected. Found when the regression benchmark showed the engine equal to the V6 row. Fixed to the selected V3 behaviour (gating off by default). The fix makes the 2018-2022 numbers slightly WORSE (false acceptance 49.3% -> 52.0%), so it is not outcome-driven. First-run outputs kept in reports/tables/v23_regression/first_freeze_run/."
 }

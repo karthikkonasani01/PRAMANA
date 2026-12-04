@@ -10,8 +10,8 @@ v2.3 changes
 * Probabilities are Platt-calibrated on temporally later out-of-fold cases (separate from the training years).
 * Thresholds come from a risk-coverage policy on out-of-fold development cases: tau_flag keeps false rejection
   <= 5%; tau_accept is the largest value whose false acceptance stays <= the target (default 40%).
-* Evidence patterns with too few development cases to calibrate are not given a probability: the case gets REVIEW
-  ("unsupported evidence pattern") unless a Part A veto applies.
+* Evidence patterns with too few development cases to calibrate are not presented as a probability: the risk is
+  labelled a "risk score". (Abstaining on them, option abstain_unsupported, was evaluated and not selected.)
 * Claimed / submitted yields and Part A vetoes are decided exactly as in v2.2 (delegated to the frozen EngineV22).
 """
 from __future__ import annotations
@@ -121,6 +121,9 @@ class V23Settings:
     supported_patterns: list
     target_false_acceptance: float = 0.40
     min_hist_confidence: float = 0.3
+    # V6 option: abstain (REVIEW) for evidence patterns without enough calibration data. NOT selected on development
+    # data (cost 3.6 points of coverage, scripts/33); unsupported patterns are only labelled as "risk score".
+    abstain_unsupported: bool = False
 
 
 class EngineV23:
@@ -138,6 +141,7 @@ class EngineV23:
         risk = self.risk_model.predict_risk(t)
         pattern = availability_pattern(t).to_numpy()
         supported = np.isin(pattern, s.supported_patterns)
+        gate = supported if getattr(s, "abstain_unsupported", False) else np.ones(len(t), bool)
         n_prev = pd.to_numeric(t["in_n_prev"], errors="coerce").fillna(0).to_numpy()
         c_hist = t["c_historical"].fillna(0).to_numpy()
         ood = t["ood"].fillna(1).to_numpy()
@@ -148,13 +152,13 @@ class EngineV23:
         dec = np.full(len(t), REVIEW, dtype=object)
         reason = np.full(len(t), "intermediate estimated risk", dtype=object)
         p = ~claim
-        fl = p & has_hist & supported & (risk >= s.tau_flag)
+        fl = p & has_hist & gate & (risk >= s.tau_flag)
         dec[fl], reason[fl] = FLAG, "high estimated risk of a > 30% error"
-        ac = p & sufficient & supported & (risk <= s.tau_accept) & ~hw
+        ac = p & sufficient & gate & (risk <= s.tau_accept) & ~hw
         dec[ac], reason[ac] = ACCEPT, "low estimated risk, sufficient evidence"
-        reason[p & ~fl & ~ac & sufficient & supported & (risk <= s.tau_accept) & hw] = "historical evidence warns"
-        reason[p & ~fl & ~ac & ~supported] = "evidence pattern not supported by calibration data (abstain)"
-        reason[p & ~fl & ~ac & supported & ~sufficient] = "insufficient evidence (abstain)"
+        reason[p & ~fl & ~ac & sufficient & gate & (risk <= s.tau_accept) & hw] = "historical evidence warns"
+        reason[p & ~fl & ~ac & ~gate] = "evidence pattern not supported by calibration data (abstain)"
+        reason[p & ~fl & ~ac & gate & ~sufficient] = "insufficient evidence (abstain)"
         # claims: unchanged v2.2 decision
         dec[claim], reason[claim] = base["decision"].to_numpy()[claim], base["decision_reason"].to_numpy()[claim]
         # Part A vetoes (identical to v2.2)

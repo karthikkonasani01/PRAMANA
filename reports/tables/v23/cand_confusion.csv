@@ -1,0 +1,166 @@
+condition,candidate,label,ACCEPT,FLAG,REVIEW
+C1 as recorded,V0,borderline,162,49,103
+C1 as recorded,V0,reliable,965,61,187
+C1 as recorded,V0,unreliable,82,50,94
+C1 as recorded,V1,borderline,172,34,108
+C1 as recorded,V1,reliable,945,86,182
+C1 as recorded,V1,unreliable,85,43,98
+C1 as recorded,V1+V6,borderline,164,17,133
+C1 as recorded,V1+V6,reliable,883,17,313
+C1 as recorded,V1+V6,unreliable,74,25,127
+C1 as recorded,V2,borderline,185,51,78
+C1 as recorded,V2,reliable,973,58,182
+C1 as recorded,V2,unreliable,91,48,87
+C1 as recorded,V2+V6,borderline,177,42,95
+C1 as recorded,V2+V6,reliable,910,39,264
+C1 as recorded,V2+V6,unreliable,82,39,105
+C1 as recorded,V3,borderline,167,47,100
+C1 as recorded,V3,reliable,963,65,185
+C1 as recorded,V3,unreliable,83,55,88
+C1 as recorded,V3+V6,borderline,163,34,117
+C1 as recorded,V3+V6,reliable,909,24,280
+C1 as recorded,V3+V6,unreliable,78,31,117
+C1 as recorded,V4,borderline,166,48,100
+C1 as recorded,V4,reliable,954,64,195
+C1 as recorded,V4,unreliable,83,56,87
+C1 as recorded,V4+V6,borderline,161,35,118
+C1 as recorded,V4+V6,reliable,900,24,289
+C1 as recorded,V4+V6,unreliable,77,32,117
+C1 as recorded,V5,borderline,168,45,101
+C1 as recorded,V5,reliable,936,61,216
+C1 as recorded,V5,unreliable,83,53,90
+C1 as recorded,V5+V6,borderline,157,36,121
+C1 as recorded,V5+V6,reliable,879,33,301
+C1 as recorded,V5+V6,unreliable,76,32,118
+C2 rainfall removed,V0,borderline,163,49,102
+C2 rainfall removed,V0,reliable,961,61,191
+C2 rainfall removed,V0,unreliable,81,49,96
+C2 rainfall removed,V1,borderline,172,34,108
+C2 rainfall removed,V1,reliable,945,86,182
+C2 rainfall removed,V1,unreliable,85,43,98
+C2 rainfall removed,V1+V6,borderline,164,17,133
+C2 rainfall removed,V1+V6,reliable,883,17,313
+C2 rainfall removed,V1+V6,unreliable,74,25,127
+C2 rainfall removed,V2,borderline,185,51,78
+C2 rainfall removed,V2,reliable,973,58,182
+C2 rainfall removed,V2,unreliable,91,48,87
+C2 rainfall removed,V2+V6,borderline,177,42,95
+C2 rainfall removed,V2+V6,reliable,910,39,264
+C2 rainfall removed,V2+V6,unreliable,82,39,105
+C2 rainfall removed,V3,borderline,167,47,100
+C2 rainfall removed,V3,reliable,963,65,185
+C2 rainfall removed,V3,unreliable,83,55,88
+C2 rainfall removed,V3+V6,borderline,163,34,117
+C2 rainfall removed,V3+V6,reliable,909,24,280
+C2 rainfall removed,V3+V6,unreliable,78,31,117
+C2 rainfall removed,V4,borderline,169,46,99
+C2 rainfall removed,V4,reliable,952,65,196
+C2 rainfall removed,V4,unreliable,82,55,89
+C2 rainfall removed,V4+V6,borderline,165,33,116
+C2 rainfall removed,V4+V6,reliable,898,25,290
+C2 rainfall removed,V4+V6,unreliable,76,31,119
+C2 rainfall removed,V5,borderline,168,45,101
+C2 rainfall removed,V5,reliable,936,61,216
+C2 rainfall removed,V5,unreliable,83,53,90
+C2 rainfall removed,V5+V6,borderline,157,36,121
+C2 rainfall removed,V5+V6,reliable,879,33,301
+C2 rainfall removed,V5+V6,unreliable,76,32,118
+C3 history removed,V0,borderline,0,0,431
+C3 history removed,V0,reliable,0,0,407
+C3 history removed,V0,unreliable,0,0,915
+C3 history removed,V1,borderline,0,0,431
+C3 history removed,V1,reliable,0,0,407
+C3 history removed,V1,unreliable,0,0,915
+C3 history removed,V1+V6,borderline,0,0,431
+C3 history removed,V1+V6,reliable,0,0,407
+C3 history removed,V1+V6,unreliable,0,0,915
+C3 history removed,V2,borderline,0,0,431
+C3 history removed,V2,reliable,0,0,407
+C3 history removed,V2,unreliable,0,0,915
+C3 history removed,V2+V6,borderline,0,0,431
+C3 history removed,V2+V6,reliable,0,0,407
+C3 history removed,V2+V6,unreliable,0,0,915
+C3 history removed,V3,borderline,0,0,431
+C3 history removed,V3,reliable,0,0,407
+C3 history removed,V3,unreliable,0,0,915
+C3 history removed,V3+V6,borderline,0,0,431
+C3 history removed,V3+V6,reliable,0,0,407
+C3 history removed,V3+V6,unreliable,0,0,915
+C3 history removed,V4,borderline,0,0,431
+C3 history removed,V4,reliable,0,0,407
+C3 history removed,V4,unreliable,0,0,915
+C3 history removed,V4+V6,borderline,0,0,431
+C3 history removed,V4+V6,reliable,0,0,407
+C3 history removed,V4+V6,unreliable,0,0,915
+C3 history removed,V5,borderline,0,0,431
+C3 history removed,V5,reliable,0,0,407
+C3 history removed,V5,unreliable,0,0,915
+C3 history removed,V5+V6,borderline,0,0,431
+C3 history removed,V5+V6,reliable,0,0,407
+C3 history removed,V5+V6,unreliable,0,0,915
+C4 history + rainfall removed,V0,borderline,0,0,431
+C4 history + rainfall removed,V0,reliable,0,0,407
+C4 history + rainfall removed,V0,unreliable,0,0,915
+C4 history + rainfall removed,V1,borderline,0,0,431
+C4 history + rainfall removed,V1,reliable,0,0,407
+C4 history + rainfall removed,V1,unreliable,0,0,915
+C4 history + rainfall removed,V1+V6,borderline,0,0,431
+C4 history + rainfall removed,V1+V6,reliable,0,0,407
+C4 history + rainfall removed,V1+V6,unreliable,0,0,915
+C4 history + rainfall removed,V2,borderline,0,0,431
+C4 history + rainfall removed,V2,reliable,0,0,407
+C4 history + rainfall removed,V2,unreliable,0,0,915
+C4 history + rainfall removed,V2+V6,borderline,0,0,431
+C4 history + rainfall removed,V2+V6,reliable,0,0,407
+C4 history + rainfall removed,V2+V6,unreliable,0,0,915
+C4 history + rainfall removed,V3,borderline,0,0,431
+C4 history + rainfall removed,V3,reliable,0,0,407
+C4 history + rainfall removed,V3,unreliable,0,0,915
+C4 history + rainfall removed,V3+V6,borderline,0,0,431
+C4 history + rainfall removed,V3+V6,reliable,0,0,407
+C4 history + rainfall removed,V3+V6,unreliable,0,0,915
+C4 history + rainfall removed,V4,borderline,0,0,431
+C4 history + rainfall removed,V4,reliable,0,0,407
+C4 history + rainfall removed,V4,unreliable,0,0,915
+C4 history + rainfall removed,V4+V6,borderline,0,0,431
+C4 history + rainfall removed,V4+V6,reliable,0,0,407
+C4 history + rainfall removed,V4+V6,unreliable,0,0,915
+C4 history + rainfall removed,V5,borderline,0,0,431
+C4 history + rainfall removed,V5,reliable,0,0,407
+C4 history + rainfall removed,V5,unreliable,0,0,915
+C4 history + rainfall removed,V5+V6,borderline,0,0,431
+C4 history + rainfall removed,V5+V6,reliable,0,0,407
+C4 history + rainfall removed,V5+V6,unreliable,0,0,915
+C5 soil removed,V0,borderline,162,49,103
+C5 soil removed,V0,reliable,965,61,187
+C5 soil removed,V0,unreliable,82,50,94
+C5 soil removed,V1,borderline,172,34,108
+C5 soil removed,V1,reliable,945,86,182
+C5 soil removed,V1,unreliable,85,43,98
+C5 soil removed,V1+V6,borderline,164,17,133
+C5 soil removed,V1+V6,reliable,883,17,313
+C5 soil removed,V1+V6,unreliable,74,25,127
+C5 soil removed,V2,borderline,185,51,78
+C5 soil removed,V2,reliable,973,58,182
+C5 soil removed,V2,unreliable,91,48,87
+C5 soil removed,V2+V6,borderline,177,42,95
+C5 soil removed,V2+V6,reliable,910,39,264
+C5 soil removed,V2+V6,unreliable,82,39,105
+C5 soil removed,V3,borderline,167,47,100
+C5 soil removed,V3,reliable,963,65,185
+C5 soil removed,V3,unreliable,83,55,88
+C5 soil removed,V3+V6,borderline,163,34,117
+C5 soil removed,V3+V6,reliable,909,24,280
+C5 soil removed,V3+V6,unreliable,78,31,117
+C5 soil removed,V4,borderline,166,48,100
+C5 soil removed,V4,reliable,954,64,195
+C5 soil removed,V4,unreliable,83,56,87
+C5 soil removed,V4+V6,borderline,161,35,118
+C5 soil removed,V4+V6,reliable,900,24,289
+C5 soil removed,V4+V6,unreliable,77,32,117
+C5 soil removed,V5,borderline,168,45,101
+C5 soil removed,V5,reliable,936,61,216
+C5 soil removed,V5,unreliable,83,53,90
+C5 soil removed,V5+V6,borderline,157,36,121
+C5 soil removed,V5+V6,reliable,879,33,301
+C5 soil removed,V5+V6,unreliable,76,32,118

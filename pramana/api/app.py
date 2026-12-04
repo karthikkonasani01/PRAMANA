@@ -78,8 +78,8 @@ class VerifyRequest(BaseModel):
     save: bool = Field(True, description="Store this check in History")
 
 
-MODEL_FILE = next(f for f in ("pramana_v22.joblib", "pramana_v2.joblib", "pramana.joblib") if (C.MODELS_DIR / f).exists()) \
-    if any((C.MODELS_DIR / f).exists() for f in ("pramana_v22.joblib", "pramana_v2.joblib", "pramana.joblib")) else "pramana_v22.joblib"
+MODEL_FILE = next(f for f in ("pramana_v23.joblib", "pramana_v22.joblib", "pramana_v2.joblib", "pramana.joblib") if (C.MODELS_DIR / f).exists()) \
+    if any((C.MODELS_DIR / f).exists() for f in ("pramana_v23.joblib", "pramana_v22.joblib", "pramana_v2.joblib", "pramana.joblib")) else "pramana_v23.joblib"
 
 
 @lru_cache(maxsize=1)
@@ -194,7 +194,27 @@ def provenance_info() -> dict:
     import sklearn
     cfg = b"".join((C.CONFIG_DIR / f).read_bytes() for f in sorted(os.listdir(C.CONFIG_DIR)) if f.endswith(".yaml"))
     pr = model()
+    v23 = getattr(pr, "engine_v23", None)
     v22 = getattr(pr, "engine_v22", None)
+    if v23 is not None:
+        return {"model_file": f"models/{MODEL_FILE}", "model_sha256": _sha(C.MODELS_DIR / MODEL_FILE),
+                "model_version": "2.3",
+                "predictor": "M6-H (unchanged from v2.2): 3-year mean x ridge correction on history dynamics, trained "
+                             "1997-2015; normalised conformal 80% interval from 2013-2017 forecast errors",
+                "config_sha256": hashlib.sha256(cfg).hexdigest()[:12],
+                "dataset_sha256": _sha(C.ROOT / "data" / "processed" / "panel_v22_dev_1997_2017.csv.gz"),
+                "raw_data": "reports/DATASET_MANIFEST.csv; FINAL_DATASET_VERIFICATION.md",
+                "thresholds": {"accept_risk_at_most": v23.s.tau_accept, "flag_risk_at_least": v23.s.tau_flag,
+                               "claim_flag_beyond_interval_half_widths": v22.s.z_flag},
+                "acs_weights": pr.engine.s.weights,
+                "calibrated_on": "risk model: rolling-origin cases 2004-2017; Platt calibration and thresholds: "
+                                 "forward-chained out-of-fold cases 2014-2017 (claims: v2.2 settings)",
+                "freeze": "FREEZE_v23.json",
+                "data_caveats": ["The v2.3 risk model uses no weather input, so missing rainfall cannot lower the risk",
+                                 "NASA POWER and SoilGrids are excluded (provenance could not be verified)",
+                                 "IMD rainfall is available to 2017 only"],
+                "python": platform.python_version(), "scikit_learn": sklearn.__version__,
+                "deterministic": "seeded linear models and fixed rules: the same inputs always give the same decision"}
     if v22 is not None:
         return {"model_file": f"models/{MODEL_FILE}", "model_sha256": _sha(C.MODELS_DIR / MODEL_FILE),
                 "model_version": getattr(pr, "version", "2.2"),

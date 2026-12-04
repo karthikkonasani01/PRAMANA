@@ -322,7 +322,9 @@ class Pramana:
         out["model_prediction_t_ha"] = round(model_pred, 4)
         out["candidate_yield_t_ha"] = round(case["y_pred"], 4)
         out["candidate_source"] = "user supplied" if inp.get("candidate_yield") not in (None, "") else "PRAMANA yield model"
-        if getattr(self, "engine_v22", None) is not None:
+        if getattr(self, "engine_v23", None) is not None:
+            out.update(self._verify_v23(case, reports, out))
+        elif getattr(self, "engine_v22", None) is not None:
             out.update(self._verify_v22(case, reports, out))
         elif getattr(self, "engine_v2", None) is not None:
             out.update(self._verify_v2(case, reports, out))
@@ -330,6 +332,38 @@ class Pramana:
         out["model_version"] = getattr(self, "version", "1.0")
         out["timings_ms"] = {"yield_prediction": t_model, **getattr(self, "_last_timings_ms", {}),
                              "total": round(1000 * (time.perf_counter() - t_start), 2)}
+        return out
+
+    def _verify_v23(self, case: dict, reports: dict, v1_out: dict) -> dict:
+        """v2.3: model predictions decided by engine/v23.py; claimed values and Part A vetoes exactly as in v2.2."""
+        out = self._verify_v22(case, reports, v1_out)
+        row = pd.DataFrame([self.evidence_row(case, reports)])
+        row["y_model"] = case.get("y_model")
+        sc = self.engine_v23.score_table(row).iloc[0]
+        if bool(sc["is_claim"]):
+            out["decision_engine"] = out["decision_engine"].replace("PRAMANA v2.2", "PRAMANA v2.3 (claim check unchanged from v2.2)")
+            out["v2"]["engine_version"] = "2.3"
+            return out
+        s = self.engine_v23.s
+        dec, risk = str(sc["decision"]), float(sc["risk"])
+        calibrated = bool(sc["risk_is_calibrated_probability"])
+        head = {"ACCEPT": "ACCEPT - consistent with the evidence and a low estimated chance of a large error.",
+                "REVIEW": "REVIEW - ambiguous, or not enough evidence to decide; a person should check it before use.",
+                "FLAG": "FLAG - the evidence contradicts this value or a large error is likely; do not use without correction."}[dec]
+        out["decision"] = dec
+        out["explanation"] = head + " Reason: " + str(sc["decision_reason"]) + "."
+        out["decision_engine"] = ("PRAMANA v2.3 (Part A agronomic vetoes + weather-independent, Platt-calibrated error-risk "
+                                  "model + risk-coverage thresholds; claimed values checked as in v2.2)")
+        out["v2"].update({
+            "decision": dec, "decision_reason": str(sc["decision_reason"]), "risk_of_large_error": round(risk, 4),
+            "risk_is_calibrated_probability": calibrated, "evidence_pattern": str(sc["evidence_pattern"]),
+            "risk_definition": ("Estimated chance that this prediction is more than 30% away from the official yield "
+                                "(logistic model on history and interval evidence, no weather input; Platt-calibrated on "
+                                "2014-2017 out-of-fold cases)" if calibrated else
+                                "Risk score: this evidence pattern had too few development cases to calibrate a probability"),
+            "tau_accept": round(s.tau_accept, 4), "tau_flag": round(s.tau_flag, 4),
+            "sufficient_evidence": bool(sc["sufficient_evidence"]), "part_a_veto": bool(sc["veto"]),
+            "risk_v22": round(float(sc["risk_v22"]), 4), "engine_version": "2.3"})
         return out
 
     def _verify_v22(self, case: dict, reports: dict, v1_out: dict) -> dict:

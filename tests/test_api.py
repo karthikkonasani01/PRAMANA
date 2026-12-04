@@ -36,7 +36,7 @@ def test_case_inputs(client):
     r = client.get("/api/case", params={"crop": "Rice", "state": "Punjab", "season": "Kharif", "year": 2012}).json()
     assert r["record_exists"]
     assert r["inputs"]["rain_season_mm"] is not None          # IMD rainfall: verified source, always used
-    if client.get("/api/provenance").json()["model_version"] == "2.2":
+    if client.get("/api/provenance").json()["model_version"] in ("2.2", "2.3"):
         # v2.2 primary configuration: NASA POWER and SoilGrids are excluded (provenance unverified)
         assert r["inputs"]["t2m"] is None and r["inputs"]["soil_ph"] is None
     else:
@@ -111,7 +111,7 @@ def test_result_carries_timings_explanation_and_provenance(client):
     r = client.post("/api/verify", json={"crop": "Rice", "state": "Punjab", "season": "Kharif", "year": 2012, "save": False}).json()
     assert {"yield_prediction", "historical", "crop_requirement", "weather", "soil", "total"} <= set(r["timings_ms"])
     groups = {g["group"] for g in r["what_moved"]}
-    if r["model_version"] == "2.2":       # weather-free predictor: only history inputs can move the prediction
+    if r["model_version"] in ("2.2", "2.3"):       # weather-free predictor: only history inputs can move the prediction
         assert "recent_yields" in groups and not ({"weather", "soil"} & groups)
     else:
         assert {"weather", "recent_yields", "soil"} <= groups

@@ -1,0 +1,57 @@
+{
+ "amendment": "Condition C2 of the original rule compared against a forward-chained V0 that never saw a rainfall-missing training case, so C2 could not reproduce the v2.2 failure (V0: C1 false acceptance 36.3%, C2 35.8%). The C2 reference was replaced by stress test S1b (scripts/32), which reproduces the mechanism (V0 false acceptance 33.0% -> 55.5%). All other conditions are unchanged.",
+ "S1b_V0_false_acceptance": 55.50239234449761,
+ "candidates": {
+  "V3": {
+   "checks": {
+    "C1 false rejection <= 5.5%": true,
+    "C1 coverage >= 50%": true,
+    "C1 unreliable among accepted <= 10%": true,
+    "S1b false rejection <= 5.5%": true,
+    "S1b coverage >= 50%": true,
+    "S1b unreliable among accepted <= 10%": true,
+    "S1b false acceptance >= 10 points below V0": true
+   },
+   "qualified": true,
+   "S1b_false_acceptance": 43.54066985645933,
+   "C1_AUROC": 78.3507484743641
+  },
+  "V4": {
+   "checks": {
+    "C1 false rejection <= 5.5%": true,
+    "C1 coverage >= 50%": true,
+    "C1 unreliable among accepted <= 10%": true,
+    "S1b false rejection <= 5.5%": true,
+    "S1b coverage >= 50%": true,
+    "S1b unreliable among accepted <= 10%": true,
+    "S1b false acceptance >= 10 points below V0": true
+   },
+   "qualified": true,
+   "S1b_false_acceptance": 44.97607655502392,
+   "C1_AUROC": 77.56228593285464
+  },
+  "V5": {
+   "checks": {
+    "C1 false rejection <= 5.5%": true,
+    "C1 coverage >= 50%": true,
+    "C1 unreliable among accepted <= 10%": true,
+    "S1b false rejection <= 5.5%": false,
+    "S1b coverage >= 50%": true,
+    "S1b unreliable among accepted <= 10%": true,
+    "S1b false acceptance >= 10 points below V0": false
+   },
+   "qualified": false,
+   "S1b_false_acceptance": 48.32535885167464,
+   "C1_AUROC": 77.5795272122445
+  }
+ },
+ "chosen_estimator": "V3",
+ "notes": [
+  "V4 not preferred over V3: S1b false acceptance lower by -1.4 points (< 5 needed); C1 AUROC vs V0 -1.02 (CI -2.23 to 0.13) vs V3 -0.19: no CI-supported gain"
+ ],
+ "adopt_V6_pattern_abstention": false,
+ "V6_C1_effect": {
+  "coverage_change": -3.593839132915008,
+  "false_acceptance_change": -2.212389380530972
+ }
+}

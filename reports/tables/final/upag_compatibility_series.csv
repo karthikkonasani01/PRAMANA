@@ -1,0 +1,180 @@
+state,crop,season,panel_years,overlap,median_abs_log_ratio,max_abs_log_ratio,upag_season,compatible
+Andaman and Nicobar Islands,Rice,Autumn,3,0,,,,False
+Andhra Pradesh,Maize,Kharif,5,5,6.192479910080412e-05,8.623184618006004e-05,Kharif,True
+Andhra Pradesh,Maize,Rabi,5,5,3.784049772589223e-05,0.06516583525725099,Rabi,True
+Andhra Pradesh,Rice,Kharif,5,5,0.00014481481568638362,0.04282242466175304,Kharif,True
+Andhra Pradesh,Rice,Rabi,5,5,0.0006777271852089734,0.08503181416941456,Rabi,True
+Andhra Pradesh,Sorghum,Kharif,5,5,0.0003367100669269444,0.003855613258714571,Kharif,True
+Andhra Pradesh,Sorghum,Rabi,5,5,0.00010059023993868007,0.00029585172442859846,Rabi,True
+Andhra Pradesh,Soybean,Kharif,5,5,0.00015232948234122969,0.0016792770995326775,Kharif,True
+Andhra Pradesh,Soybean,Rabi,1,0,,,Rabi,False
+Arunachal Pradesh,Maize,Kharif,5,0,,,Kharif,False
+Arunachal Pradesh,Rice,Kharif,5,0,,,Kharif,False
+Arunachal Pradesh,Soybean,Kharif,5,0,,,Kharif,False
+Arunachal Pradesh,Wheat,Rabi,5,0,,,Rabi,False
+Assam,Maize,Kharif,5,5,5.326485026460511e-05,0.09283489114789509,Kharif,True
+Assam,Maize,Rabi,1,0,,,Rabi,False
+Assam,Rice,Autumn,5,0,,,,False
+Assam,Rice,Summer,5,1,0.005296387864467355,0.005296387864467355,Summer,False
+Assam,Rice,Winter,5,0,,,,False
+Assam,Wheat,Rabi,5,5,0.00016419699370665762,0.014400334476520848,Rabi,True
+Bihar,Maize,Autumn,5,0,,,,False
+Bihar,Maize,Rabi,5,5,0.49642817622041446,0.8056924320551104,Rabi,False
+Bihar,Maize,Summer,5,1,5.289880465696558e-06,5.289880465696558e-06,Summer,False
+Bihar,Rice,Autumn,5,0,,,,False
+Bihar,Rice,Summer,5,1,0.00010568148647077656,0.00010568148647077656,Summer,False
+Bihar,Rice,Winter,5,0,,,,False
+Bihar,Sorghum,Kharif,2,2,0.00015411267429514105,0.00025084367436856825,Kharif,False
+Bihar,Soybean,Kharif,4,4,0.00017643613315098612,0.00024228029111165257,Kharif,True
+Bihar,Wheat,Rabi,5,5,0.002778167563320271,0.10167125418246845,Rabi,True
+Chhattisgarh,Maize,Kharif,5,5,0.07770884085500093,0.17023286659970888,Kharif,False
+Chhattisgarh,Rice,Kharif,5,5,0.08340811726020479,0.14110353319075025,Kharif,False
+Chhattisgarh,Sorghum,Whole Year,4,4,0.0785740318323991,0.12573029202248773,Total,False
+Chhattisgarh,Soybean,Kharif,5,5,0.0020726283538444715,0.13805334142151557,Kharif,True
+Chhattisgarh,Wheat,Rabi,5,5,0.07648437624183264,0.14687974629325623,Rabi,False
+Dadra and Nagar Haveli,Rice,Kharif,4,0,,,Kharif,False
+Dadra and Nagar Haveli,Rice,Rabi,2,0,,,Rabi,False
+Goa,Rice,Kharif,4,0,,,Kharif,False
+Goa,Rice,Rabi,5,0,,,Rabi,False
+Gujarat,Maize,Kharif,5,5,9.472371323846493e-05,0.00024322711593150937,Kharif,True
+Gujarat,Maize,Rabi,5,5,0.003489687223674353,0.004605970420101092,Rabi,True
+Gujarat,Maize,Summer,5,1,0.00017137184945819592,0.00017137184945819592,Summer,False
+Gujarat,Rice,Kharif,5,5,0.00014421611468031558,0.0007156766973333289,Kharif,True
+Gujarat,Rice,Summer,5,1,0.00015763469520795246,0.00015763469520795246,Summer,False
+Gujarat,Sorghum,Kharif,5,5,0.00015336639261168507,0.0003813004300790948,Kharif,True
+Gujarat,Sorghum,Rabi,5,5,0.00013780693359047376,0.008270249823188237,Rabi,True
+Gujarat,Soybean,Kharif,5,5,0.00033599567643134075,0.626918660576825,Kharif,False
+Gujarat,Wheat,Rabi,5,5,7.178915274643846e-05,0.02293288095728257,Rabi,True
+Haryana,Maize,Kharif,5,5,0.008733806804069474,0.030138305813927964,Kharif,True
+Haryana,Rice,Kharif,5,5,0.003176234390203959,0.10211669281848325,Kharif,True
+Haryana,Sorghum,Kharif,5,5,0.0010145990386176682,0.2743109358767168,Kharif,False
+Haryana,Wheat,Rabi,5,5,9.560311499511202e-05,0.01036912323952866,Rabi,True
+Himachal Pradesh,Maize,Kharif,5,5,0.0057829811860671656,0.04358710437834075,Kharif,True
+Himachal Pradesh,Rice,Kharif,5,5,0.0049139987457501475,0.20719799907050024,Kharif,False
+Himachal Pradesh,Wheat,Rabi,5,5,0.014314069100678246,0.2624932297396737,Rabi,False
+Jammu and Kashmir,Maize,Kharif,2,0,,,Kharif,False
+Jammu and Kashmir,Rice,Kharif,3,0,,,Kharif,False
+Jammu and Kashmir,Wheat,Rabi,5,0,,,Rabi,False
+Jharkhand,Maize,Kharif,5,5,0.0001779089666443122,0.03180461486385322,Kharif,True
+Jharkhand,Maize,Rabi,5,5,6.0051255530827554e-05,0.0001764550191328206,Rabi,True
+Jharkhand,Rice,Kharif,5,5,0.24556294947184212,0.4055510333373109,Kharif,False
+Jharkhand,Rice,Rabi,1,0,,,Rabi,False
+Jharkhand,Sorghum,Kharif,4,4,0.000975807367076718,0.0016327163160561938,Kharif,True
+Jharkhand,Soybean,Kharif,3,3,0.00032532668507949224,0.007837081467414414,Kharif,True
+Jharkhand,Wheat,Rabi,5,5,0.00014565825678822838,0.00022174158012031923,Rabi,True
+Karnataka,Maize,Kharif,5,5,0.04669447838955646,0.19522264171543308,Kharif,False
+Karnataka,Maize,Rabi,5,5,0.004201260322471384,0.08817331624213343,Rabi,True
+Karnataka,Maize,Summer,5,1,6.314235846350732e-05,6.314235846350732e-05,Summer,False
+Karnataka,Rice,Kharif,5,5,0.04984920634422354,0.08348246319183177,Kharif,True
+Karnataka,Rice,Rabi,5,5,0.18181795926645508,0.351980694652083,Rabi,False
+Karnataka,Rice,Summer,5,1,0.0793394302133031,0.0793394302133031,Summer,False
+Karnataka,Sorghum,Kharif,5,5,0.00018176534942517994,0.05152928608390265,Kharif,True
+Karnataka,Sorghum,Rabi,5,5,0.015088303780330067,0.054040699834398534,Rabi,True
+Karnataka,Sorghum,Summer,3,0,,,Summer,False
+Karnataka,Soybean,Kharif,5,5,0.0003118138442807819,0.05129005397813433,Kharif,True
+Karnataka,Wheat,Rabi,5,5,0.0004502017536133337,0.05167550089361843,Rabi,True
+Kerala,Rice,Autumn,5,0,,,,False
+Kerala,Rice,Summer,5,1,0.0021641079735134814,0.0021641079735134814,Summer,False
+Kerala,Rice,Winter,5,0,,,,False
+Madhya Pradesh,Maize,Kharif,5,5,0.00012496029092987974,0.0921638356438261,Kharif,True
+Madhya Pradesh,Maize,Summer,2,0,,,Summer,False
+Madhya Pradesh,Rice,Kharif,5,5,0.00026007760750599234,0.5057831712514091,Kharif,False
+Madhya Pradesh,Rice,Summer,2,0,,,Summer,False
+Madhya Pradesh,Sorghum,Kharif,5,5,0.00019474779653656717,0.15238194290203635,Kharif,False
+Madhya Pradesh,Soybean,Kharif,5,5,0.13816478803810764,0.236929172653842,Kharif,False
+Madhya Pradesh,Wheat,Rabi,5,5,0.11768204970330666,0.2042514679045355,Rabi,False
+Maharashtra,Maize,Kharif,5,5,8.868803377769898e-05,0.011862303497287195,Kharif,True
+Maharashtra,Maize,Rabi,5,5,0.06614375403166922,0.09621917218414845,Rabi,False
+Maharashtra,Maize,Summer,5,1,0.06256385587547089,0.06256385587547089,Summer,False
+Maharashtra,Rice,Kharif,5,5,5.3297664342017706e-05,0.03314652434819234,Kharif,True
+Maharashtra,Rice,Summer,5,1,0.03834906478741228,0.03834906478741228,Summer,False
+Maharashtra,Sorghum,Kharif,5,5,0.00028663244389923415,0.08008504740083942,Kharif,True
+Maharashtra,Sorghum,Rabi,5,5,0.0008818308778474769,0.1572219725927186,Rabi,False
+Maharashtra,Sorghum,Summer,2,1,0.004074429362176985,0.004074429362176985,Summer,False
+Maharashtra,Soybean,Kharif,5,5,0.00046855167301145103,0.016452936842404668,Kharif,True
+Maharashtra,Soybean,Summer,2,0,,,Summer,False
+Maharashtra,Wheat,Rabi,5,5,0.00016164416513658224,0.018786072654009518,Rabi,True
+Manipur,Maize,Kharif,5,0,,,Kharif,False
+Manipur,Maize,Rabi,3,0,,,Rabi,False
+Manipur,Rice,Kharif,5,0,,,Kharif,False
+Manipur,Soybean,Kharif,1,0,,,Kharif,False
+Manipur,Wheat,Rabi,2,0,,,Rabi,False
+Manipur,Wheat,Whole Year,1,0,,,Total,False
+Meghalaya,Maize,Kharif,5,0,,,Kharif,False
+Meghalaya,Rice,Autumn,5,0,,,,False
+Meghalaya,Rice,Rabi,3,0,,,Rabi,False
+Meghalaya,Rice,Winter,5,0,,,,False
+Meghalaya,Soybean,Kharif,5,0,,,Kharif,False
+Mizoram,Maize,Kharif,5,0,,,Kharif,False
+Mizoram,Rice,Autumn,5,0,,,,False
+Mizoram,Rice,Kharif,5,0,,,Kharif,False
+Mizoram,Soybean,Kharif,5,0,,,Kharif,False
+Nagaland,Maize,Kharif,5,0,,,Kharif,False
+Nagaland,Maize,Rabi,4,0,,,Rabi,False
+Nagaland,Rice,Kharif,5,0,,,Kharif,False
+Nagaland,Rice,Rabi,3,0,,,Rabi,False
+Nagaland,Soybean,Kharif,5,0,,,Kharif,False
+Nagaland,Wheat,Rabi,5,0,,,Rabi,False
+Odisha,Maize,Autumn,5,0,,,,False
+Odisha,Maize,Summer,5,1,4.748649778206965e-05,4.748649778206965e-05,Summer,False
+Odisha,Maize,Winter,1,0,,,,False
+Odisha,Rice,Autumn,5,0,,,,False
+Odisha,Rice,Summer,5,1,0.0657304743210304,0.0657304743210304,Summer,False
+Odisha,Rice,Winter,5,0,,,,False
+Odisha,Sorghum,Kharif,1,1,0.0006170381549805608,0.0006170381549805608,Kharif,False
+Puducherry,Rice,Kharif,5,0,,,Kharif,False
+Puducherry,Rice,Rabi,5,0,,,Rabi,False
+Puducherry,Rice,Summer,5,0,,,Summer,False
+Punjab,Maize,Kharif,5,5,0.00028603359554800733,0.0005387424720555351,Kharif,True
+Punjab,Rice,Kharif,5,5,3.1508841430402375e-05,0.03465773990599933,Kharif,True
+Punjab,Wheat,Rabi,5,5,0.00019509252950856214,0.008037077705486529,Rabi,True
+Rajasthan,Maize,Kharif,5,5,0.0025595291592759094,0.20654579350929356,Kharif,False
+Rajasthan,Rice,Kharif,5,5,4.762018144202772e-05,0.00019010668178887018,Kharif,True
+Rajasthan,Sorghum,Kharif,5,5,0.0004510713284753204,0.0007244531215103738,Kharif,True
+Rajasthan,Soybean,Kharif,5,5,0.00044442457480391634,0.0008509547543599969,Kharif,True
+Rajasthan,Wheat,Rabi,5,5,0.0630760096319207,0.13096115088116048,Rabi,False
+Sikkim,Maize,Kharif,5,0,,,Kharif,False
+Sikkim,Rice,Kharif,5,0,,,Kharif,False
+Sikkim,Soybean,Kharif,5,0,,,Kharif,False
+Tamil Nadu,Maize,Kharif,5,5,2.837608416359648e-05,0.09639547898153254,Kharif,True
+Tamil Nadu,Maize,Rabi,5,5,6.760613683830294e-05,0.0002119176999289273,Rabi,True
+Tamil Nadu,Rice,Autumn,5,0,,,,False
+Tamil Nadu,Rice,Summer,5,1,5.219025103849835e-05,5.219025103849835e-05,Summer,False
+Tamil Nadu,Rice,Winter,5,0,,,,False
+Tamil Nadu,Sorghum,Kharif,5,5,0.00020508690188056453,0.0007080315582843481,Kharif,True
+Tamil Nadu,Sorghum,Rabi,5,5,0.0002453600738748549,0.0005277675112503877,Rabi,True
+Telangana,Maize,Kharif,5,5,9.62813472507352e-05,0.00020895664836855608,Kharif,True
+Telangana,Maize,Rabi,5,5,5.3116454627439174e-05,0.06395181095210462,Rabi,True
+Telangana,Rice,Kharif,5,5,8.215648014016443e-05,0.00010960379247057175,Kharif,True
+Telangana,Rice,Rabi,5,5,0.0001252074203389219,0.12184851580089713,Rabi,True
+Telangana,Sorghum,Kharif,5,5,0.0003633337615349063,0.0005954036196829352,Kharif,True
+Telangana,Sorghum,Rabi,5,5,0.00014691229927228907,0.15696903794342704,Rabi,False
+Telangana,Soybean,Kharif,5,5,0.0002542159751167878,0.0013492379899180558,Kharif,True
+Telangana,Soybean,Rabi,2,0,,,Rabi,False
+Telangana,Wheat,Rabi,5,5,8.93034485582791e-05,0.00017216487415302594,Rabi,True
+Tripura,Maize,Kharif,5,0,,,Kharif,False
+Tripura,Maize,Rabi,5,0,,,Rabi,False
+Tripura,Rice,Autumn,5,0,,,,False
+Tripura,Rice,Kharif,5,0,,,Kharif,False
+Tripura,Rice,Summer,5,0,,,Summer,False
+Tripura,Rice,Winter,5,0,,,,False
+Uttar Pradesh,Maize,Kharif,5,5,0.00010632991643189064,0.06927309522150824,Kharif,True
+Uttar Pradesh,Maize,Rabi,5,5,0.06574797201175143,0.21841038142907734,Rabi,False
+Uttar Pradesh,Maize,Summer,5,1,7.793533074043288e-05,7.793533074043288e-05,Summer,False
+Uttar Pradesh,Rice,Kharif,5,5,0.020987850014444358,0.0610571551017774,Kharif,True
+Uttar Pradesh,Rice,Summer,5,1,5.488868616837443e-05,5.488868616837443e-05,Summer,False
+Uttar Pradesh,Sorghum,Kharif,5,5,0.00025531145046441537,0.03415962930527828,Kharif,True
+Uttar Pradesh,Soybean,Kharif,5,5,7.667740101438717e-05,0.0004153249934228923,Kharif,True
+Uttar Pradesh,Wheat,Rabi,5,5,0.05614632254452781,0.11741753986885174,Rabi,False
+Uttarakhand,Maize,Kharif,5,5,0.0044088102718218124,0.010644227015048706,Kharif,True
+Uttarakhand,Rice,Kharif,5,5,0.00409192764497187,0.015019023244127799,Kharif,True
+Uttarakhand,Rice,Summer,5,1,0.00011554520917872476,0.00011554520917872476,Summer,False
+Uttarakhand,Soybean,Kharif,5,5,0.003728721487859091,0.01143310962646706,Kharif,True
+Uttarakhand,Wheat,Rabi,5,5,0.02924988665979839,0.0427546413737805,Rabi,True
+West Bengal,Maize,Autumn,5,0,,,,False
+West Bengal,Maize,Rabi,5,5,0.0264859033979122,0.07560828286913339,Rabi,True
+West Bengal,Maize,Summer,5,1,0.013352887656999343,0.013352887656999343,Summer,False
+West Bengal,Rice,Autumn,5,0,,,,False
+West Bengal,Rice,Summer,5,1,0.0006430829295031508,0.0006430829295031508,Summer,False
+West Bengal,Rice,Winter,5,0,,,,False
+West Bengal,Wheat,Rabi,5,5,4.6642750163180345e-05,0.00010588305181244088,Rabi,True

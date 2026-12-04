@@ -1,0 +1,8 @@
+removed,forward_chained_AUROC
+none (V3),79.4481051978835
+history dynamics,76.42291264611623
+interval,78.47940608863465
+historical agent,79.10241030188176
+crop requirement agent,79.51678054604146
+crop indicators,78.91753742371822
+everything except prediction-vs-history deviations,75.14937612647854

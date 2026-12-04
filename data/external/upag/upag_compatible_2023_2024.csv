@@ -1,0 +1,133 @@
+state,crop,season,year,upag_yield_t_ha
+Andhra Pradesh,Maize,Kharif,2023,4.007
+Andhra Pradesh,Maize,Kharif,2024,4.524
+Andhra Pradesh,Maize,Rabi,2023,8.229
+Andhra Pradesh,Maize,Rabi,2024,8.048
+Andhra Pradesh,Rice,Kharif,2023,3.485
+Andhra Pradesh,Rice,Kharif,2024,3.583
+Andhra Pradesh,Rice,Rabi,2023,4.616
+Andhra Pradesh,Rice,Rabi,2024,4.649
+Andhra Pradesh,Sorghum,Kharif,2023,1.416
+Andhra Pradesh,Sorghum,Kharif,2024,0.437
+Andhra Pradesh,Sorghum,Rabi,2023,3.306
+Andhra Pradesh,Sorghum,Rabi,2024,3.612
+Andhra Pradesh,Soybean,Kharif,2023,1.364
+Andhra Pradesh,Soybean,Kharif,2024,1.321
+Assam,Maize,Kharif,2023,5.148
+Assam,Maize,Kharif,2024,3.446
+Assam,Wheat,Rabi,2023,1.434
+Assam,Wheat,Rabi,2024,1.349
+Bihar,Soybean,Kharif,2023,0.676
+Bihar,Soybean,Kharif,2024,0.812
+Bihar,Wheat,Rabi,2023,3.15
+Bihar,Wheat,Rabi,2024,3.145
+Chhattisgarh,Soybean,Kharif,2023,0.949
+Chhattisgarh,Soybean,Kharif,2024,0.904
+Gujarat,Maize,Kharif,2023,2.013
+Gujarat,Maize,Kharif,2024,1.474
+Gujarat,Maize,Rabi,2023,2.806
+Gujarat,Maize,Rabi,2024,2.656
+Gujarat,Rice,Kharif,2023,2.449
+Gujarat,Rice,Kharif,2024,2.362
+Gujarat,Sorghum,Kharif,2023,1.257
+Gujarat,Sorghum,Kharif,2024,1.366
+Gujarat,Sorghum,Rabi,2023,1.8
+Gujarat,Sorghum,Rabi,2024,1.773
+Gujarat,Wheat,Rabi,2023,3.027
+Gujarat,Wheat,Rabi,2024,3.017
+Haryana,Maize,Kharif,2023,3.685
+Haryana,Maize,Kharif,2024,3.716
+Haryana,Rice,Kharif,2023,3.822
+Haryana,Rice,Kharif,2024,3.766
+Haryana,Wheat,Rabi,2023,4.723
+Haryana,Wheat,Rabi,2024,4.774
+Himachal Pradesh,Maize,Kharif,2023,2.403
+Himachal Pradesh,Maize,Kharif,2024,2.65
+Jharkhand,Maize,Kharif,2023,2.099
+Jharkhand,Maize,Kharif,2024,2.425
+Jharkhand,Maize,Rabi,2023,2.067
+Jharkhand,Maize,Rabi,2024,2.286
+Jharkhand,Sorghum,Kharif,2023,1.018
+Jharkhand,Sorghum,Kharif,2024,1.576
+Jharkhand,Soybean,Kharif,2023,1.556
+Jharkhand,Soybean,Kharif,2024,1.187
+Jharkhand,Wheat,Rabi,2023,2.11
+Jharkhand,Wheat,Rabi,2024,2.201
+Karnataka,Maize,Rabi,2023,3.884
+Karnataka,Maize,Rabi,2024,3.584
+Karnataka,Rice,Kharif,2023,3.325
+Karnataka,Rice,Kharif,2024,3.395
+Karnataka,Sorghum,Kharif,2023,1.744
+Karnataka,Sorghum,Kharif,2024,1.982
+Karnataka,Sorghum,Rabi,2023,1.118
+Karnataka,Sorghum,Rabi,2024,1.113
+Karnataka,Soybean,Kharif,2023,1.062
+Karnataka,Soybean,Kharif,2024,1.294
+Karnataka,Wheat,Rabi,2023,1.309
+Karnataka,Wheat,Rabi,2024,1.255
+Madhya Pradesh,Maize,Kharif,2023,2.794
+Madhya Pradesh,Maize,Kharif,2024,2.787
+Maharashtra,Maize,Kharif,2023,1.584
+Maharashtra,Maize,Kharif,2024,2.994
+Maharashtra,Rice,Kharif,2023,2.27
+Maharashtra,Rice,Kharif,2024,2.255
+Maharashtra,Sorghum,Kharif,2023,0.889
+Maharashtra,Sorghum,Kharif,2024,1.143
+Maharashtra,Soybean,Kharif,2023,1.028
+Maharashtra,Soybean,Kharif,2024,1.453
+Maharashtra,Wheat,Rabi,2023,1.899
+Maharashtra,Wheat,Rabi,2024,1.922
+Punjab,Maize,Kharif,2023,3.827
+Punjab,Maize,Kharif,2024,4.303
+Punjab,Rice,Kharif,2023,4.516
+Punjab,Rice,Kharif,2024,4.428
+Punjab,Wheat,Rabi,2023,5.045
+Punjab,Wheat,Rabi,2024,5.123
+Rajasthan,Rice,Kharif,2023,2.786
+Rajasthan,Rice,Kharif,2024,2.593
+Rajasthan,Sorghum,Kharif,2023,0.886
+Rajasthan,Sorghum,Kharif,2024,0.811
+Rajasthan,Soybean,Kharif,2023,1.038
+Rajasthan,Soybean,Kharif,2024,1.089
+Tamil Nadu,Maize,Kharif,2023,7.283
+Tamil Nadu,Maize,Kharif,2024,5.923
+Tamil Nadu,Maize,Rabi,2023,5.071
+Tamil Nadu,Maize,Rabi,2024,5.084
+Tamil Nadu,Sorghum,Kharif,2023,0.996
+Tamil Nadu,Sorghum,Kharif,2024,1.293
+Tamil Nadu,Sorghum,Rabi,2023,0.658
+Tamil Nadu,Sorghum,Rabi,2024,1.147
+Telangana,Maize,Kharif,2023,4.35
+Telangana,Maize,Kharif,2024,4.814
+Telangana,Maize,Rabi,2023,6.712
+Telangana,Maize,Rabi,2024,6.465
+Telangana,Rice,Kharif,2023,3.63
+Telangana,Rice,Kharif,2024,3.64
+Telangana,Rice,Rabi,2023,3.567
+Telangana,Rice,Rabi,2024,3.614
+Telangana,Sorghum,Kharif,2023,0.809
+Telangana,Sorghum,Kharif,2024,0.819
+Telangana,Soybean,Kharif,2023,1.483
+Telangana,Soybean,Kharif,2024,1.884
+Telangana,Wheat,Rabi,2023,1.714
+Telangana,Wheat,Rabi,2024,1.973
+Uttar Pradesh,Maize,Kharif,2023,2.182
+Uttar Pradesh,Maize,Kharif,2024,2.189
+Uttar Pradesh,Rice,Kharif,2023,2.768
+Uttar Pradesh,Rice,Kharif,2024,2.817
+Uttar Pradesh,Sorghum,Kharif,2023,1.6
+Uttar Pradesh,Sorghum,Kharif,2024,1.622
+Uttar Pradesh,Soybean,Kharif,2023,0.627
+Uttar Pradesh,Soybean,Kharif,2024,0.967
+Uttarakhand,Maize,Kharif,2023,2.425
+Uttarakhand,Maize,Kharif,2024,2.725
+Uttarakhand,Rice,Kharif,2023,2.552
+Uttarakhand,Rice,Kharif,2024,2.667
+Uttarakhand,Soybean,Kharif,2023,1.162
+Uttarakhand,Soybean,Kharif,2024,1.454
+Uttarakhand,Wheat,Rabi,2023,3.244
+Uttarakhand,Wheat,Rabi,2024,3.31
+West Bengal,Maize,Rabi,2023,6.872
+West Bengal,Maize,Rabi,2024,7.08
+West Bengal,Wheat,Rabi,2023,3.127
+West Bengal,Wheat,Rabi,2024,3.13

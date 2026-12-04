@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.3-verification (2026-12-05)
+
+Model-prediction verifier only. Branch `v2.3-verification`; tags `v2.3-freeze`, `v2.3-freeze-2`.
+* **Root cause of v2.2's 70.7% false acceptance:** a rainfall-availability coefficient learned from 59 cases lowered every risk when rainfall was missing; the fixed-probability ACCEPT threshold turned that into mass acceptance (`VERIFICATION_ROOT_CAUSE_REPORT.md`).
+* **New `pramana/engine/v23.py`:** weather-independent logistic risk, Platt-calibrated on out-of-fold 2014–2017 cases; thresholds from a risk-coverage policy (FR ≤ 5%, out-of-fold FA ≤ 40%); a "risk score" label for evidence patterns without calibration data. Claims and Part A vetoes delegate to the frozen v2.2 engine.
+* **2018–2022 (previously seen):** false acceptance 70.7% → 52.0%; non-acceptance recall 29.3% → 48.0%; coverage 79.7%; FR 2.5%; AUROC 74.1 → 73.5 (n.s.). Claims identical; predictor bit-identical.
+* **Disclosures:** selection-rule amendment (C2 → S1b); first freeze implemented the rejected V6 and was corrected.
+* **Integration:** API and pipeline (`_verify_v23`), frontend risk label, 15 new tests (177 total), `run_all.py` stages 30–36. The v2.2 final test is re-run from its tag in a git worktree.
+
 ## v2.2 (2026-12-02)
 
 **Version control**

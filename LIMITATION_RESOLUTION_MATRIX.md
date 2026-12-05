@@ -19,9 +19,9 @@ The original list is `FINAL_LIMITATIONS_AND_FUTURE_WORK.md` (v2.3 release).
 | E-1 | No untouched evaluation of v2.3 | 2018–2022 inspected during design | Acquired official 2023-24 and 2024-25 yields (UPAg); pre-registered (tag `final-validation-prereg`); evaluated the frozen release once | 132 records; AUROC 79.6 (70.2–88.9); MAPE 11.17%; coverage 84.1% | **IMPROVED.** A real independent test now exists, but it is small (11 unreliable cases), covers major states and 5 crops, and its series were chosen for agreement with the panel. It is not external validation of the whole scope. |
 | E-2 | DES 2023+ district data | Portal did not load; UPAg API needs an account | Two navigation attempts; API inspected | — | **BLOCKED** (manual steps documented) |
 | V-1 | Verifier AUROC 73.5 (target 80) | Unannounced yield shocks (91% of errors) not foreseeable from history or state weather | Bounded comparison of 8 candidates; diagnostics | Best ΔAUROC +0.43 (−0.14, 1.01); within-shock AUROC 43.6 | **UNCHANGED** (root cause identified; negative finding) |
-| V-2 | False acceptance 52% (target 40%) | Same cause, plus threshold drift as the event rate falls from 12.9% to 7.4% | Cost-sensitive learning; tuned class weights; matched operating points | Matched false acceptance unchanged. 38.7% would be reached at 70% coverage on 2018–22, but that is post hoc and **not adopted**. | **UNCHANGED** (documented trade-off; coverage-based policy is future work) |
+| V-2 | False acceptance 52% (target 40%) | Same cause, plus threshold drift as the event rate falls from 12.9% to 7.4% | Cost-sensitive learning; tuned class weights; matched operating points | Matched false acceptance unchanged. 38.7% would be reached at 70% coverage on 2018–22, but that is post hoc and **not adopted**. | **IMPROVED** (post-validation Package A: pre-registered coverage policy, share 0.74 chosen on 2008–17; FA 52.0 → 41.3 on 2018–22, 63.6 → 27.3 on 2023–25; optional batch setting) |
 | V-3 | FLAG recall 10.7% (target 30%) | FLAG is capped at 5% false rejection; shocks are not separable | K2 tuned LR gave +6.7 (−4.2, +12.5) on the benchmark, not significant | `bench_bootstrap_vs_V3.csv` | **UNCHANGED** |
-| V-4 | Non-acceptance recall 48% (target 60%) | Same as V-2 | Same | — | **UNCHANGED** |
+| V-4 | Non-acceptance recall 48% (target 60%) | Same as V-2 | Coverage policy (Package A) | 48.0 → 58.7 (2018–22); 36.4 → 72.7 (2023–25) | **IMPROVED** |
 | V-5 | False rejection 2.53% (target ≤ 5%) and coverage 79.7% (target ≥ 70%) | — (targets met) | Protected | Independent test: false rejection 3.8%, coverage 84.8% | **MET; protected** |
 | V-6 | Weather and soil add nothing to the verifier or agents | No state-level signal | Complete verified IMD weather tested (E1, E2); correlation of shocks with rainfall and heat | ΔAUROC +0.11 / −0.17 (CIs include 0); r(shock, rainfall departure) = 0.02 / 0.00 | **UNCHANGED** (now a confirmed negative finding with complete data) |
 | V-7 | Unsupported evidence patterns (103 cases) | Little calibration data | Already documented (V6 abstention, not adopted) | — | **UNCHANGED** (labelled "risk score") |
@@ -46,3 +46,8 @@ The original list is `FINAL_LIMITATIONS_AND_FUTURE_WORK.md` (v2.3 release).
 | IMPROVED | 5 | D-6, E-1, V-8, V-9, A-1 |
 | UNCHANGED, each with an identified cause | 13 | D-5, V-1 – V-4, V-6, V-7, V-10, P-1 – P-3, I-1, S-2 |
 | BLOCKED | 4 | D-4, E-2, L-7, S-1 |
+
+
+**Post-validation update (Package A / B):**
+* V-2 and V-4 → IMPROVED by the coverage policy. AUROC (V-1) and FLAG recall (V-3) are unchanged.
+* New item **B-1, advance-estimate evidence → BLOCKED:** historical state-wise advance estimates are not publicly available (`POST_VALIDATION_EXPERIMENTS_REPORT.md`).

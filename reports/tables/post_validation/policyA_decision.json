@@ -1,0 +1,10 @@
+{
+ "share": 0.74,
+ "adopted": true,
+ "criteria": {
+  "FA_lower": true,
+  "coverage_ge_65": true,
+  "FR_le_5": true
+ },
+ "evidence_strength": "weak: 11 unreliable cases in 2023-25, second use of that period"
+}

@@ -1,5 +1,13 @@
 # Changelog
 
+## Post-validation experiments (2026-12-05, tag `post-validation-experiments-final`)
+* **Package A:** optional coverage-based acceptance policy (`pramana/engine/coverage_policy.py`).
+  * The share of 0.74 was chosen on 2008–2017 and pre-registered.
+  * It was adopted for batch verification: false acceptance fell from 52.0% to 41.3% (2018–22) and from 63.6% to 27.3% (2023–25).
+  * The default mode is unchanged v2.3.
+* **Package B:** advance-estimate evidence was blocked, because historical state-wise advance estimates are not publicly available.
+* 5 new tests (195 total). Report: `POST_VALIDATION_EXPERIMENTS_REPORT.md`.
+
 ## Final validation cycle (2026-12-05, tag `final-research-validation`)
 No change to models, thresholds, decisions or the web app; the deployed system is the v2.3 release.
 * **Data (browser acquisition from official sites):**

@@ -81,8 +81,8 @@ def main():
     r.to_csv(OUT / "policyA_results.csv", index=False)
     m0, m1 = dec["independent 2023-25 (second use)"]
     ok = (m1["false_acceptance_pct"] < m0["false_acceptance_pct"]) and m1["coverage_pct"] >= 65 and m1["false_rejection_pct"] <= 5
-    out = {"share": X, "adopted": bool(ok), "criteria": {"FA_lower": m1["false_acceptance_pct"] < m0["false_acceptance_pct"],
-           "coverage_ge_65": m1["coverage_pct"] >= 65, "FR_le_5": m1["false_rejection_pct"] <= 5},
+    out = {"share": X, "adopted": bool(ok), "criteria": {"FA_lower": bool(m1["false_acceptance_pct"] < m0["false_acceptance_pct"]),
+           "coverage_ge_65": bool(m1["coverage_pct"] >= 65), "FR_le_5": bool(m1["false_rejection_pct"] <= 5)},
            "evidence_strength": "weak: 11 unreliable cases in 2023-25, second use of that period"}
     (OUT / "policyA_decision.json").write_text(json.dumps(out, indent=1))
     print(r.round(2).T.to_string()); print(json.dumps(out, indent=1))

@@ -1,0 +1,60 @@
+{
+ "auroc_v2.3, 2018\u201322": 73.46,
+ "auroc_v2.2, 2018\u201322": 74.12,
+ "auroc_v2.3, 2023\u201325": 79.56,
+ "policy_point_2018\u201322": [
+  79.71,
+  52.0
+ ],
+ "coverage_policy_point_2018\u201322": [
+  68.82,
+  41.33
+ ],
+ "policy_point_2023\u201325": [
+  84.85,
+  63.64
+ ],
+ "coverage_policy_point_2023\u201325": [
+  69.7,
+  27.27
+ ],
+ "volatility_quartiles": [
+  {
+   "group": "Q1\nstable",
+   "n": 246,
+   "unreliable": 8,
+   "rate": 3.25,
+   "fa": 87.5
+  },
+  {
+   "group": "Q2",
+   "n": 245,
+   "unreliable": 8,
+   "rate": 3.27,
+   "fa": 87.5
+  },
+  {
+   "group": "Q3",
+   "n": 245,
+   "unreliable": 14,
+   "rate": 5.71,
+   "fa": 92.86
+  },
+  {
+   "group": "Q4\nvolatile",
+   "n": 245,
+   "unreliable": 36,
+   "rate": 14.69,
+   "fa": 33.33
+  }
+ ],
+ "shock": {
+  "shock_cases": 118,
+  "unreliable_in_shock": 68,
+  "unreliable_total": 75,
+  "unreliable_rate_shock_pct": 57.63,
+  "unreliable_rate_noshock_pct": 0.78,
+  "auroc_within_shock": 43.56,
+  "fa_shock_pct": 51.47
+ }
+}

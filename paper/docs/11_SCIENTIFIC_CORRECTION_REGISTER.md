@@ -43,3 +43,28 @@ Each item was checked against the saved results or the code, without retraining.
 4. "Untested but consistent with Section V, many shocks may reflect coverage, revision or definitional changes…"
 5. "The coverage policy is a separate wrapper, so the frozen v2.3 decisions remain the default."
 6. "FLAG recall is low for the same reason…"
+
+---
+## Status (2026-12-07): approved by the authors and applied
+
+C1–C6 are applied in the final `main.tex` / `PRAMANA_manuscript_final.pdf`. The earlier additions-only version is kept in `archive/`.
+
+Final-pass wording changes, made after approval to separate the frozen policy from the coverage policy and to avoid overstating validation:
+
+| # | Location | Change |
+|---|---|---|
+| F1 | Abstract | "a logistic risk model (Platt-calibrated where history suffices)", which applies C6 |
+| F2 | IV-C | "In a retrospective analysis outside the frozen v2.3 policy, a coverage-based policy…" |
+| F3 | IV-D, Conclusion | "retrospective coverage policy" |
+| F4 | Fig. 3 caption | "frozen v2.3 threshold policy" / "retrospective coverage policy" |
+| F5 | Table V rows | "frozen v2.3 threshold" / "retrosp. coverage policy" |
+| F6 | Table I, Fig. 1 caption | 2023–25 described as "pre-registered v2.3 test" instead of "used once", because the coverage policy was a second use of that period |
+| F7 | III-E, Discussion | Two clauses from round-2 additions shortened to keep six pages. The removed clause ("agents' main value is in vetoes and explanations") is still stated in the Discussion. |
+
+## Final check
+- 6 pages.
+- No overfull boxes and no undefined references. One harmless underfull line in III-B, caused by the long arrow chain.
+- 8 equations, 5 tables, 4 figures, 1 algorithm and 23 references, the same counts as before the final pass.
+- Emails correct.
+- Only the five declaration placeholders remain.
+- Fig. 3's internal legend still reads "v2.3 threshold policy" / "coverage policy (share 0.74)". The caption now makes the frozen-versus-retrospective distinction, so the figure was not regenerated.

@@ -9,6 +9,8 @@ sha256sum data/raw/*/*.csv            # Linux / macOS
 CertUtil -hashfile <file> SHA256      # Windows
 ```
 
+> **Not included in this public repository:** `base_kaggle/` and `ecocrop/`. Their redistribution licences could not be verified, so they were removed from the whole history before publication. Download them from the links below into `data/raw/base_kaggle/` and `data/raw/ecocrop/` and check them against the SHA-256 hashes listed at the end of this file. The base-paper reproduction and the Crop Requirement agent need them in place.
+
 | File | Rows | What it is | Original source |
 |---|---:|---|---|
 | `base_kaggle/yield_df.csv` | 28,242 | The base paper's dataset: country, crop, year, yield (hg/ha), rainfall, pesticides, temperature | Kaggle, *Crop Yield Prediction Dataset* (patelris), built from FAOSTAT and World Bank data — https://www.kaggle.com/datasets/patelris/crop-yield-prediction-dataset |

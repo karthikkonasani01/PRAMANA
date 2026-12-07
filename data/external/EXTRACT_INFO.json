@@ -1,9 +1,0 @@
-{
- "idp_source_url": "https://raw.githubusercontent.com/Suryansh2301/crop-prediction/e72233978f8d825b03ae7a18f0dce2ac74ab9939/crop-wise-area-production-yield.csv",
- "idp_source_sha256": "fe10fbf129b3501bbb3d282c7600402a8ed7248c116f2cc9428bc2b573d1d4a9",
- "extract": "data/external/idp_apy_8crops_1997_2017.csv",
- "extract_sha256": "84fe246672ad94d92b6211840d401477623f6190e389792a8d2b145672e21989",
- "rows": 77962,
- "imd_file": "data/external/raw/Sub_Division_IMD_2017.csv",
- "imd_sha256": "af19f8cc61b5d183a76808d66429f8bdbbe312b4d80d054bff60a9db62e60613"
-}

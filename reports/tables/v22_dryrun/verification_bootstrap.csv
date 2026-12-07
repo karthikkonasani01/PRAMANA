@@ -1,4 +1,0 @@
-comparison,AUROC_diff_points,ci_lo,ci_hi
-v2.2 minus historical-only,13.165881568855744,6.08817917967021,20.274330699927134
-v2.2 minus conformal-only (interval width),9.240576667628758,1.4639241899864022,17.42729409075411
-v2.2 minus single logistic (v2.2 risk model alone),0.0,0.0,0.0

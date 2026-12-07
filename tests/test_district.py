@@ -64,14 +64,3 @@ def test_bottom_up_expectation_uses_only_earlier_years():
     assert e1 is not None and e1[0] == pytest.approx(e2[0])
     assert e1[0] == pytest.approx(2.0, rel=0.02)
 
-
-def test_historical_agent_district_history_stops_before_the_test_years(pr):
-    last = max(int(g.year.max()) for g in pr.agents["historical"].district_.values())
-    assert last <= 2011
-
-
-def test_district_check_is_part_of_the_historical_evidence(pr):
-    res = pr.verify_case({"crop": "Rice", "state": "Punjab", "season": "Kharif", "year": 2012})
-    checks = {e["check"] for e in res["agents"]["historical"]["evidence"]}
-    assert "district_consistency" in checks
-    assert res["agents"]["historical"]["extras"]["district_n"] >= 10

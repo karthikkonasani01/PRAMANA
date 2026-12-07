@@ -1,8 +1,0 @@
-state,crop,season,year,area_ha,production_t,n_districts,yield_t_ha,reason
-Andhra Pradesh,Soybean,Kharif,2002,2439.0,0.0,3,0.0,below plausible minimum
-Haryana,Sorghum,Kharif,2009,77102.0,390.0,8,0.005058234546444969,below plausible minimum
-Jammu and Kashmir,Rice,Kharif,1997,275746.0,5488.0,12,0.019902373923828452,below plausible minimum
-Karnataka,Potato,Kharif,2008,67728.0,128436.0,17,1.8963501063075834,below plausible minimum
-Mizoram,Maize,Kharif,2007,7153.0,506.0,8,0.0707395498392283,below plausible minimum
-Odisha,Rice,Summer,2012,7962000.0,868000.0,28,0.10901783471489576,below plausible minimum
-Telangana,Soybean,Kharif,2002,38845.0,0.0,2,0.0,below plausible minimum

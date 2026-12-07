@@ -1,8 +1,0 @@
-state,crop,season,year,reported_yield_t_ha,area_ha,set_aside_because,pramana_decision,acs,main_reason
-Andhra Pradesh,Soybean,Kharif,2002,0.0,2439.0,below plausible minimum,FLAG,0.4267,"Historical Evidence: Candidate yield 0.0 is missing, zero or negative."
-Haryana,Sorghum,Kharif,2009,0.005058234546444969,77102.0,below plausible minimum,FLAG,0.4229,Historical Evidence: Predicted 0.01 t/ha is only 3% of the lowest yield ever reported here (past range 0.19-0.51 t/ha).
-Jammu and Kashmir,Rice,Kharif,1997,0.019902373923828452,275746.0,below plausible minimum,FLAG,0.5945,Crop Requirement - Predicted 0.02 t/ha vs. the highest plausible state-average 6.5 t/ha.
-Karnataka,Potato,Kharif,2008,1.8963501063075834,67728.0,below plausible minimum,FLAG,0.7186,Crop Requirement - Predicted 1.90 t/ha vs. the highest plausible state-average 50.0 t/ha.
-Mizoram,Maize,Kharif,2007,0.0707395498392283,7153.0,below plausible minimum,FLAG,0.4374,Historical Evidence: Predicted 0.07 t/ha is only 4% of the lowest yield ever reported here (past range 1.87-2.51 t/ha).
-Odisha,Rice,Summer,2012,0.10901783471489576,7962000.0,below plausible minimum,FLAG,0.5102,Historical Evidence: Predicted 0.11 t/ha is only 6% of the lowest yield ever reported here (past range 1.89-3.20 t/ha).
-Telangana,Soybean,Kharif,2002,0.0,38845.0,below plausible minimum,FLAG,0.4312,"Historical Evidence: Candidate yield 0.0 is missing, zero or negative."

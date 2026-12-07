@@ -1,9 +1,0 @@
-feature_a,feature_b,pearson_r
-sd_log,dev_mean3,0.6780375494779343
-sd_log,dev_lag1,0.6306458520847845
-sd_log,log_rel_width,0.9368070838146737
-n_prev,lag1_log_missing,-0.6634621382749126
-n_prev,district_log_missing,-0.6148404487791453
-n_prev,interval_calibrated,0.8993466495430049
-dev_mean3,log_rel_width,0.6130671587586162
-log_rel_width,ood,0.6161964888235003

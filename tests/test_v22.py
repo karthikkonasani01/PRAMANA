@@ -11,6 +11,8 @@ from pramana.engine.v22 import EngineV22, V22Settings, candidate_position
 
 PANEL = C.ROOT / "data" / "processed" / "panel_v22_dev_1997_2017.csv.gz"
 V22 = C.MODELS_DIR / "pramana_v22.joblib"
+if not V22.exists():  # the final v2.3 model contains the same v2.2 predictor and claim check
+    V22 = C.MODELS_DIR / "pramana_v23.joblib"
 KEYS = ["state", "crop", "season", "year"]
 
 

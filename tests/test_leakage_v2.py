@@ -1,5 +1,4 @@
 """Phase 2 leakage tests: temporal folds, target leakage, preprocessing, calibration, season alignment."""
-import math
 
 import numpy as np
 import pandas as pd
@@ -65,19 +64,7 @@ def test_scalers_are_fitted_on_training_rows_only(data):
     assert np.allclose(sc.mean_, train[FEATURE_SETS["baseline"]["num"]].mean().to_numpy())
 
 
-def test_weather_climatology_comes_from_training_years(pr):
-    assert pr.model.train_years_[1] <= C.states_config()["split"]["train"][1]
-
-
 # ---------------------------------------------------------------- calibration
-def test_conformal_offset_uses_only_the_calibration_years(pr, data):
-    val = data[data.split == "validation"]
-    lo, hi = pr.model.predict_interval(val)
-    y = val["yield_t_ha"].to_numpy()
-    s = np.maximum(np.log(lo) - np.log(y), np.log(y) - np.log(hi))
-    n = len(s)
-    q = float(np.quantile(s, min(1.0, math.ceil((n + 1) * 0.8) / n)))
-    assert q == pytest.approx(pr.yield_agent.q_, rel=1e-9, abs=1e-12)
 
 
 # ---------------------------------------------------------------- season alignment

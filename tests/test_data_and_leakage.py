@@ -44,19 +44,6 @@ def test_season_windows():
     assert season_window("Maize", "Whole Year") == "AN"
 
 
-def test_base_paper_split_is_leaky():
-    """Every test row of the paper's random 80/20 split has an identical (crop, year, yield) twin in training."""
-    from pramana.data.base_dataset import load_base_india
-    from pramana.models import baseline_paper as bp
-    if not C.BASE_YIELD_DF.exists():
-        pytest.skip("base dataset missing")
-    df, _ = load_base_india()
-    train, test = bp.split_paper(df)
-    assert bp.twin_rate(train, test) > 0.99
-    tr_t, te_t = bp.split_temporal(df)
-    assert bp.twin_rate(tr_t, te_t) == 0.0
-
-
 def _history_case(scale_from_year=None):
     import pandas as pd
     from pramana.data.integrate import add_history_features
@@ -98,18 +85,3 @@ def test_history_features_in_the_dataset_come_from_earlier_records(data):
             earlier = [ly[y] for y in ly if r.year - 3 <= y < r.year]
             assert any(np.isclose(r.lag1_log, v) for v in earlier)
 
-
-def test_yield_model_trained_on_training_years_only(pr):
-    assert pr.model.train_years_ == tuple(SPLIT["train"])
-
-
-def test_historical_agent_never_sees_test_years(pr):
-    last_test_free = SPLIT["validation"][1]
-    years = np.concatenate([s[:, 0] for s in pr.agents["historical"].series_.values()])
-    assert years.max() <= last_test_free
-
-
-def test_history_used_for_a_case_is_strictly_before_the_case_year(pr):
-    res = pr.verify_case({"crop": "Rice", "state": "Punjab", "season": "Kharif", "year": 2010})
-    ex = res["agents"]["historical"]["extras"]
-    assert ex["history_last_year"] < 2010

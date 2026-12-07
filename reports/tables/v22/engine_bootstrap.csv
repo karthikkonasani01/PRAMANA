@@ -1,9 +1,0 @@
-comparison,AUROC_diff_points,ci_lo,ci_hi
-v2.2b hybrid (vetoes + three-class risk) minus Historical only,4.995436334750159,1.416056717373999,8.550205019576625
-v2.2b hybrid (vetoes + three-class risk) minus Conformal only (interval width),10.66723482528771,5.572629159941178,16.244033250993354
-v2.2b hybrid (vetoes + three-class risk) minus Rules only (10 x critical + warnings),22.363263788233134,18.219280240619433,26.4255439503605
-"v2.2b hybrid (vetoes + three-class risk) minus Single logistic, conditional target (v2.1 V7)",-0.35577962526178075,-0.9166826117493476,0.14225928563383639
-"v2.2b hybrid (vetoes + three-class risk) minus Single logistic, all cases (v2.2)",0.23247439138003786,-0.1245596966495402,0.5652443134742149
-v2.2b hybrid (vetoes + three-class risk) minus Three-class logistic,0.0,0.0,0.0
-v2.2b hybrid (vetoes + three-class risk) minus v2.1-structure hybrid (vetoes + conditional risk),-0.35577962526178075,-0.9166826117493476,0.14225928563383639
-v2.2b hybrid (vetoes + three-class risk) minus v2.2 hybrid (vetoes + all-case risk),0.23247439138003786,-0.1245596966495402,0.5652443134742149

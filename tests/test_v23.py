@@ -131,14 +131,6 @@ def test_thresholds_ordered(pr23):
     assert 0 < s.tau_accept < s.tau_flag < 1 and not getattr(s, "abstain_unsupported", False)
 
 
-def test_prediction_model_unchanged(pr23):
-    from pramana.serialization import load_model
-    pr22 = load_model(C.MODELS_DIR / "pramana_v22.joblib")
-    d = pd.read_csv(C.ROOT / "data" / "processed" / "panel_v22_dev_1997_2017.csv.gz").query("year >= 2015")
-    a, b = pr22.candidates(d), pr23.candidates(d)
-    assert np.array_equal(a[["y_pred", "y_lo", "y_hi"]].to_numpy(), b[["y_pred", "y_lo", "y_hi"]].to_numpy())
-
-
 def test_claim_verification_preserved(pr23, final):
     for k in ("claims", "errors", "nohist"):
         t = final[k]

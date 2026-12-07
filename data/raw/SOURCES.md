@@ -1,7 +1,6 @@
 # Raw data sources
 
-Every file in `data/raw/` is used exactly as downloaded. All cleaning, joining and aggregation happens in code
-(`pramana/data/`), so the full pipeline can be re-run from these files. Use the SHA-256 checksums to confirm
+Every raw file is used exactly as downloaded. All cleaning, joining and aggregation happens in code (`pramana/data/`). Use the SHA-256 checksums to confirm
 that a copy you download yourself is identical:
 
 ```
@@ -9,7 +8,7 @@ sha256sum data/raw/*/*.csv            # Linux / macOS
 CertUtil -hashfile <file> SHA256      # Windows
 ```
 
-> **Not included in this public repository:** `base_kaggle/` and `ecocrop/`. Their redistribution licences could not be verified, so they were removed from the whole history before publication. Download them from the links below into `data/raw/base_kaggle/` and `data/raw/ecocrop/` and check them against the SHA-256 hashes listed at the end of this file. The base-paper reproduction and the Crop Requirement agent need them in place.
+> **Included here:** `district_apy/` and `imd_rainfall/`. The other sources listed below were used to build `data/processed/` and are not included in the repository; download them from the links if you want to rebuild the data.
 
 | File | Rows | What it is | Original source |
 |---|---:|---|---|

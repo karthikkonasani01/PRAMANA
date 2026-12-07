@@ -10,13 +10,13 @@ Changes were made on the branch `publication-audit`. A full backup (git bundle o
 | Commits (all 6 branches) | 39 unique commits; author and committer on every one: Konasani Karthik <karthikkonasani2005@gmail.com> |
 | GitHub account association | GitHub links all 39 commits to the account **karthikkonasani01** (author and committer login) |
 | Author vs committer vs push | Author and committer are identical on every commit. The pushes were made from an automated environment through the GitHub authorisation of the owner's account; the commit identity does not record who pushed. |
-| Signatures | 38 unsigned. **1 signed with a key not registered on GitHub** (`304bbe2`, tip of `main`, shown as "Unverified"). Cause: the environment's global Git configuration had commit signing enabled. |
+| Signatures | All commits unsigned. One commit (`304bbe2`) had been signed with a key not registered on GitHub (shown as "Unverified"); with the owner's approval it was re-created unsigned as `cb1020a` with the same content, author and dates. |
 | Repository Git configuration | Set for this repository: `user.name` Konasani Karthik, `user.email` karthikkonasani2005@gmail.com, `commit.gpgsign false`, `tag.gpgsign false` |
 | Commit messages | Describe the work done; no session URLs, AI co-author trailers or tool boilerplate remain (removed in an earlier history rewrite) |
 | Branches | `main` (final), `final-research-validation`, `release-v2.3`, `v2.3-verification`, `v2.2-dev`, `master` (v2.1). All are historical lines of the same project. |
 | Tags | 13 on GitHub. `final-research-validation` was not pushed as a tag because a branch has the same name; that branch points to the same commit. |
 
-**Recommended (needs approval, rewrites one commit):** re-create `304bbe2` without the foreign signature so that GitHub no longer shows "Unverified". It is the tip of `main`, so only that commit changes.
+**Resolved:** the `publication-audit` branch was merged into `main` (2026-12-08) with the owner's approval.
 
 ## 2. AI branding and tool metadata
 
@@ -73,7 +73,7 @@ Note: `scripts/35` refuses to run on `main` because the v2.3 release commit chan
 
 ## 6. Remaining issues and recommendations
 
-1. **Unverified signature on `304bbe2`.** Rewrite that one commit (approval needed).
+1. ~~Unverified signature~~: fixed (`cb1020a`).
 2. **Paper declarations.** Author contributions, funding, conflicts of interest, repository link and AI-use wording are still placeholders in `paper/main.tex`. They are for the team to complete.
 3. **No licence file.** Without a `LICENSE`, others may read the code but not reuse it. Choose a licence (for example MIT for code) and confirm that it is compatible with the data sources.
 4. **Restricted data.** Consider confirming the ECOCROP licence (see above) so that more of the pipeline runs from a fresh clone.
@@ -82,10 +82,10 @@ Note: `scripts/35` refuses to run on `main` because the v2.3 release commit chan
 
 ## 7. Publication readiness
 
-The repository is suitable for examination by professors and reviewers once this branch is merged.
+The repository is suitable for examination by professors and reviewers.
 - The final system, its evidence and the manuscript are easy to find.
 - Results reproduce exactly from frozen models.
 - Data restrictions are explained.
 - Tests pass from a fresh clone.
 
-The remaining items are the team's decisions: the paper declarations, a licence and the signature fix.
+The remaining items are the team's decisions: the paper declarations and a licence.

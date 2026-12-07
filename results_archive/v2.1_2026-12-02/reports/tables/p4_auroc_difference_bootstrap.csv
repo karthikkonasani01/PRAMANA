@@ -1,8 +1,0 @@
-comparison,AUROC_diff_pts,ci_lo,ci_hi
-"V7 monolithic single verifier (logistic, raw evidence) minus V1 v1 weighted ACS",7.520008812582677,3.825866002772231,11.371060646515732
-"V7 monolithic single verifier (logistic, raw evidence) minus V2 historical only",4.418321153905329,0.9590154780152118,7.9665401670771585
-"V7 monolithic single verifier (logistic, raw evidence) minus V3 conformal only",3.5879991268731524,0.9414261858237664,6.318638403490009
-"V7 monolithic single verifier (logistic, raw evidence) minus V4 rules only",24.586498172860036,19.56504136155292,29.580973074787515
-"V7 monolithic single verifier (logistic, raw evidence) minus V5 historical + uncertainty (confidence-aware ACS)",6.9745018638856875,3.2654013440400664,10.769754106514137
-"V7 monolithic single verifier (logistic, raw evidence) minus V6 learned fusion (logistic)",2.5429397848422153,0.08705678682237541,4.9973623860746885
-"V7 monolithic single verifier (logistic, raw evidence) minus V8 isolation forest",10.522999285800013,6.384394813099821,14.550582132016867

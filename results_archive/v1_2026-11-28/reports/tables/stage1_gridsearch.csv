@@ -1,5 +1,0 @@
-model,cv,best_params,best_cv_R2_pct
-YGBR,kfold,"{'model__learning_rate': 0.5, 'model__max_depth': 4, 'model__n_estimators': 300}",99.99912670672997
-YK-NN,kfold,{'model__n_neighbors': 3},99.03843420392057
-YGBR,group,"{'model__learning_rate': 0.05, 'model__max_depth': 2, 'model__n_estimators': 300}",98.56749463051267
-YK-NN,group,{'model__n_neighbors': 7},98.09598995803205

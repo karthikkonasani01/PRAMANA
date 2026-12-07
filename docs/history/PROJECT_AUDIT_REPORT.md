@@ -16,7 +16,7 @@
   * The test suite was run.
   * Key numbers were recomputed from the saved models (`models/*.joblib`) and the processed dataset.
   * No file in the project was changed and no model was retrained or overwritten. The retraining test only refits in memory.
-* **Who built it.** The code was written with AI coding assistants: Claude in this chat, and Claude Code in the team's IDE. Those are *development tools*. None of them runs inside PRAMANA. See §6.1.
+* **Who built it.** The code was written with the help of AI coding assistants (Claude and Claude Code). These were development tools; none of them runs inside PRAMANA. See §6.1.
 * **Independence.** This audit was done by the same assistant that wrote most of the code. To limit self-grading, every number below was taken from a generated table or recomputed during the audit. Each number is marked as one of:
   * **[R]** read from `reports/`;
   * **[A]** recomputed during this audit;
@@ -268,7 +268,7 @@ The paper's apparent skill comes mostly from crop identity and duplicate rows.
 
 ### 6.1 Development agents vs PRAMANA agents
 
-* **Development agents.** Claude in this chat and Claude Code in the IDE wrote and edited the code. They are **not part of the system**.
+* **Development tools.** AI coding assistants (Claude and Claude Code) were used to write and edit the code. They are **not part of the system**.
 * **PRAMANA agents.** These are five deterministic Python classes. **No LLM runs at inference time** (`verification_engine.py` l.17–18). "Agent" here means *a separate evidence source with its own checks and score*. It does not mean an autonomous AI agent.
 
 ### 6.2 The five agents

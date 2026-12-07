@@ -1,15 +1,17 @@
-# Reproducibility guide — PRAMANA v2.1
+# Reproducibility guide
 
 Everything in `reports/`, `models/` and `reports/PAPER_READY_RESULTS_v21_superseded.md` are produced by code from the files in `data/`. No number in the generated reports is typed by hand.
+
+> The final v2.3 results and how to reproduce the paper's tables are summarised in the README section *Reproducing the paper's results*. The base-paper Kaggle data and the ECOCROP table are not distributed with the repository; download them as described in `data/raw/SOURCES.md` before running `run_all.py`.
 
 ## 1. Environment
 
 The results were produced with **Python 3.11.9** and the exact versions in `requirements-lock.txt` (numpy 2.4.6, pandas 3.1.1, scikit-learn 1.9.1). Use them.
 
-**Windows (the team's machine)**
+**Windows**
 
 ```bat
-cd "C:\Users\HP\Downloads\FINAL YEAR PROJECT\PRAMANA_PROJECT"
+cd PRAMANA
 py -3.11 -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements-lock.txt

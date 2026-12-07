@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import warnings
 import subprocess
 import sys
 from pathlib import Path
@@ -91,8 +92,13 @@ def test_v3_refit_reproduces_frozen_v23_risk_ranking():
 
 def test_frozen_release_files_unchanged():
     fz = json.loads((ROOT / "FREEZE_release_v23.json").read_text())["sha256"]
+    # Not redistributed in the public repository (licence unverified); checked when downloaded (data/raw/SOURCES.md).
+    restricted = ("data/raw/base_kaggle/", "data/raw/ecocrop/")
     for f, h in fz.items():
         if f.startswith(("models/", "configs/", "pramana/")) or f.startswith("data/"):
+            if f.startswith(restricted) and not (ROOT / f).exists():
+                warnings.warn(f"restricted file not present, checksum not checked: {f}")
+                continue
             assert sha(ROOT / f) == h, f
 
 

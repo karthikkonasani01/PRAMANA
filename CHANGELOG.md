@@ -1,5 +1,12 @@
 # Changelog
 
+## Publication audit (2026-12-08, branch `publication-audit`)
+* README rewritten for the final v2.3 system; the previous README is archived as `docs/history/README_v1_to_v2.2.md`.
+* Reproducibility guide made version-neutral and free of local paths; restricted data documented.
+* The frozen-checksum test now skips the two licence-restricted files when they are absent (and still checks them when present).
+* Audit report: `docs/FINAL_GITHUB_PUBLICATION_AUDIT.md`.
+* Clarification: the coverage policy's share was committed before evaluation, but v2.3 outcomes on both test periods were already known. The paper therefore reports it as a retrospective analysis (`paper/docs/11_SCIENTIFIC_CORRECTION_REGISTER.md`, item C5).
+
 ## Post-validation experiments (2026-12-05, tag `post-validation-experiments-final`)
 * **Package A:** optional coverage-based acceptance policy (`pramana/engine/coverage_policy.py`).
   * The share of 0.74 was chosen on 2008–2017 and pre-registered.

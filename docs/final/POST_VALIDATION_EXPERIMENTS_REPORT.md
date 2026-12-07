@@ -1,5 +1,7 @@
 # Post-validation experiments: Work Packages A and B (2026-12-05)
 
+> **Clarification (2026-12-08):** "pre-registered" in this report means that the selection rule and the share of 0.74 were committed (tag `policyA-prereg`) before the evaluation script was run. The v2.3 outcomes on 2018–2022 and 2023–2025 were already known at that time, and 2023–2025 was used for the second time. The paper therefore reports the coverage policy as a retrospective analysis outside the frozen v2.3 policy.
+
 **Branch and tags**
 * Branch `post-validation-experiments`, created from tag `final-research-validation`.
 * Pre-registration tag `policyA-prereg`.

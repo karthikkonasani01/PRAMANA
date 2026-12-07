@@ -1,0 +1,341 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{PRAMANA: A Multi-Agent Agronomic Verification Framework for Reliable State-Level Crop-Yield Prediction}
+
+\author{
+\IEEEauthorblockN{Konasani Karthik\textsuperscript{1}}
+\IEEEauthorblockA{\textit{Dept. of Computer Science and Engineering}\\
+\textit{Prasad V. Potluri Siddhartha Inst. of Technology}\\
+Vijayawada, Andhra Pradesh, India\\
+\href{mailto:karthikkonasani2005@gmail.com}{karthikkonasani2005@gmail.com}}
+\and
+\IEEEauthorblockN{Ayesha Farheen\textsuperscript{2}}
+\IEEEauthorblockA{\textit{Dept. of Computer Science and Engineering}\\
+\textit{Prasad V. Potluri Siddhartha Inst. of Technology}\\
+Vijayawada, Andhra Pradesh, India\\
+\href{mailto:af805501@gmail.com}{af805501@gmail.com}}
+\and
+\IEEEauthorblockN{Kumbha Sirisha\textsuperscript{3}}
+\IEEEauthorblockA{\textit{Dept. of Computer Science and Engineering}\\
+\textit{Prasad V. Potluri Siddhartha Inst. of Technology}\\
+Vijayawada, Andhra Pradesh, India\\
+\href{mailto:kumbhashirisha@gmail.com}{kumbhashirisha@gmail.com}}
+\and
+\IEEEauthorblockN{Vinay Kumar\textsuperscript{4}}
+\IEEEauthorblockA{\textit{Dept. of Computer Science and Engineering}\\
+\textit{Prasad V. Potluri Siddhartha Inst. of Technology}\\
+Vijayawada, Andhra Pradesh, India\\
+\href{mailto:bvinaykumar@pvpsiddhartha.ac.in}{bvinaykumar@pvpsiddhartha.ac.in}}
+}
+
+\maketitle
+
+\begin{abstract}
+Crop-yield models are usually judged by one accuracy figure, yet a planner who uses a single prediction needs to know whether that prediction, or a yield value submitted for it, can be trusted. We first reproduce a published gradient-boosting yield model for India and show that its near-perfect accuracy ($R^2$\,=\,99.99\%) depends on a random split: under a temporal split it is no better than a crop-mean baseline. We then present PRAMANA, a verification framework for official state$\times$crop$\times$season yields that combines a history-based ridge predictor (M6-H), a normalised split-conformal interval, four agronomic evidence agents, a Platt-calibrated logistic risk model and a three-way ACCEPT/REVIEW/FLAG decision that abstains when evidence is missing. On 1,020 records from 2018--2022, frozen before the period was read, M6-H reached $R^2$\,=\,96.59\% and MAPE\,=\,11.28\% with 86.1\% coverage of the nominal 80\% interval; 88.3\% of injected entry errors were flagged and 0.22\% accepted. Verifying model predictions was harder: on the same period, which had been inspected before the final verifier was designed, AUROC was 73.5\% and 52.0\% of unreliable predictions were accepted. A pre-registered evaluation on 132 unseen official records from 2023--2025 gave MAPE\,=\,11.17\% and AUROC\,=\,79.6\% (95\% CI 70.2--88.9). Eight alternative verifiers, including models with complete official weather evidence, gave no significant gain; 91\% of unreliable predictions were sudden yield shocks that history and state-level weather do not anticipate. PRAMANA is offered as a reproducible, leakage-aware foundation rather than a solved anomaly detector.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Crop-yield prediction, conformal prediction, data leakage, probability calibration, selective prediction, temporal validation.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Machine-learning studies of crop yield usually report how close predictions are to recorded yields on held-out data \cite{vanklompenburg2020crop,khaki2019crop}. For an agricultural statistician the question is different: before a district or state figure is used, can this particular number be relied on? That question applies to two objects, a model's prediction and a yield value submitted by a reporting office, and it requires an estimate of risk, a way to abstain, and evaluation that respects time.
+
+Our starting point is the study of Hoque \textit{et al.} \cite{hoque2024incorporating}, which forecast yields of six crops in India from rainfall, temperature and pesticide use and reported $R^2$\,=\,99.99\% for a tuned gradient-boosting regressor (YGBR). Reproducing it, we found that its random 80/20 split places a same-crop, same-year twin of every test row in the training set, a form of leakage known to inflate accuracy \cite{kaufman2011leakage,kapoor2023leakage}. A temporally honest evaluation and a mechanism for judging individual predictions were therefore needed.
+
+This paper makes four contributions:
+\begin{itemize}
+\item A reproduction of the base paper that quantifies its random-split leakage (Section~\ref{sec:repro}).
+\item PRAMANA, a verification framework that pairs a temporally validated predictor and conformal interval with agronomic agents, a calibrated risk model and an abstaining three-way decision for both predictions and submitted values (Section~\ref{sec:method}).
+\item An evaluation separated by protocol: an untouched temporal test of the predictor, a previously inspected benchmark of the verifier, and a pre-registered test on unseen 2023--2025 records (Section~\ref{sec:results}).
+\item An analysis of why verification stops at AUROC 73--80, including negative results that bound what history-based verification can achieve (Section~\ref{sec:discussion}).
+\end{itemize}
+
+\section{Related Work}
+\textit{Yield prediction.} Reviews of machine-learning yield prediction report that temperature, rainfall and soil are the most frequent inputs and that random forests, gradient boosting and neural networks dominate \cite{vanklompenburg2020crop}. Deep networks have produced strong results where genotype and weather data are rich \cite{khaki2019crop}. Paudel \textit{et al.} \cite{paudel2021machine} proposed a generic, reusable workflow for large-scale yield forecasting. Roberts \textit{et al.} \cite{roberts2017crossvalidation} showed that random cross-validation is optimistic for temporally and spatially structured data, and Kapoor and Narayanan \cite{kapoor2023leakage} documented across 17 scientific fields.
+
+\textit{Uncertainty and calibration.} Conformal prediction gives finite-sample coverage under exchangeability \cite{vovk2005algorithmic,angelopoulos2023conformal}; the normalised split variant scales the interval by a local difficulty estimate \cite{lei2018distribution}. Platt scaling maps classifier scores to probabilities \cite{platt1999probabilistic} and works well for maximum-margin and boosted models \cite{niculescu2005predicting}.
+
+\textit{Abstention.} The error--reject trade-off goes back to Chow \cite{chow1970optimum}; selective classification formalises it as a risk--coverage trade-off \cite{elyaniv2010foundations,geifman2017selective}, which we use to evaluate ACCEPT decisions. Missing predictors at deployment should be handled as part of the prediction problem rather than imputed as in descriptive studies \cite{sperrin2020missing}; PRAMANA abstains instead.
+
+To our knowledge, these elements have not been combined to verify official crop statistics, and yield studies rarely report how often an accepted prediction is wrong.
+
+\section{Materials and Methods}\label{sec:method}
+\subsection{Data and Study Design}
+Each record is one Indian state (32 states and union territories) $\times$ crop $\times$ season $\times$ crop year, with yield $y$ in t\,ha$^{-1}$ computed from official district area and production of the Directorate of Economics and Statistics \cite{desapy2026}. The eight crops are rice, wheat, maize, potato, sweet potato, sorghum, soybean and cassava. Evidence sources are the IMD sub-divisional rainfall series (to 2017) and FAO ECOCROP crop requirements \cite{fao1998ecocrop}. For the final validation we obtained official IMD gridded rainfall and maximum temperature for 1997--2024 \cite{pai2014development,srivastava2009development} and 2023-24 and 2024-25 state yields from the UPAg portal \cite{upag2026dashboard}, keeping only the 66 state--crop--season series whose 2018--2022 values match the panel (median $|\log$ ratio$|$\,=\,0.0003). Table~\ref{tab:data} and Fig.~\ref{fig:timeline} summarise the periods.
+
+\textit{Integration and provenance.} State yield is summed district production divided by summed district area (states with $\ge$1,000\,ha only). Each crop--season is matched to its weather window: Kharif June--September, Rabi October--March (January--March taken from the following calendar year), Summer March--May and Whole Year the full year; winter rice uses the monsoon window. Gridded weather is aggregated as the mean over grid cells whose centres fall inside each state polygon. Autumn and winter rice have no UPAg counterpart and are therefore absent from the 2023--2025 test.
+
+\begin{table}[t]
+\caption{Data sets and evaluation protocol}\label{tab:data}
+\centering\footnotesize
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Set & Records & Use\\
+\midrule
+Development panel, 1997--2017 & 3,618 & model building only\\
+Predictor training, 1997--2015 & 3,201 & M6-H fit\\
+Out-of-fold cases, 2004--2017 & 2,485 & risk-model training\\
+Forward-chained, 2008--2017 & 1,753 & verifier selection\\
+Benchmark, 2018--2022 & 1,020 & see Fig.~\ref{fig:timeline}\\
+Independent, 2023--2025 & 132 & pre-registered, used once\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, >={Stealth[length=1.6mm]}]
+\def\s{0.29}
+\draw[->] (0,0) -- (29.3*\s,0);
+\foreach \y in {1997,2004,2008,2013,2018,2023}{
+  \draw ({(\y-1997)*\s},0.08) -- ({(\y-1997)*\s},-0.08) node[below]{\y};}
+\fill[blue!55] (0,0.15) rectangle ({19*\s},0.45);
+\node[anchor=west,white,font=\tiny] at (0.05,0.30) {M6-H training 1997--2015};
+\fill[blue!20] ({7*\s},0.55) rectangle ({21*\s},0.85);
+\node[anchor=west,font=\tiny] at ({7*\s+0.05},0.70) {risk-model OOF cases 2004--17};
+\fill[orange!70] ({21*\s},0.15) rectangle ({26*\s},0.85);
+\node[align=center,font=\tiny] at ({23.5*\s},0.5) {bench-\\mark\\2018--22};
+\fill[orange!30] ({26*\s},0.15) rectangle ({28*\s},0.85);
+\node[align=center,font=\tiny] at ({27*\s},0.5) {new\\23--25};
+\end{tikzpicture}
+\caption{Temporal protocol. The predictor was frozen before 2018--2022 was read (untouched test); verifier v2.3 was designed after that period was inspected (benchmark); 2023--2025 was pre-registered and evaluated once. Every input precedes the predicted year.}\label{fig:timeline}
+\end{figure}
+
+\subsection{Base-Paper Reproduction and Leakage Check}\label{sec:repro}
+We reproduced the base paper's data cleaning (28,242\,$\rightarrow$\,4,048\,$\rightarrow$\,3,384\,$\rightarrow$\,3,142 rows), models and tuned hyper-parameters \cite{hoque2024incorporating}, obtaining its random-split $R^2$ of 99.99\% for YGBR. Every test row had a training row with the same crop, year and yield. Re-testing on 2009--2013 after training on earlier years lowered $R^2$ to 94.75\% (MAPE 16.6\%), against 94.01\% (MAPE 15.6\%) for a crop-mean baseline without weather. The published MAE of 0.0182\,t\,ha$^{-1}$ could not be reproduced (ours is 3.4$\times$ larger) under eleven tested hypotheses on units, scaling, splits, duplicates and encoding.
+
+\subsection{PRAMANA Architecture}
+Fig.~\ref{fig:arch} shows the pipeline. A query is either a model prediction or a submitted yield value for one record. The predictor and interval describe what history implies; four agents examine the record against agronomic and historical evidence; the risk model and decision rule combine both. The components are applied in a fixed order. M6-H sets the expected yield and the interval turns the record's own volatility into a tolerance around it. The agents never change the prediction. Their findings reach the decision in two ways: a CRITICAL finding vetoes, and the Historical agent's score, confidence and warning, together with the Crop Requirement warning, are inputs to the risk model. The Weather and Soil agents only add explanations.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=2.6mm and 2.4mm,
+ box/.style={draw, rounded corners=1pt, align=center, minimum height=6.2mm, inner sep=2pt, fill=#1}, box/.default=white,
+ >={Stealth[length=1.5mm]}]
+\node[box=gray!10, text width=2.3cm] (in) {Record: state, crop, season, year; candidate yield};
+\node[box=blue!10, text width=2.3cm, below=of in] (hist) {Official history ($\le$\,year$-1$)};
+\node[box=blue!15, text width=2.1cm, right=6mm of in] (pred) {M6-H predictor\\ Eq.~(1)--(2)};
+\node[box=blue!15, text width=2.1cm, below=of pred] (ci) {Conformal interval\\ Eq.~(3)};
+\node[box=orange!15, text width=2.1cm, below=of ci] (agents) {Agents: Historical, Crop Requirement, Weather, Soil};
+\node[box=blue!15, text width=2.0cm, right=6mm of ci] (risk) {Logistic risk + Platt\\ Eq.~(5)--(6)};
+\node[box=orange!15, text width=2.0cm, below=of risk] (veto) {Part A vetoes, evidence sufficiency};
+\node[box=gray!20, text width=2.0cm, above=of risk] (dec) {Decision, Eq.~(7)--(8)\\ ACCEPT / REVIEW / FLAG};
+\draw[->] (in) -- (pred); \draw[->] (hist) -- (pred.west|-hist); \draw[->] (in) -- (hist);
+\draw[->] (pred) -- (ci); \draw[->] (ci) -- (agents); \draw[->] (hist.south) |- (agents.west);
+\draw[->] (ci) -- (risk); \draw[->] (agents) -- (veto); \draw[->] (agents.east) -- (risk.south west);
+\draw[->] (risk) -- (dec); \draw[->] (veto.east) -- ++(1.5mm,0) |- (dec.east);
+\end{tikzpicture}
+\caption{PRAMANA pipeline. No weather or soil variable enters the predictor or the final risk model; agents contribute vetoes, warnings and explanations.}\label{fig:arch}
+\end{figure}
+
+\subsection{M6-H Predictor and Conformal Interval}
+For record $i$, let $m_i$ be the mean of up to three most recent official log yields within five years. M6-H predicts a correction to this baseline,
+\begin{equation}
+\log\hat y_i = m_i + f(\mathbf h_i),
+\end{equation}
+where $\mathbf h_i$ holds seven history features (momentum $\ell_i-m_i$ with $\ell_i$ the previous log yield, district-based deviation, volatility $s_i$ as the standard deviation of up to five earlier log yields, number of earlier records and three missing-input flags) and crop and season indicators. $f$ is a ridge regression \cite{hoerl1970ridge} fitted to the residual $\delta_i=\log y_i-m_i$:
+\begin{equation}
+\hat{\boldsymbol\beta}=\arg\min_{\boldsymbol\beta}\textstyle\sum_i\big(\delta_i-\beta_0-\boldsymbol\beta^{\top}\mathbf x_i\big)^2+\alpha\|\boldsymbol\beta\|_2^2,
+\end{equation}
+with standardised inputs $\mathbf x_i$ and $\alpha$\,=\,1000 chosen by nested rolling-origin validation. The 80\% interval is normalised split conformal \cite{lei2018distribution}:
+\begin{equation}
+\big[\hat y_i e^{-q\sigma_i},\ \hat y_i e^{q\sigma_i}\big],\quad \sigma_i=\max(s_i,0.05),
+\end{equation}
+where $q$\,=\,1.7786 is the $\lceil 0.8(n+1)\rceil$-th smallest score $|\log(y_j/\hat y_j)|/\sigma_j$ over $n$\,=\,914 genuine forecast errors from 2013--2017. Records with fewer than three earlier observations are marked as not calibrated.
+
+\subsection{Agronomic Agents}
+The \textit{Historical} agent compares a candidate yield with the record's history (district expectation, trend $z$-score and an envelope of 0.25--2.5 times past yields). The \textit{Crop Requirement} agent checks crop yield ceilings and ECOCROP ranges \cite{fao1998ecocrop}; its heat checks are advisory. The \textit{Weather} agent compares season rainfall with its normal; the \textit{Soil} agent uses only soil tests supplied by the user. A CRITICAL finding (yield above the crop ceiling, outside the record's own envelope with $\ge$5 records, or a physically impossible input) is a Part A veto. Table~\ref{tab:agents} lists each agent's role and the limits of its evidence. Removing the Historical agent's inputs from the risk model lowered forward-chained AUROC by only 0.35 points (79.45 to 79.10), and removing the Crop Requirement warning changed it by $+$0.07; the agents' main value is therefore in vetoes and explanations rather than in ranking.
+
+\begin{table}[t]
+\caption{Responsibilities and evidence limits of the four agents}\label{tab:agents}
+\centering\scriptsize
+\begin{tabular}{@{}p{0.15\columnwidth}p{0.36\columnwidth}p{0.39\columnwidth}@{}}
+\toprule
+Agent & Role in the decision & Evidence limitation\\
+\midrule
+Historical & Envelope veto, trend warning; score, confidence and warning enter Eq.~(5) & Shares the predictor's information; silent on shocks in stable series\\
+Crop Req. & Ceiling veto; warning enters Eq.~(5) & Heat thresholds refer to daily or stage-specific data, so heat checks are advisory\\
+Weather & Explanation only (weight 0 for M6-H) & Season totals at state level; IMD sub-divisional series ends in 2017\\
+Soil & Explanation only & Uses soil tests supplied by the user; none in the benchmarks\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Statistical Risk, Calibration and Decision}
+A prediction is \textit{unreliable} if its absolute percentage error exceeds 30\%:
+\begin{equation}
+e_i=|\hat y_i-y_i|/y_i,\qquad u_i=\mathbb 1[e_i>0.30].
+\end{equation}
+A logistic model with L2 penalty ($C$\,=\,0.1) estimates the risk from 15 standardised, weather-independent features $\mathbf z_i$ (deviations from history, interval width, out-of-distribution score, agent scores and warnings, missing-history flags) plus crop indicators, trained on 2,485 out-of-fold development cases:
+\begin{equation}
+\tilde p_i=\sigma(\gamma_0+\boldsymbol\gamma^{\top}\mathbf z_i).
+\end{equation}
+Platt scaling \cite{platt1999probabilistic}, fitted on 761 forward-chained out-of-fold cases from 2014--2017, gives
+\begin{equation}
+r_i=\sigma\big(a\,\mathrm{logit}(\tilde p_i)+b\big),\quad a=0.6673,\ b=-0.4452.
+\end{equation}
+$r_i$ is reported as a calibrated probability only for the supported evidence pattern ($\ge$3 earlier records with last-year and district history: 917 of 1,020 benchmark and 112 of 132 independent records) and as a risk score otherwise. Let $H_i$ denote available history ($\ge$1 earlier record, Historical confidence $\ge$0.3) and $S_i$ sufficient evidence ($H_i$, in-distribution, calibrated interval). For a model prediction,
+\begin{equation}
+d_i=\begin{cases}
+\text{FLAG}, & \text{veto, or } H_i \wedge r_i\ge\tau_F\\
+\text{ACCEPT}, & S_i \wedge r_i\le\tau_A \wedge \neg\text{Hist.\ warn.}\\
+\text{REVIEW}, & \text{otherwise}
+\end{cases}
+\end{equation}
+with $\tau_F$\,=\,0.2686 (5\% false rejection of reliable cases in development) and $\tau_A$\,=\,0.1918 (largest value with development false acceptance $\le$40\%). Without history the framework therefore abstains. A submitted value $c_i$ is scored by its position in the interval,
+\begin{equation}
+z_i=\frac{|\log(c_i/\hat y_i)|}{\log(\hat y^{\,\mathrm{hi}}_i/\hat y_i)},
+\end{equation}
+and FLAGGED when $z_i>2.381$ (the 95th percentile for genuine 2004--2017 yields); it is ACCEPTED only if $z_i\le1$, evidence is sufficient, no Historical warning applies and its plausibility score is at most 0.134. For submitted values $r_i$ is reported as a plausibility score, not a calibrated probability. Algorithm~\ref{alg:verify} summarises the procedure.
+
+\begin{algorithm}[t]
+\caption{PRAMANA verification of one record}\label{alg:verify}
+\footnotesize
+\begin{algorithmic}[1]
+\REQUIRE record $i$, official history up to year $t_i-1$, candidate $c_i$ (or none)
+\ENSURE decision $d_i$, risk $r_i$, interval, agent findings
+\STATE $\hat y_i \leftarrow$ M6-H (Eq.~1--2); interval from Eq.~(3)
+\STATE run the four agents; \textbf{if} any CRITICAL finding \textbf{return} FLAG
+\IF{$c_i$ is a submitted value}
+  \STATE compute $z_i$ (Eq.~8); apply the claim thresholds
+\ELSE
+  \STATE $r_i \leftarrow$ Platt-calibrated logistic risk (Eq.~5--6)
+  \STATE apply Eq.~(7); abstain (REVIEW) if history is missing
+\ENDIF
+\RETURN $d_i$ with reasons and evidence pattern
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Evaluation and Implementation}
+Prediction is measured by $R^2$, MAPE, MAE and RMSE. For verification, let $U$ be the unreliable and $R$ the reliable cases ($e_i\le0.15$). AUROC and AUPRC compare unreliable cases with all other cases, so borderline cases ($0.15<e_i\le0.30$) count as not unreliable; they are excluded only from FR. We report AUROC and AUPRC (vetoes ranked first), coverage $=|\{d=\text{ACCEPT}\}|/N$, false acceptance (FA) $=|\text{ACCEPT}\cap U|/|U|$, non-acceptance recall $=1-$FA, FLAG recall $=|\text{FLAG}\cap U|/|U|$ and false rejection (FR) $=|\text{FLAG}\cap R|/|R|$. Confidence intervals use a paired state--year cluster bootstrap. All components were implemented in Python~3.11.9 with scikit-learn~1.9.1 \cite{pedregosa2011scikit}; models are versioned with SHA-256 hashes and git tags, and 195 automated tests check data integrity, leakage guards and frozen results.
+
+\section{Results}\label{sec:results}
+\subsection{Prediction on the Untouched 2018--2022 Test}
+Table~\ref{tab:pred} compares M6-H with simple history baselines on the 1,020 records of 2018--2022, a period not read before the predictor was frozen. M6-H was more accurate than last year's yield ($\Delta$ mean $|\log$ error$|$\,=\,$-$0.0093, 95\% CI $-$0.0173 to $-$0.0020) and the 3-year mean ($-$0.0079, CI $-$0.0119 to $-$0.0043). In development, adding rainfall, NASA POWER weather or SoilGrids soil to the history features gave no measurable gain (all CIs included zero). The 80\% interval covered 86.1\% of outcomes; records with fewer than three earlier observations were under-covered (63.3\% of 49) and are never accepted.
+
+\begin{table}[t]
+\caption{Prediction accuracy on 2018--2022 (1,020 records) and the base-paper check}\label{tab:pred}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & $R^2$ (\%) & MAPE (\%) & MAE & RMSE\\
+\midrule
+\textbf{M6-H (PRAMANA)} & \textbf{96.59} & \textbf{11.28} & \textbf{0.509} & \textbf{1.188}\\
+Previous version (v2.1) & 96.38 & 11.55 & 0.532 & 1.223\\
+3-year mean & 96.11 & 11.70 & 0.544 & 1.269\\
+Last year's yield & 95.87 & 11.88 & 0.536 & 1.308\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Base paper data \cite{hoque2024incorporating}, YGBR}}\\
+Random 80/20 split & 99.99 & -- & -- & --\\
+Temporal split (test 2009--13) & 94.75 & 16.6 & -- & --\\
+Crop-mean baseline (temporal) & 94.01 & 15.6 & -- & --\\
+\bottomrule
+\multicolumn{5}{@{}l}{\scriptsize MAE and RMSE in t\,ha$^{-1}$.}
+\end{tabular}
+\end{table}
+
+\subsection{Verification of Model Predictions}
+Table~\ref{tab:ver} reports the verifier on 2018--2022. This period had been inspected before the final verifier (v2.3) was designed, so it is a retrospective benchmark. The earlier verifier v2.2 used rainfall as a risk input; because rainfall is missing for every season after 2017, its risks fell and it accepted 70.7\% of unreliable predictions. Removing rainfall from 2,426 development cases reproduced this: mean risk fell from 13.6\% to 4.7\% and the share of unreliable cases scored below $\tau_A$ rose from 30.0\% to 66.7\%. The weather-independent v2.3 lowered FA to 52.0\% (paired difference $-$18.6 points, CI $-$28.3 to $-$9.3) at 79.7\% coverage and 2.5\% FR, with unchanged ranking. Accepted predictions had MAPE 8.99\% against 11.28\% for all records. In forward-chained development (2008--2017) the same model reached AUROC 78.4\% and FA 36.7\% at 69.2\% coverage. Without history the framework abstains on every case.
+
+\begin{table}[t]
+\caption{Verifying model predictions on 2018--2022 (75 of 1,020 unreliable; previously inspected benchmark)}\label{tab:ver}
+\centering\footnotesize
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Metric (\%) & v2.2 & \textbf{v2.3} & Paired diff. (95\% CI)\\
+\midrule
+AUROC & 74.12 & 73.46 & $-$0.68 ($-$2.23, 0.68)\\
+AUPRC & 22.46 & 24.03 & --\\
+False acceptance & 70.67 & \textbf{52.00} & $-$18.6 ($-$28.3, $-$9.3)\\
+Non-accept.\ recall & 29.33 & 48.00 & +18.6 (9.3, 28.3)\\
+FLAG recall & 6.67 & 10.67 & --\\
+False rejection & 0.51 & 2.53 & +2.0 (1.2, 3.0)\\
+Coverage & 86.27 & 79.71 & $-$6.5 ($-$8.3, $-$4.9)\\
+Accepted MAPE & 9.86 & 8.99 & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Calibration, Coverage and the Selection Experiment}
+The v2.3 risk averaged 12.0\% against an observed unreliable rate of 7.35\%, erring on the cautious side; on the 917 records where it is a calibrated probability it averaged 11.0\% against 6.5\% observed. Fig.~\ref{fig:roc}(b) shows FA as a function of coverage: the fixed threshold accepts more cases when unreliable cases become rarer (12.9\% of development cases, 7.4\% of benchmark cases). In one bounded, pre-specified comparison on development years, eight alternatives were tested against v2.3: cost-sensitive, tuned and interaction logistic models, an RBF support vector machine, a random forest, an ensemble, and two models with official IMD gridded weather and heat-day anomalies. None improved AUROC significantly (best $+$0.43, CI $-$0.14 to 1.01; weather $+$0.11, CI $-$0.63 to 0.79), and the SVM was worse ($-$4.14). The random forest reached AUROC 89.1\% in-sample but 78.6\% forward-chained, whereas the logistic model scored 80.0\% and 79.5\%, indicating no lack of capacity. A coverage-based policy that accepts the lowest-risk 74\% of each year's predictions (share fixed on 2008--2017 and committed before evaluation, although v2.3 outcomes for both test periods were already known) lowered FA to 41.3\% on 2018--2022 (CI of the change $-$19.7 to $-$3.0 points) at 68.8\% coverage, without changing FR or AUROC.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig_roc_coverage.pdf}
+\caption{(a) ROC curves of the risk score (vetoes ranked first). (b) False acceptance when the lowest-risk share of predictions is accepted. Circles: v2.3 threshold policy; squares: coverage policy (share fixed on development years). All values from saved predictions of the frozen engine.}\label{fig:roc}
+\end{figure*}
+
+\subsection{Independent Evaluation on 2023--2025}
+Before any 2023--2025 outcome was evaluated, the selection result and the evaluation script were committed under a git tag; the frozen system was then applied once to 132 unseen official records (18 states; rice, wheat, maize, sorghum, soybean). Table~\ref{tab:ind} gives the results. Prediction accuracy and interval coverage were close to the 2018--2022 values, but M6-H was not more accurate than a 3-year mean on this subset (MAPE 11.17\% vs 11.36\%; $R^2$ 94.67\% vs 95.08\%). With only 11 unreliable cases, the verification estimates are imprecise: AUROC 79.6\% (CI 70.2--88.9) and FA 63.6\% (7 of 11; CI 25.0--90.9). The coverage policy, in a second use of this period, gave FA 27.3\% at 69.7\% coverage.
+
+\begin{table}[t]
+\caption{Pre-registered evaluation on 132 unseen records, 2023--2025 (11 unreliable)}\label{tab:ind}
+\centering\footnotesize
+\begin{tabular}{@{}lr@{}}
+\toprule
+Measure & Value\\
+\midrule
+M6-H $R^2$ / MAPE (\%) & 94.67 / 11.17\\
+3-year mean $R^2$ / MAPE (\%) & 95.08 / 11.36\\
+Interval coverage, nominal 80\% (\%) & 84.09\\
+AUROC (\%), 95\% CI & 79.56 (70.2--88.9)\\
+FA / coverage, v2.3 threshold (\%) & 63.64 / 84.85\\
+FA / coverage, coverage policy (\%) & 27.27 / 69.70\\
+False rejection (\%) & 3.77\\
+Injected entry errors: FLAG / ACCEPT (\%) & 91.07 / 0.00\\
+Genuine yields as submitted values: FLAG (\%) & 0.76\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Submitted Values and Failure Analysis}
+On 2018--2022, 88.3\% of 914 injected entry errors (unit, digit and transposition errors) were flagged and 0.22\% accepted, while 2.65\% of genuine official yields were flagged. Fig.~\ref{fig:fail} locates the remaining verification errors. Of the 75 unreliable predictions, 68 occurred in years when the official yield moved more than 30\% away from its 3-year mean; outside such years only 0.8\% of predictions were unreliable. Within these shock years the verifier ranked no better than chance (AUROC 43.6\%). Errors in stable series were almost always accepted (FA 88--93\% in the three lower volatility quartiles), whereas the most volatile quartile had FA 33\%. Shocks were not explained by state-level weather: their correlation with seasonal rainfall departure was 0.00 on 2018--2022. Because the verifier's inputs describe the prediction and its history, the same information M6-H used, a shock in a normally stable series looks like an ordinary year; removing all features except the four deviations of the prediction from history still left forward-chained AUROC at 75.1 of 79.4.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig_failure.pdf}
+\caption{Unreliable predictions of the frozen v2.3 engine, 2018--2022. (a) Unreliable rate and false acceptance by quartile of historical volatility (981 records with a volatility estimate). (b) Unreliable predictions with and without a $>$30\% shift of the official yield from its 3-year mean.}\label{fig:fail}
+\end{figure*}
+
+\section{Discussion}\label{sec:discussion}
+\textit{Interpretation.} Most of PRAMANA's value comes from evidence available before the outcome: yield history, a calibrated interval and abstention when either is missing. The base paper's 99.99\% $R^2$ reflects its split rather than its inputs, and a temporal design removes the gap between gradient boosting and a crop-mean model. Against official statistics, history-based prediction reaches about 11\% MAPE, and verification can reliably catch abrupt entry errors and separate volatile from stable series. It cannot, with the present inputs, tell which series will shock in a given year: unreliable predictions are dominated by such shocks, and neither more flexible models nor complete official weather changed the ranking.
+
+\textit{Negative findings.} Verification AUROC remained between 73 and 80, FLAG recall was 10.7\%, and FA did not reach 40\% under the threshold policy. The Weather, Soil and Crop Requirement agents carried no measurable signal about real prediction errors; they remain useful for vetoes and explanations. On the 2023--2025 subset, M6-H was not better than a 3-year mean. Of 34 records where two official sources (DES and UPAg) disagree by more than 15\%, the submitted-value rule accepted 20, because persistent definitional differences look like normal history. We therefore make no claim of real-world anomaly detection.
+
+\textit{Limitations.} The unit is the state, not the district or field. The 2018--2022 verifier results are retrospective; the only unseen test covers five crops in major states and has 11 unreliable cases. Calibration did not transfer across error regimes. Thresholds have not been reviewed by agronomists. Most importantly, the label of a "wrong" prediction includes changes in official definitions that no model of yield can foresee.
+
+\textit{Intended use and reproducibility.} PRAMANA is designed to triage records for human review in statistical offices, with REVIEW as a valid outcome, not to replace official estimates. All data hashes, frozen configurations, pre-registration tags and figure-generating scripts are kept with the code so that each number in this paper can be regenerated. PRAMANA can be extended without changing its evaluation design. A new agent returns evidence items with a score, a confidence and optional CRITICAL or warning flags; it is admitted to the risk model only if it passes the same forward-chained comparison and confidence-interval criterion used here, after which $\tau_F$ and $\tau_A$ are re-derived on development years.
+
+\section{Conclusion and Future Work}
+We reproduced a published crop-yield model and showed that its accuracy depended on a leaking split. We then built and evaluated PRAMANA, which predicts state-level yields with a temporally validated ridge model and conformal interval and verifies predictions and submitted values with agronomic agents, a calibrated risk model and an abstaining three-way decision. The framework predicted unseen yields with 11--11.3\% MAPE and flagged about 90\% of injected entry errors, but accepted 52--64\% of unreliable predictions under its threshold policy; a coverage policy fixed on development years lowered this to 27--41\% at about 69\% coverage. Future work should add information that precedes official final estimates, such as advance estimates, satellite crop condition and district records, and should evaluate the frozen system prospectively on new crop years.
+
+\section*{Declarations}
+\footnotesize
+\textit{Author contributions:} \todo{to be confirmed by the team}. \textit{Funding:} \todo{to be confirmed; no funding is assumed}. \textit{Conflicts of interest:} \todo{to be confirmed}. \textit{Data and code availability:} derived data, scripts and frozen configurations are available from the authors \todo{repository link to be added}; raw files whose licences could not be verified (Kaggle base-paper data, ECOCROP copy) are not redistributed. \textit{Use of AI tools:} an AI assistant was used for code development, analysis support and manuscript drafting; all results were generated by the project's scripts and checked by the authors, who take full responsibility for the content \todo{confirm wording against the venue's policy}.
+
+\normalsize
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

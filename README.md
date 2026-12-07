@@ -1,6 +1,7 @@
 # PRAMANA (प्रमाण): multi-agent agronomic verification of crop-yield predictions — v2.1
 
 Final-year B.Tech (CSE) project: Ayesha Farheen, Konasani Karthik, Kumbha Sirisha. Guide: Mr. Vinay Kumar.
+Maintainer: Konasani Karthik ([@karthikkonasani01](https://github.com/karthikkonasani01), karthikkonasani2005@gmail.com).
 Base paper: Hoque et al., "Incorporating Meteorological Data and Pesticide Information to Forecast Crop Yields Using
 Machine Learning", *IEEE Access* 12, 2024, doi:10.1109/ACCESS.2024.3383309.
 

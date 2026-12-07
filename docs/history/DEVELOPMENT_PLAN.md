@@ -1,7 +1,7 @@
 # PRAMANA v2 — Development plan
 
-Started 2026-12-01. Input: `PROJECT_AUDIT_REPORT.md` (audit of the 2026-11-28 snapshot).
-Progress, commands and actual results are recorded in `DEVELOPMENT_LOG.md`.
+Started 2026-12-01. Input: `docs/history/PROJECT_AUDIT_REPORT.md` (audit of the 2026-11-28 snapshot).
+Progress, commands and actual results are recorded in `docs/history/DEVELOPMENT_LOG.md`.
 
 ## Ground rules
 
@@ -18,7 +18,7 @@ Progress, commands and actual results are recorded in `DEVELOPMENT_LOG.md`.
 
 | # | Phase | Main outputs | Acceptance criteria |
 |---|---|---|---|
-| 0 | Preservation and baseline | `results_archive/v1_2026-11-28/`; `DEVELOPMENT_LOG.md`; locked env recreated | v1 metrics reproduced in the locked env (R² 92.09%, persistence 93.48%, 3-yr mean 93.69%); test status recorded |
+| 0 | Preservation and baseline | `results_archive/v1_2026-11-28/`; `docs/history/DEVELOPMENT_LOG.md`; locked env recreated | v1 metrics reproduced in the locked env (R² 92.09%, persistence 93.48%, 3-yr mean 93.69%); test status recorded |
 | 1 | Dataset provenance | `data/raw/SOURCES.md`, `reports/DATASET_PROVENANCE_REPORT.md`, `DATASET_AUTHENTICITY_REPORT.md`, `DATA_DICTIONARY.csv`, `DATASET_MANIFEST.csv`, `scripts/verify_refetch.py` | Every raw file has: origin, classification (reported / gauge / reanalysis / modelled / derived), units, checksum, rows × cols, coverage, licence or "UNVERIFIED", acquisition evidence or "UNVERIFIED". Blocked sources have the exact error recorded. |
 | 2 | Integration and leakage | `reports/DATA_INTEGRATION_AND_LEAKAGE_REPORT.md`, new leakage tests, rolling-origin fold definitions | Prediction task declared, and each input's availability at prediction time checked. Rabi year alignment checked. Leakage tests cover temporal, geographic, target, preprocessing, history, calibration. |
 | 3 | Prediction models | `reports/MODEL_COMPARISON_REPORT.md`, `BASE_PAPER_REPRODUCTION_FINAL.md`, `MODEL_SELECTION_REPORT.md`, tables and plots | M0–M6 on identical records and splits. Rolling-origin CV for tuning (years ≤ 2011). Clustered bootstrap CIs. Per-crop and per-state metrics. MAE discrepancy investigated. Selected predictor justified, including if persistence wins. |
@@ -30,8 +30,8 @@ Progress, commands and actual results are recorded in `DEVELOPMENT_LOG.md`.
 | 8 | Agronomic knowledge | `reports/AGRONOMIC_KNOWLEDGE_REPORT.md`, `AGRONOMIC_THRESHOLD_REGISTER.csv`, `VERIFIED_REFERENCES.bib` | Every threshold classified; cited sources checked against their numbers; no invented citations |
 | 9 | Software | `reports/SOFTWARE_TEST_REPORT.md`, screenshots | Full suite passes in the locked env. Determinism test uses a documented tolerance. Coverage measured. Browser end-to-end tests show ACCEPT / REVIEW / FLAG through the real UI. |
 | 10 | Reproducibility | `run_all.py` stages 0–12, `REPRODUCIBILITY_GUIDE.md`, `reports/run_manifest.json` | One command rebuilds everything; a quick smoke command exists; checksums, versions, seeds and splits recorded |
-| 11 | Documentation | README, `FINAL_PROJECT_REPORT.md`, `PAPER_READY_RESULTS.md` | Every number traceable to a generated table; published vs reproduced vs ours vs future work kept separate |
-| 12 | Acceptance audit | `PROJECT_COMPLETION_REPORT.md` | Milestones rescored with evidence; verdict given |
+| 11 | Documentation | README, `docs/history/FINAL_PROJECT_REPORT.md`, `PAPER_READY_RESULTS.md` | Every number traceable to a generated table; published vs reproduced vs ours vs future work kept separate |
+| 12 | Acceptance audit | `docs/history/PROJECT_COMPLETION_REPORT.md` | Milestones rescored with evidence; verdict given |
 
 ## Known blockers at start
 

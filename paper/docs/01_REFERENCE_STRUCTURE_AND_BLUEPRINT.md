@@ -30,7 +30,7 @@ Both papers were used for structure only. No text, figure, number or author deta
 | II Related Work | Yield ML, leakage, conformal, calibration, abstention, missing data | 16 refs | 0.5 col |
 | III-A Data | Unit, crops, sources, periods | Table I, Fig. 1 | 0.6 col |
 | III-B Repro | Leakage check and MAE non-reproduction | BASE_PAPER_REPRODUCTION_FINAL.md | 0.3 col |
-| III-C–F Method | Architecture, Eq. 1–8, agents, risk, decision | Fig. 2, Alg. 1, FINAL_MODEL_SPECIFICATION.md | 1.6 col |
+| III-C–F Method | Architecture, Eq. 1–8, agents, risk, decision | Fig. 2, Alg. 1, docs/final/FINAL_MODEL_SPECIFICATION.md | 1.6 col |
 | III-G Evaluation | Metric definitions, bootstrap, software | Eq. in text | 0.3 col |
 | IV-A Prediction | Untouched 2018–22 test | Table II | 0.4 col |
 | IV-B Verification | Benchmark (labelled as previously inspected) | Table III | 0.4 col |

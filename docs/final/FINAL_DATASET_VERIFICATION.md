@@ -72,7 +72,7 @@ This version supersedes the v2.2 document. The v2.2 text is in git history at ta
   * Of 179 panel series for these crops, 110 overlap with UPAg and 66 meet the compatibility rule (≥ 3 overlapping years, median |log ratio| ≤ 0.05, maximum ≤ 0.15).
   * Autumn and Winter rice have no UPAg counterpart.
   * Potato, cassava and sweet potato are absent.
-  * Result: **132 genuinely unseen records** (66 × 2023-24, 66 × 2024-25), evaluated once after pre-registration (`FINAL_VALIDATION_REPORT.md` §4.3).
+  * Result: **132 genuinely unseen records** (66 × 2023-24, 66 × 2024-25), evaluated once after pre-registration (`docs/final/FINAL_VALIDATION_REPORT.md` §4.3).
 * **Cross-source discrepancies:** 34 of 462 overlapping 2018–2022 records differ by more than 15% between DES and UPAg (`official_source_discrepancies.csv`). They are kept as a documented data limitation; neither source was "corrected".
 
 ## 4. Manual acquisition instructions (for what remains blocked)

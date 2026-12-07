@@ -108,4 +108,4 @@ Untouched 2015–2017, mean |log error| (MAPE):
 * **Two open provenance items:** NASA POWER and SoilGrids should be re-fetched with `scripts/verify_refetch.py`.
 * **Windows confirmation pending:** run `pytest` and the browser test on the team's PC.
 
-See `PROJECT_COMPLETION_REPORT.md`.
+See `docs/history/PROJECT_COMPLETION_REPORT.md`.

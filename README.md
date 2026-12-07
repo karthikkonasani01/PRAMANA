@@ -8,6 +8,12 @@ A yield model always returns a number, even when its inputs are unusual, incompl
 figure typed by a person can be off by a unit. PRAMANA checks a candidate yield (a model prediction or a claimed
 value) for one crop, state, season and year, and returns **ACCEPT**, **REVIEW** or **FLAG** with its evidence.
 
+> **Start here (final research release, v2.3).** The current results and specification are in
+> [`docs/final/`](docs/final/): start with `docs/final/PAPER_READY_RESULTS_V23.md`,
+> `docs/final/FINAL_MODEL_SPECIFICATION.md` and `docs/final/FINAL_VALIDATION_REPORT.md`. The research paper
+> (IEEE conference format, LaTeX source and PDF) is in [`paper/`](paper/). [`docs/README.md`](docs/README.md)
+> lists every report. The sections below describe earlier versions and are kept for the record.
+
 **v2.2 (current, December 2026)** keeps the v2.1 design but uses only verified data and was tested once on a
 genuinely untouched period (2018–2022, 1,020 official records), after a hash-recorded freeze (`FREEZE_v22.json`):
 
@@ -17,14 +23,14 @@ genuinely untouched period (2018–2022, 1,020 official records), after a hash-r
 * **Risk.** The value is now a calibrated *unconditional* chance of a > 30% error.
 * **Claimed values.** These are judged against the interval: entry errors accepted 0.22% (v2.1: 1.42%), genuine official yields flagged 2.7%.
 * **No local history.** Cases abstain (REVIEW) instead of being flagged.
-* **Known failure.** On 2018–2022 the engine accepts too many of its own unreliable predictions: 70.7% false acceptance vs 40.0% for v2.1. See `FINAL_VERIFICATION_RESULTS.md` §4.
+* **Known failure.** On 2018–2022 the engine accepts too many of its own unreliable predictions: 70.7% false acceptance vs 40.0% for v2.1. See `docs/history/v2.2/FINAL_VERIFICATION_RESULTS.md` §4.
 
-Start with **`FINAL_PROJECT_COMPLETION_REPORT.md`**, `V2_1_VS_V2_2_COMPARISON.md` and `CHANGELOG.md`.
+Start with **`docs/final/FINAL_PROJECT_COMPLETION_REPORT.md`**, `docs/history/v2.2/V2_1_VS_V2_2_COMPARISON.md` and `CHANGELOG.md`.
 
-**v2.1 (December 2026, tag `v2.1`)** rebuilt the project's evidence base after an independent audit (`PROJECT_AUDIT_REPORT.md`):
+**v2.1 (December 2026, tag `v2.1`)** rebuilt the project's evidence base after an independent audit (`docs/history/PROJECT_AUDIT_REPORT.md`):
 naive forecasting baselines, a rolling-origin design, a frozen independent benchmark, an untouched 2015–2017 test,
-a two-part verification engine and documented data provenance. Start with **`FINAL_PROJECT_REPORT.md`** and
-**`PAPER_READY_RESULTS_V23.md`** (current) and `FINAL_PROJECT_STATUS.md`; the v1 results are archived in `results_archive/v1_2026-11-28/`.
+a two-part verification engine and documented data provenance. Start with **`docs/history/FINAL_PROJECT_REPORT.md`** and
+**`docs/final/PAPER_READY_RESULTS_V23.md`** (current) and `docs/final/FINAL_PROJECT_STATUS.md`; the v1 results are archived in `results_archive/v1_2026-11-28/`.
 
 ```
  inputs (crop, state, season, year; IMD rainfall, official yield history; v2.1 also NASA POWER + SoilGrids)
@@ -66,7 +72,7 @@ a two-part verification engine and documented data provenance. Start with **`FIN
 * v2.1 vs the simple conformal check: -1.1 (CI -4.0 to 1.9). **No significant difference on real errors.** v2.1's added value is in handling claimed yields.
 * Prediction, mean |log error|: M6 0.166, last year's yield 0.173, 3-year mean 0.172, v1 model 0.179. **The ML gain over history is small.**
 
-Full results: `reports/INDEPENDENT_VALIDATION_REPORT.md`, `reports/MODEL_COMPARISON_REPORT.md`. Limits and unsupported claims (v2.1): `reports/PAPER_READY_RESULTS_v21_superseded.md`; current: `PAPER_READY_RESULTS_V23.md`.
+Full results: `reports/INDEPENDENT_VALIDATION_REPORT.md`, `reports/MODEL_COMPARISON_REPORT.md`. Limits and unsupported claims (v2.1): `reports/PAPER_READY_RESULTS_v21_superseded.md`; current: `docs/final/PAPER_READY_RESULTS_V23.md`.
 <!-- V2:END -->
 
 ## Quick start
@@ -118,6 +124,12 @@ dashboard/index.html           the dashboard (served at /), pramana_demo.html = 
 data/raw/                      raw data exactly as downloaded + SOURCES.md (links, checksums, definitions)
 reports/                       STAGE1_REPRODUCTION.md, RESULTS.md, DISTRICT_REVIEW.md, figures/, tables/
 tests/                         pytest suite
+docs/final/                    final v2.3 research release and validation reports (current)
+docs/verification_v2.3/        v2.3 verification diagnosis, calibration and model comparison
+docs/history/                  development plan/log, audits and superseded v2.1-v2.2 reports
+paper/                         IEEE manuscript: main.tex, references.bib, figures/, make_figures.py, docs/
+results_archive/               frozen copies of the v1 and v2.1 results
+FREEZE_*.json                  SHA-256 freezes read by the test scripts (keep in the repository root)
 ```
 
 ## How the code maps to the 0th-review plan

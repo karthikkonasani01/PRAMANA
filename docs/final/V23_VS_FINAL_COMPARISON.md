@@ -46,7 +46,7 @@ No candidate shows a confidence-interval-supported benefit. The weather candidat
 | Coverage % | 69.20 | 79.71 | 84.85 (75.0–92.9) | ≥ 70 |
 | Accepted MAPE % (all-record MAPE) | 11.45 | 8.99 (11.28) | 9.08 (11.17) | — |
 
-Targets met: false rejection and coverage. Not met: AUROC, false acceptance, FLAG recall, non-acceptance recall. These are reported as negative findings (`VERIFICATION_PERFORMANCE_BOTTLENECK_REPORT.md`).
+Targets met: false rejection and coverage. Not met: AUROC, false acceptance, FLAG recall, non-acceptance recall. These are reported as negative findings (`docs/verification_v2.3/VERIFICATION_PERFORMANCE_BOTTLENECK_REPORT.md`).
 
 ## 4. Regression protection
 

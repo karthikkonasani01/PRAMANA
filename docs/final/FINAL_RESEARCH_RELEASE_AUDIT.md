@@ -12,8 +12,8 @@
 |---|---|---|---|---|---|
 | R1 | Claimed-value risk labelled a calibrated probability (`np.where(claim, True, supported)`), although the risk model was trained on model-prediction errors | Material (interpretation) | Now `False`, with `risk_type` = "claim plausibility score (not a calibrated probability)"; API wording and web-app label updated | None: 1,934 saved claim decisions identical | `test_claim_risk_is_never_labelled_a_calibrated_probability` |
 | R2 | A submitted value exactly equal to the model prediction was inferred to be a model prediction (claims were detected only by candidate ≠ prediction), so it was decided by the prediction policy despite being "user supplied" | Minor (edge case; 0 of 1,934 saved claims affected) | The pipeline passes `candidate_is_claim`; such a value follows the documented claim rule (interval position z = 0) | None on saved data; edge case now consistent | `test_submitted_value_equal_to_prediction_is_a_claim`, `test_explicit_claim_flag_in_batch_tables` |
-| R3 | Unsupported evidence patterns not clearly separated from calibrated probabilities in batch outputs | Documentation | `risk_type` column: calibrated probability / risk score / claim plausibility score. Abstention alternative documented (`FINAL_LIMITATIONS_AND_FUTURE_WORK.md` §4). **Policy not changed after the benchmark.** | None | `test_prediction_risk_labels` |
-| R4 | `PAPER_READY_RESULTS.md` described v2.1 | Documentation | Replaced by `PAPER_READY_RESULTS_V23.md`. The v2.1 text is archived as superseded; script 13 now writes there. | None | — |
+| R3 | Unsupported evidence patterns not clearly separated from calibrated probabilities in batch outputs | Documentation | `risk_type` column: calibrated probability / risk score / claim plausibility score. Abstention alternative documented (`docs/final/FINAL_LIMITATIONS_AND_FUTURE_WORK.md` §4). **Policy not changed after the benchmark.** | None | `test_prediction_risk_labels` |
+| R4 | `PAPER_READY_RESULTS.md` described v2.1 | Documentation | Replaced by `docs/final/PAPER_READY_RESULTS_V23.md`. The v2.1 text is archived as superseded; script 13 now writes there. | None | — |
 | R5 | Methods references (Platt scaling, normalised conformal, ACI, risk-coverage) missing from the verified bibliography | Documentation | 4 entries added after verification (27 total) | None | — |
 
 ## 2. Recomputed figures (all PASS against the quoted values)
@@ -45,10 +45,10 @@
 | **Acceptable documented limitations** | State-level only; no rainfall after 2017; soil limited to user tests; unsupported-pattern risks labelled scores; claim risk is a plausibility score; synthetic entry-error typology; predictor-specific verifier; heat checks advisory; KNOWN-1 (v1 table only) |
 | **Genuine unresolved blockers** | (1) No untouched evaluation of v2.3. (2) Windows PC not tested. (3) NASA POWER and SoilGrids provenance unverified (excluded). (4) Kaggle and ECOCROP licences unverified (do not redistribute those files). (5) No expert agronomic review. |
 
-**None of the blockers is a data-integrity, leakage, implementation or reproducibility defect in the evaluated primary system.** They limit the claims, which `FINAL_SUPPORTED_RESEARCH_CLAIMS.md` restricts accordingly, or limit distribution.
+**None of the blockers is a data-integrity, leakage, implementation or reproducibility defect in the evaluated primary system.** They limit the claims, which `docs/final/FINAL_SUPPORTED_RESEARCH_CLAIMS.md` restricts accordingly, or limit distribution.
 
 ## 5. Audit verdict
 
 * **Core research implementation: COMPLETE for its evaluated scope.** The scope is state-level Indian official yields, 8 crops, M6-H predictor, evaluated 1997–2022.
 * **No critical defect remains.**
-* **Manuscript preparation can begin,** restricted to the supported claims and with the protocol disclosures of `PAPER_READY_RESULTS_V23.md` §10.
+* **Manuscript preparation can begin,** restricted to the supported claims and with the protocol disclosures of `docs/final/PAPER_READY_RESULTS_V23.md` §10.

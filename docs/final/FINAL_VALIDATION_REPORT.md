@@ -38,7 +38,7 @@ The workspace shell cannot reach Indian government or NASA hosts (proxy refusal)
 Definitions, alignment and leakage guards are documented in:
 * `scripts/39_imd_gridded_features.py`;
 * `data/external/*/SOURCE.md`;
-* `FINAL_DATASET_VERIFICATION.md`.
+* `docs/final/FINAL_DATASET_VERIFICATION.md`.
 
 Crop-season alignment of the IMD features:
 * KH = Jun–Sep of year Y;
@@ -180,7 +180,7 @@ The refit's calibration set contains 914 cases, which shifts the thresholds slig
 
   None brings ours/paper close to 1 for all models (ratios 0.57–17.7). Combined with H1–H6, the discrepancy remains **UNVERIFIED**: `base_paper_mae_extra.csv`.
 * **Cross-predictor verification.** Already resolved in the release documents: only the v1 engine was evaluated on two GBR predictors (2012–14). No new predictor was trained here, and no model-agnostic claim is made.
-* **Thresholds needing agronomist review:** listed in `LIMITATION_RESOLUTION_MATRIX.md` (L-7). No expert approval is claimed.
+* **Thresholds needing agronomist review:** listed in `docs/final/LIMITATION_RESOLUTION_MATRIX.md` (L-7). No expert approval is claimed.
 
 ## 6. Decision
 
@@ -192,12 +192,12 @@ The refit's calibration set contains 914 cases, which shifts the thresholds slig
 
 | Report | Content |
 |---|---|
-| `VERIFICATION_PERFORMANCE_BOTTLENECK_REPORT.md` | Root causes |
-| `LIMITATION_RESOLUTION_MATRIX.md` | Every limitation and its status |
-| `V23_VS_FINAL_COMPARISON.md` | Confidence intervals and regression protection |
-| `FINAL_DATASET_VERIFICATION.md` | Data |
-| `FINAL_SUPPORTED_RESEARCH_CLAIMS.md` | Updated claims |
-| `FINAL_PROJECT_COMPLETION_REPORT.md` | Completion and readiness |
+| `docs/verification_v2.3/VERIFICATION_PERFORMANCE_BOTTLENECK_REPORT.md` | Root causes |
+| `docs/final/LIMITATION_RESOLUTION_MATRIX.md` | Every limitation and its status |
+| `docs/final/V23_VS_FINAL_COMPARISON.md` | Confidence intervals and regression protection |
+| `docs/final/FINAL_DATASET_VERIFICATION.md` | Data |
+| `docs/final/FINAL_SUPPORTED_RESEARCH_CLAIMS.md` | Updated claims |
+| `docs/final/FINAL_PROJECT_COMPLETION_REPORT.md` | Completion and readiness |
 
 **Reproduce:**
 

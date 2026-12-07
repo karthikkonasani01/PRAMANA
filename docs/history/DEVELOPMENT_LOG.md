@@ -6,7 +6,7 @@ Each entry records what was done, the files changed, the commands run and the ac
 
 **Project state**
 * The team's PC was not reachable (`device not connected to the bridge`), so it could not be checked for changes made after 2026-11-28.
-* Work starts from the 2026-11-28 snapshot (after the 3D web-app merge) plus `PROJECT_AUDIT_REPORT.md`.
+* Work starts from the 2026-11-28 snapshot (after the 3D web-app merge) plus `docs/history/PROJECT_AUDIT_REPORT.md`.
 * A git repository was created inside the project: commit `v1 baseline`, tag `v1-2026-11-28`.
 * Text files were normalised to LF line endings; raw data was left untouched.
 
@@ -111,7 +111,7 @@ The raw quantile interval, before conformal calibration, covers only 63.2% (not 
 
 ## Phase 11–12 — Documentation and acceptance audit (2026-12-02)
 
-**Added:** README v2.1 introduction with a generated results block (`<!-- V2 -->` markers, filled by `scripts/13_write_reports.py`), `FINAL_PROJECT_REPORT.md`, `PROJECT_COMPLETION_REPORT.md`. Weighted completion 75.25% → 88.75%. Verdict: **RESEARCH VALIDATED** (not PAPER READY: manuscript unwritten, NASA/SoilGrids unverified, Windows run pending).
+**Added:** README v2.1 introduction with a generated results block (`<!-- V2 -->` markers, filled by `scripts/13_write_reports.py`), `docs/history/FINAL_PROJECT_REPORT.md`, `docs/history/PROJECT_COMPLETION_REPORT.md`. Weighted completion 75.25% → 88.75%. Verdict: **RESEARCH VALIDATED** (not PAPER READY: manuscript unwritten, NASA/SoilGrids unverified, Windows run pending).
 
 ## Clean-clone reproduction (2026-12-02)
 
@@ -169,4 +169,4 @@ A fresh clone of bba27b0 (later commits: documentation only) was run with `run_a
 * E2E covers ACCEPT, REVIEW and FLAG; label overlap fixed.
 * Runtime: 53 ms median per case; 186 MB peak.
 * Coverage 68%.
-* Clean-environment reproduction: see `FINAL_SOFTWARE_TEST_REPORT.md`.
+* Clean-environment reproduction: see `docs/history/v2.2/FINAL_SOFTWARE_TEST_REPORT.md`.

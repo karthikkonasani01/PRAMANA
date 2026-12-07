@@ -1,7 +1,7 @@
 # Project completion report — final acceptance audit (Phase 12)
 
-* **Compared with:** `PROJECT_AUDIT_REPORT.md` (2026-12-01, snapshot of 2026-11-28).
-* **Evidence:** generated reports in `reports/`, `DEVELOPMENT_LOG.md` and the git history (tag `v1-2026-11-28` → HEAD).
+* **Compared with:** `docs/history/PROJECT_AUDIT_REPORT.md` (2026-12-01, snapshot of 2026-11-28).
+* **Evidence:** generated reports in `reports/`, `docs/history/DEVELOPMENT_LOG.md` and the git history (tag `v1-2026-11-28` → HEAD).
 * **Rule:** a fraction is never raised just because a file exists. Every number quoted is from a generated table.
 
 ## 1. Milestones

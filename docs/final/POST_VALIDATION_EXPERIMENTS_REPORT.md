@@ -66,7 +66,7 @@
 **How to state it**
 * The policy improves the **operating point**, not the risk ranking.
 * The evidence is weak to moderate:
-  * 2018–22 had been inspected before the policy idea arose (`VERIFICATION_PERFORMANCE_BOTTLENECK_REPORT.md`);
+  * 2018–22 had been inspected before the policy idea arose (`docs/verification_v2.3/VERIFICATION_PERFORMANCE_BOTTLENECK_REPORT.md`);
   * 2023–25 has 11 unreliable cases and was being used for the second time.
 * The share itself was chosen on 2008–2017 only.
 

@@ -50,7 +50,7 @@ Groups with fewer than 10 unreliable cases are marked as not assessable.
 
 **Display.** For every other pattern, the API and web app show the value as a **"risk score (not a calibrated probability for this evidence pattern)"** (`risk_is_calibrated_probability = false`).
 
-**Decisions are unchanged.** Abstaining on these patterns (V6) was evaluated and not selected (`VERIFICATION_MODEL_COMPARISON.md` §3). Cases with fewer than 3 records already cannot be ACCEPTED, because they lack a calibrated interval.
+**Decisions are unchanged.** Abstaining on these patterns (V6) was evaluated and not selected (`docs/verification_v2.3/VERIFICATION_MODEL_COMPARISON.md` §3). Cases with fewer than 3 records already cannot be ACCEPTED, because they lack a calibrated interval.
 
 ## 4. 2018–2022 (previously seen regression benchmark)
 

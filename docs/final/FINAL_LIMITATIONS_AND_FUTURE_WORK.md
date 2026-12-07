@@ -1,8 +1,8 @@
 # Final limitations and future work (v2.3 research release, updated by the final validation cycle)
 
-> **Update 2026-12-05:** `LIMITATION_RESOLUTION_MATRIX.md` gives the status of every item after the final validation cycle.
+> **Update 2026-12-05:** `docs/final/LIMITATION_RESOLUTION_MATRIX.md` gives the status of every item after the final validation cycle.
 > * **Now resolved:** post-2017 rainfall data (IMD gridded data acquired), and NASA POWER and SoilGrids provenance (verified).
-> * **Now improved:** a limited independent evaluation on 2023–25 exists (`FINAL_VALIDATION_REPORT.md` §4.3).
+> * **Now improved:** a limited independent evaluation on 2023–25 exists (`docs/final/FINAL_VALIDATION_REPORT.md` §4.3).
 >
 > Rows below that are superseded are marked ⟶.
 
@@ -77,7 +77,7 @@ The pre-written rule required a coverage cost of ≤ 2 points, so V6 was **not s
 
 | | Limitation |
 |---|---|
-| B | Not executed on the team's Windows PC (not connected to any session). Linux, Python 3.11.9, locked versions only. Commands: `FINAL_TEST_AND_REPRODUCIBILITY_REPORT.md` §5. |
+| B | Not executed on the team's Windows PC (not connected to any session). Linux, Python 3.11.9, locked versions only. Commands: `docs/final/FINAL_TEST_AND_REPRODUCIBILITY_REPORT.md` §5. |
 | L | Pickled models are version-locked by design. Other major / minor library versions are refused with a clear message. |
 
 ## 7. Future work (outside the evaluated scope; not required for the current claims)

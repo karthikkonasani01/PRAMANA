@@ -55,7 +55,7 @@ Excluding the website and documentation milestones: 83.00 / 90 = **92.22%**, unc
 * **The core research implementation is COMPLETE for its evaluated scope.** The audit found no remaining data-integrity, leakage, implementation or reproducibility defect.
 * **Development stops here.** Below-target AUROC and false acceptance are reported as negative findings, not as reasons to continue.
 * **Manuscript preparation CAN BEGIN.** It must:
-  * use only `FINAL_SUPPORTED_RESEARCH_CLAIMS.md` §A;
+  * use only `docs/final/FINAL_SUPPORTED_RESEARCH_CLAIMS.md` §A;
   * describe 2018–2022 as an untouched test for the predictor and claim mode (v2.2 freeze), but a **previously inspected benchmark for the v2.3 verifier**;
   * report the negative findings and the protocol disclosures;
   * claim no 100% accuracy, perfect calibration, external validation or universal superiority.
@@ -66,11 +66,11 @@ Excluding the website and documentation milestones: 83.00 / 90 = **92.22%**, unc
 
 | Need | File |
 |---|---|
-| Results for the paper | `PAPER_READY_RESULTS_V23.md` |
-| Exact methods | `FINAL_MODEL_SPECIFICATION.md` |
-| What may be claimed | `FINAL_SUPPORTED_RESEARCH_CLAIMS.md` |
-| Limitations and future work | `FINAL_LIMITATIONS_AND_FUTURE_WORK.md` |
-| Data | `FINAL_DATASET_MANIFEST.csv`, `FINAL_DATASET_VERIFICATION.md` |
-| Tests and reproduction | `FINAL_TEST_AND_REPRODUCIBILITY_REPORT.md` |
-| Audit | `FINAL_RESEARCH_RELEASE_AUDIT.md` |
-| v2.3 details | `VERIFICATION_*.md`, `V2_2_VS_V2_3_VERIFICATION_RESULTS.md` |
+| Results for the paper | `docs/final/PAPER_READY_RESULTS_V23.md` |
+| Exact methods | `docs/final/FINAL_MODEL_SPECIFICATION.md` |
+| What may be claimed | `docs/final/FINAL_SUPPORTED_RESEARCH_CLAIMS.md` |
+| Limitations and future work | `docs/final/FINAL_LIMITATIONS_AND_FUTURE_WORK.md` |
+| Data | `FINAL_DATASET_MANIFEST.csv`, `docs/final/FINAL_DATASET_VERIFICATION.md` |
+| Tests and reproduction | `docs/final/FINAL_TEST_AND_REPRODUCIBILITY_REPORT.md` |
+| Audit | `docs/final/FINAL_RESEARCH_RELEASE_AUDIT.md` |
+| v2.3 details | `VERIFICATION_*.md`, `docs/verification_v2.3/V2_2_VS_V2_3_VERIFICATION_RESULTS.md` |

@@ -120,7 +120,7 @@ v2.3 decides claimed values with the frozen v2.2 engine. Regression test on the 
 * `tests/test_v23.py` (15 tests)
 * `models/pramana_v23.joblib` (+ `.env.json`), `models/engine_v23.yaml`
 * `FREEZE_v23.json`
-* Reports: `VERIFICATION_*.md`, `V2_2_VS_V2_3_VERIFICATION_RESULTS.md`, `UPDATED_PROJECT_COMPLETION_REPORT.md`
+* Reports: `VERIFICATION_*.md`, `docs/verification_v2.3/V2_2_VS_V2_3_VERIFICATION_RESULTS.md`, `docs/history/UPDATED_PROJECT_COMPLETION_REPORT.md`
 * `reports/tables/v23/`, `reports/tables/v23_regression/`, `reports/figures/v23/`
 
 **Modified**

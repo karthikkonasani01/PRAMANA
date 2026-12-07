@@ -75,6 +75,6 @@ The v2.1 values were measured on untouched 2015–2017 data. The v2.2 values for
 
 v2.2 is better on data integrity, prediction, interval calibration, claimed values and missing-data behaviour.
 
-**On the 2018–2022 test, v2.2 is worse than v2.1 at withholding acceptance from its own unreliable predictions** (non-acceptance recall 29% vs 60%). The cause is identified in `FINAL_VERIFICATION_RESULTS.md` §4. It cannot be fixed without a new untouched test set, so it is reported, not tuned.
+**On the 2018–2022 test, v2.2 is worse than v2.1 at withholding acceptance from its own unreliable predictions** (non-acceptance recall 29% vs 60%). The cause is identified in `docs/history/v2.2/FINAL_VERIFICATION_RESULTS.md` §4. It cannot be fixed without a new untouched test set, so it is reported, not tuned.
 
 A user who mainly verifies model predictions in years without rainfall data should treat v2.2 ACCEPT as weaker evidence than v2.1 ACCEPT.

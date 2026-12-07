@@ -1,6 +1,6 @@
 # Reproducibility guide — PRAMANA v2.1
 
-Everything in `reports/`, `models/` and `PAPER_READY_RESULTS.md` is produced by code from the files in `data/`. No number in the generated reports is typed by hand.
+Everything in `reports/`, `models/` and `reports/PAPER_READY_RESULTS_v21_superseded.md` are produced by code from the files in `data/`. No number in the generated reports is typed by hand.
 
 ## 1. Environment
 
@@ -61,7 +61,7 @@ The stage list is in `run_all.py`.
 | 10 | frozen-benchmark evaluation | `p6_*` |
 | 11 | robustness, ablation, sensitivity | `p7_*` |
 | 12a, 12 | external extract; untouched test 2015–2017 | `p7_untouched_*` |
-| 13 | generated reports and run manifest | `reports/*_REPORT.md`, `PAPER_READY_RESULTS.md`, `reports/KEY_NUMBERS.json`, `reports/run_manifest.json` |
+| 13 | generated reports and run manifest | `reports/*_REPORT.md`, `reports/PAPER_READY_RESULTS_v21_superseded.md`, `reports/KEY_NUMBERS.json`, `reports/run_manifest.json` |
 
 ## 4. What is recorded
 
@@ -72,7 +72,7 @@ The stage list is in `run_all.py`.
 | Raw-data checksums | `reports/DATASET_MANIFEST.csv` |
 | Frozen benchmark hash and creation time | `data/benchmark/FROZEN.json` |
 | External data source commits and checksums | `data/external/EXTRACT_INFO.json` |
-| Development history with commands and results | `DEVELOPMENT_LOG.md` and the git history |
+| Development history with commands and results | `docs/history/DEVELOPMENT_LOG.md` and the git history |
 
 ## 5. Versions of results
 
@@ -144,7 +144,7 @@ python scripts/check_environment.py           # packages vs lock + every model l
 * `run_all.py` stages 00–26 took ≈ 71 min.
 * **Identical:** all v2.1 tables; all v2.2 development outputs; the stage-25 refit (behaviour); the stage-26 final test (every table and per-case file, difference 0.0).
 * **Restore step needed:** the first stage-26 attempt was refused by the freeze check because of byte-unstable regenerated artifacts. Hence the restore step described above.
-* **Known difference:** KNOWN-1 (one v1-baseline decision; `FINAL_SOFTWARE_TEST_REPORT.md` §3).
+* **Known difference:** KNOWN-1 (one v1-baseline decision; `docs/history/v2.2/FINAL_SOFTWARE_TEST_REPORT.md` §3).
 
 ### Getting the full history (tags `v2.1`, `v2.2-freeze`, `v2.2-final-test`)
 The project zip has no `.git` folder. The history is delivered separately as `PRAMANA_PROJECT_history.bundle`:

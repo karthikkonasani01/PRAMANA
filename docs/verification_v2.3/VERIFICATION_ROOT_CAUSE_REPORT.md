@@ -113,4 +113,4 @@ Per-feature change in mean log-odds, 2018–22 vs development (`root_cause_featu
 * Calibration must be estimated on out-of-fold data.
 * Thresholds must come from a risk-coverage policy.
 
-These are what v2.3 implements (`VERIFICATION_MODEL_COMPARISON.md`).
+These are what v2.3 implements (`docs/verification_v2.3/VERIFICATION_MODEL_COMPARISON.md`).

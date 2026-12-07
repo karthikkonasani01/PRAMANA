@@ -7,7 +7,7 @@
 To limit self-grading, it relies on checks that do not depend on the author's summaries:
 
 * **Recomputation.** `scripts/29_v22_audit.py` recomputes every headline number from the raw per-case files and checks the protocol from git history and file hashes. Output: `reports/tables/v22_final/audit_checks.csv`.
-* **Clean environment.** A fresh clone ran in a fresh virtual environment built only from `requirements-lock.txt` (`FINAL_SOFTWARE_TEST_REPORT.md`).
+* **Clean environment.** A fresh clone ran in a fresh virtual environment built only from `requirements-lock.txt` (`docs/history/v2.2/FINAL_SOFTWARE_TEST_REPORT.md`).
 
 **A human reviewer, ideally with agronomic expertise, should still review the work before publication.**
 

@@ -54,7 +54,7 @@ Details: `FINAL_DATASET_MANIFEST.csv`.
 | Rolling-origin out-of-fold verification cases, 2004–2017 | 2,485 |
 | Benchmark, 2018–2022 | 1,020 |
 
-## 4. Methods (full specification: `FINAL_MODEL_SPECIFICATION.md`)
+## 4. Methods (full specification: `docs/final/FINAL_MODEL_SPECIFICATION.md`)
 
 | Component | Formulation |
 |---|---|
@@ -169,7 +169,7 @@ Details: `FINAL_DATASET_MANIFEST.csv`.
 
 ## 11. Supported and unsupported claims
 
-**Supported:** `FINAL_SUPPORTED_RESEARCH_CLAIMS.md`.
+**Supported:** `docs/final/FINAL_SUPPORTED_RESEARCH_CLAIMS.md`.
 
 **Not supported**
 * Model-agnostic superiority.
@@ -181,7 +181,7 @@ Details: `FINAL_DATASET_MANIFEST.csv`.
 
 ## 12. Limitations and future scope
 
-See `FINAL_LIMITATIONS_AND_FUTURE_WORK.md`.
+See `docs/final/FINAL_LIMITATIONS_AND_FUTURE_WORK.md`.
 
 ## 13. Verified references
 

@@ -34,7 +34,7 @@ A milestone score changed only where this cycle produced new evidence.
 | Release audit (all quoted v2.3 values) | 30 / 30 PASS |
 | Frozen code, models, configs, web app | Identical to `v2.3-release` |
 | New data reproducibility | IMD cell map rebuilt byte-identically; every browser transfer hash-checked (IMD 28/28 years, 56 raw-file hashes, UPAg table) |
-| Platform | Linux, Python 3.11.9, locked versions. **Windows PC not tested:** no shell on that machine in this session (BLOCKED; commands are in `FINAL_TEST_AND_REPRODUCIBILITY_REPORT.md`). |
+| Platform | Linux, Python 3.11.9, locked versions. **Windows PC not tested:** no shell on that machine in this session (BLOCKED; commands are in `docs/final/FINAL_TEST_AND_REPRODUCIBILITY_REPORT.md`). |
 
 **Commands**
 
@@ -87,7 +87,7 @@ The browser acquisition code is in `scripts/browser/`.
 * **Should the final candidate replace v2.3?** There is no replacement: v2.3 is retained unchanged, because no candidate met the pre-specified rule.
 * **Do critical defects remain?** No. None found in data integrity, leakage, implementation or reproducibility.
 * **Can manuscript preparation begin?** **Yes.**
-  * Use only `FINAL_SUPPORTED_RESEARCH_CLAIMS.md` §A.
+  * Use only `docs/final/FINAL_SUPPORTED_RESEARCH_CLAIMS.md` §A.
   * Describe 2018–2022 as an untouched test for the predictor, interval and claim mode, and as a previously inspected benchmark for the v2.3 verifier.
   * Describe 2023–25 as a limited, pre-registered independent evaluation.
   * Do not claim external validation, real-world anomaly detection, model-agnostic superiority, perfect calibration or expert-approved thresholds.

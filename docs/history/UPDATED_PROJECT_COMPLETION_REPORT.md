@@ -1,19 +1,19 @@
 # Updated project completion report (after v2.3 verification work)
 
 **Basis**
-* Same weighted rubric as `FINAL_PROJECT_COMPLETION_REPORT.md` (v2.2: 91.25%).
+* Same weighted rubric as `docs/final/FINAL_PROJECT_COMPLETION_REPORT.md` (v2.2: 91.25%).
 * Only the milestones touched by v2.3 are re-scored, and only on executed evidence.
 
 ## 1. What v2.3 changed and showed
 
 | Evidence | Finding |
 |---|---|
-| Root cause (`VERIFICATION_ROOT_CAUSE_REPORT.md`) | The v2.2 failure was a **calibration and threshold failure under missing rainfall**, not a ranking failure. Removing rainfall lowered every development risk (mean 13.6% → 4.7%). |
-| Development comparison (`VERIFICATION_MODEL_COMPARISON.md`) | With rainfall observed, no candidate beats v2.2 (V3: AUROC −0.19, CI −1.6 to 1.2). Under the reproduced failure (S1b), the selected V3 cuts false acceptance from 55.5% to 43.5%. |
-| Calibration (`VERIFICATION_CALIBRATION_REPORT.md`) | Platt on out-of-fold data: development ECE 0.019; good by crop and evidence pattern; poor for single shock years |
-| 2018–2022, previously seen (`V2_2_VS_V2_3_VERIFICATION_RESULTS.md`) | False acceptance 70.7% → 52.0% (CI of the difference −28.3 to −9.3); non-acceptance recall 29.3% → 48.0%; coverage 79.7%; FR 2.5%; AUROC unchanged (73.5 vs 74.1) |
+| Root cause (`docs/verification_v2.3/VERIFICATION_ROOT_CAUSE_REPORT.md`) | The v2.2 failure was a **calibration and threshold failure under missing rainfall**, not a ranking failure. Removing rainfall lowered every development risk (mean 13.6% → 4.7%). |
+| Development comparison (`docs/verification_v2.3/VERIFICATION_MODEL_COMPARISON.md`) | With rainfall observed, no candidate beats v2.2 (V3: AUROC −0.19, CI −1.6 to 1.2). Under the reproduced failure (S1b), the selected V3 cuts false acceptance from 55.5% to 43.5%. |
+| Calibration (`docs/verification_v2.3/VERIFICATION_CALIBRATION_REPORT.md`) | Platt on out-of-fold data: development ECE 0.019; good by crop and evidence pattern; poor for single shock years |
+| 2018–2022, previously seen (`docs/verification_v2.3/V2_2_VS_V2_3_VERIFICATION_RESULTS.md`) | False acceptance 70.7% → 52.0% (CI of the difference −28.3 to −9.3); non-acceptance recall 29.3% → 48.0%; coverage 79.7%; FR 2.5%; AUROC unchanged (73.5 vs 74.1) |
 | Claimed values | 100% identical decisions; predictor bit-identical |
-| Tests (`VERIFICATION_TEST_REPORT.md`) | 177/177; browser E2E covers all three decisions; v2.3 refit and the v2.2 final test both reproduce |
+| Tests (`docs/verification_v2.3/VERIFICATION_TEST_REPORT.md`) | 177/177; browser E2E covers all three decisions; v2.3 refit and the v2.2 final test both reproduce |
 
 ## 2. Adoption decision (stopping criterion §13)
 

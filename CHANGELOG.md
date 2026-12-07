@@ -6,7 +6,7 @@
   * It was adopted for batch verification: false acceptance fell from 52.0% to 41.3% (2018–22) and from 63.6% to 27.3% (2023–25).
   * The default mode is unchanged v2.3.
 * **Package B:** advance-estimate evidence was blocked, because historical state-wise advance estimates are not publicly available.
-* 5 new tests (195 total). Report: `POST_VALIDATION_EXPERIMENTS_REPORT.md`.
+* 5 new tests (195 total). Report: `docs/final/POST_VALIDATION_EXPERIMENTS_REPORT.md`.
 
 ## Final validation cycle (2026-12-05, tag `final-research-validation`)
 No change to models, thresholds, decisions or the web app; the deployed system is the v2.3 release.
@@ -19,12 +19,12 @@ No change to models, thresholds, decisions or the web app; the deployed system i
 * **Independent evaluation:** pre-registered (tag `final-validation-prereg`) one-time evaluation on 132 unseen 2023–25 records (`scripts/43`).
 * **Tests:** 8 new (190 total).
 * **Reports:**
-  * `FINAL_VALIDATION_REPORT.md`
-  * `VERIFICATION_PERFORMANCE_BOTTLENECK_REPORT.md`
-  * `LIMITATION_RESOLUTION_MATRIX.md`
-  * `V23_VS_FINAL_COMPARISON.md`
-  * `FINAL_PROJECT_COMPLETION_REPORT.md`
-  * Updated: `FINAL_DATASET_VERIFICATION.md`, `FINAL_SUPPORTED_RESEARCH_CLAIMS.md`, `FINAL_LIMITATIONS_AND_FUTURE_WORK.md`.
+  * `docs/final/FINAL_VALIDATION_REPORT.md`
+  * `docs/verification_v2.3/VERIFICATION_PERFORMANCE_BOTTLENECK_REPORT.md`
+  * `docs/final/LIMITATION_RESOLUTION_MATRIX.md`
+  * `docs/final/V23_VS_FINAL_COMPARISON.md`
+  * `docs/final/FINAL_PROJECT_COMPLETION_REPORT.md`
+  * Updated: `docs/final/FINAL_DATASET_VERIFICATION.md`, `docs/final/FINAL_SUPPORTED_RESEARCH_CLAIMS.md`, `docs/final/FINAL_LIMITATIONS_AND_FUTURE_WORK.md`.
 
 ## v2.3 final research release (2026-12-05, tag `v2.3-release`)
 No model, threshold or decision changes.
@@ -32,7 +32,7 @@ No model, threshold or decision changes.
 * **Submitted value equal to the model prediction:** now decided by the claim rule (`candidate_is_claim`).
 * **Final documents:**
   * Release audit: 30/30 recomputation checks.
-  * `PAPER_READY_RESULTS_V23.md` replaces the v2.1 results, which are archived as superseded.
+  * `docs/final/PAPER_READY_RESULTS_V23.md` replaces the v2.1 results, which are archived as superseded.
   * `FINAL_*` documents and `FINAL_DATASET_MANIFEST.csv`.
   * Four verified methods references.
 * **Pipeline and tests:**
@@ -42,7 +42,7 @@ No model, threshold or decision changes.
 ## v2.3-verification (2026-12-05)
 
 Model-prediction verifier only. Branch `v2.3-verification`; tags `v2.3-freeze`, `v2.3-freeze-2`.
-* **Root cause of v2.2's 70.7% false acceptance:** a rainfall-availability coefficient learned from 59 cases lowered every risk when rainfall was missing; the fixed-probability ACCEPT threshold turned that into mass acceptance (`VERIFICATION_ROOT_CAUSE_REPORT.md`).
+* **Root cause of v2.2's 70.7% false acceptance:** a rainfall-availability coefficient learned from 59 cases lowered every risk when rainfall was missing; the fixed-probability ACCEPT threshold turned that into mass acceptance (`docs/verification_v2.3/VERIFICATION_ROOT_CAUSE_REPORT.md`).
 * **New `pramana/engine/v23.py`:** weather-independent logistic risk, Platt-calibrated on out-of-fold 2014–2017 cases; thresholds from a risk-coverage policy (FR ≤ 5%, out-of-fold FA ≤ 40%); a "risk score" label for evidence patterns without calibration data. Claims and Part A vetoes delegate to the frozen v2.2 engine.
 * **2018–2022 (previously seen):** false acceptance 70.7% → 52.0%; non-acceptance recall 29.3% → 48.0%; coverage 79.7%; FR 2.5%; AUROC 74.1 → 73.5 (n.s.). Claims identical; predictor bit-identical.
 * **Disclosures:** selection-rule amendment (C2 → S1b); first freeze implemented the rejected V6 and was corrected.
@@ -54,7 +54,7 @@ Model-prediction verifier only. Branch `v2.3-verification`; tags `v2.3-freeze`, 
 * Branch `v2.2-dev`.
 * Tags: `v2.1` (preserved baseline), `v2.2-freeze` (frozen before the final test), `v2.2-final-test` (results as produced).
 
-Before/after numbers are in `V2_1_VS_V2_2_COMPARISON.md`.
+Before/after numbers are in `docs/history/v2.2/V2_1_VS_V2_2_COMPARISON.md`.
 
 ### Fixed
 * **Model loading across environments.**
@@ -89,29 +89,29 @@ Before/after numbers are in `V2_1_VS_V2_2_COMPARISON.md`.
 * `FREEZE_v22.json`: SHA-256 of 58 files frozen before the 2018–2022 test.
 * `run_all.py` stages 19–26. Stage 25 checks that a refit is behaviourally identical to the frozen model; stage 26 re-runs the final test and compares it with the committed results. Before stage 26, byte-unstable frozen data and model artifacts are restored from tag `v2.2-freeze` after a content check; code and configuration never are.
 * Reports:
-  * `FINAL_DATASET_VERIFICATION.md`
-  * `FINAL_MODEL_BENCHMARKS.md`
-  * `FINAL_VERIFICATION_RESULTS.md`
-  * `FINAL_INTERVAL_CALIBRATION.md`
-  * `FINAL_AGENT_VALIDATION.md`
-  * `FINAL_SOFTWARE_TEST_REPORT.md`
-  * `V2_1_VS_V2_2_COMPARISON.md`
-  * `FINAL_INDEPENDENT_AUDIT.md`
-  * `FINAL_PROJECT_COMPLETION_REPORT.md`
+  * `docs/final/FINAL_DATASET_VERIFICATION.md`
+  * `docs/history/v2.2/FINAL_MODEL_BENCHMARKS.md`
+  * `docs/history/v2.2/FINAL_VERIFICATION_RESULTS.md`
+  * `docs/history/v2.2/FINAL_INTERVAL_CALIBRATION.md`
+  * `docs/history/v2.2/FINAL_AGENT_VALIDATION.md`
+  * `docs/history/v2.2/FINAL_SOFTWARE_TEST_REPORT.md`
+  * `docs/history/v2.2/V2_1_VS_V2_2_COMPARISON.md`
+  * `docs/history/v2.2/FINAL_INDEPENDENT_AUDIT.md`
+  * `docs/final/FINAL_PROJECT_COMPLETION_REPORT.md`
   * `reports/AGRONOMIC_THRESHOLD_REGISTER_v22.csv`
   * figures in `reports/figures/v22/`
 
 ### Known problems (not fixed: found on the final test)
 * **The v2.2 accept rule is too permissive on 2018–2022 model predictions:** 70.7% false acceptance, against 40.0% for v2.1. The risk model under-predicts when rainfall is missing for every case.
 * **FLAG recall is lower than v2.1's.**
-* **KNOWN-1:** the weather-free note also triggers for the v1 baseline model (one v1 comparison decision differs on regeneration; v2.1 and v2.2 not affected). The fix touches a frozen file, so it is deferred to the next freeze (`FINAL_SOFTWARE_TEST_REPORT.md` §3).
+* **KNOWN-1:** the weather-free note also triggers for the v1 baseline model (one v1 comparison decision differs on regeneration; v2.1 and v2.2 not affected). The fix touches a frozen file, so it is deferred to the next freeze (`docs/history/v2.2/FINAL_SOFTWARE_TEST_REPORT.md` §3).
 
 ### Moved
 * `models/fusion_v2.joblib` (written by an earlier version of script 09, loaded by nothing) moved to `results_archive/v2.1_2026-12-02/models/`.
 
 ## v2.1 (2026-12-02)
 
-Two-part engine, frozen benchmark, untouched 2015–2017 test and data provenance. See `FINAL_PROJECT_REPORT.md` and `PROJECT_COMPLETION_REPORT.md`.
+Two-part engine, frozen benchmark, untouched 2015–2017 test and data provenance. See `docs/history/FINAL_PROJECT_REPORT.md` and `docs/history/PROJECT_COMPLETION_REPORT.md`.
 
 ## v1 (2026-11-28)
 

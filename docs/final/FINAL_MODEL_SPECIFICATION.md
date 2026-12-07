@@ -35,7 +35,7 @@ $f$ is a ridge regression (scikit-learn `Ridge`, α = 1000, shrink = 1) on stand
 * **No weather or soil input.**
 * **Training:** 3,201 state records, crop years 1997–2015.
 
-**Selection.** Nested rolling-origin validation (targets 2004–2017) chose α = 1000 and shrink = 1 (the modal fold choice). Rainfall, agronomic rain terms, NASA POWER and SoilGrids gave no measurable gain (`FINAL_MODEL_BENCHMARKS.md`).
+**Selection.** Nested rolling-origin validation (targets 2004–2017) chose α = 1000 and shrink = 1 (the modal fold choice). Rainfall, agronomic rain terms, NASA POWER and SoilGrids gave no measurable gain (`docs/history/v2.2/FINAL_MODEL_BENCHMARKS.md`).
 
 ## 2. Prediction interval: normalised split conformal (N5)
 
@@ -49,7 +49,7 @@ $$[\hat y_i e^{-q\sigma_i},\ \hat y_i e^{+q\sigma_i}], \qquad \sigma_i=\max(\tex
 
 ## 3. Agronomic agents
 
-The same agents as v2.2 (`FINAL_AGENT_VALIDATION.md`).
+The same agents as v2.2 (`docs/history/v2.2/FINAL_AGENT_VALIDATION.md`).
 
 | Agent | Evidence |
 |---|---|

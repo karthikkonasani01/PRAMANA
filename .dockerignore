@@ -1,0 +1,13 @@
+.git
+.github
+**/__pycache__
+*.pyc
+.venv
+.pytest_cache
+data/pramana.db
+data/raw
+data/processed
+docs
+reports
+tests
+runs

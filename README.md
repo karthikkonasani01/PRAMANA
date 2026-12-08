@@ -40,7 +40,18 @@ Details: [`docs/MODEL_SPECIFICATION.md`](docs/MODEL_SPECIFICATION.md).
 
 It catches entry errors well, but it cannot predict sudden yield shocks from history and weather alone. Full results: [`docs/RESULTS.md`](docs/RESULTS.md). Limitations: [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md).
 
-## Run it
+## Web application
+
+The web app lets you pick any official state record (1998–2025), check either the model's prediction or a reported yield, and see the decision with the evidence from each agent. Every check is stored in the database.
+
+- **Interface:** `frontend/` (plain HTML, CSS and JavaScript)
+- **API:** `pramana/web/app.py` (FastAPI; interactive reference at `/docs`)
+- **Model:** `pramana/web/service.py` runs the frozen v2.3 model live on each request. The Historical agent only sees records from years before the checked year, as in the evaluation. A test confirms that the app gives exactly the paper's 1,020 decisions for 2018–2022.
+- **Database:** `pramana/web/db.py`. It holds the official records, the district records and every check. SQLite is used by default; set `DATABASE_URL` to a PostgreSQL connection string to keep saved checks permanently.
+
+Main API routes: `GET /api/health`, `GET /api/options`, `GET /api/series`, `POST /api/check`, `GET /api/checks`, `GET /api/checks/{id}`, `GET /api/examples`.
+
+### Run it on your computer
 
 Requires Python 3.11.
 
@@ -50,29 +61,31 @@ cd PRAMANA
 python -m venv .venv
 .venv\Scripts\activate                 # Windows   (macOS/Linux: source .venv/bin/activate)
 pip install -r requirements-lock.txt
-uvicorn pramana.api.app:app
+uvicorn pramana.web.app:app
 ```
 
-Open http://127.0.0.1:8000 to check a record in the web app, or http://127.0.0.1:8000/docs for the API.
+Open http://127.0.0.1:8000. Run the tests with `pytest -q`.
 
-Run the tests with `pytest -q`.
+### Put it online
+
+See [`DEPLOY.md`](DEPLOY.md). The repository includes a `Dockerfile` and a Render blueprint (`render.yaml`), so it can be hosted from GitHub in a few clicks.
 
 ## Project structure
 
 ```
-pramana/      source code: data, predictor, agents, verification engine, API
+pramana/      source code: data, predictor, agents, verification engine; pramana/web is the web app
+frontend/     web interface
 models/       trained model (pramana_v23.joblib)
 configs/      crop requirements, engine settings, states and seasons
+data/app/     reference data loaded into the database (official records 1997-2025, district records)
 data/         processed dataset and raw sources (see data/raw/SOURCES.md)
-frontend/     web app
-dashboard/    simple dashboard (/classic)
-reports/      result tables used by the web app and tests
+reports/      result tables used by the tests
 tests/        automated tests
 docs/         model specification, results, limitations
 ```
 
 ## Data
 
-Crop statistics come from the Directorate of Economics and Statistics, Government of India, and rainfall from the India Meteorological Department. Sources and checksums are in [`data/raw/SOURCES.md`](data/raw/SOURCES.md).
+Crop statistics come from the Directorate of Economics and Statistics and the UPAg portal (2023–2025), Government of India, and rainfall from the India Meteorological Department. `data/app/` was built with `scripts/build_app_data.py`, which needs the full research data kept in the project history. Sources and checksums are in [`data/raw/SOURCES.md`](data/raw/SOURCES.md).
 
 The full development history (earlier versions, experiments and the research paper) is kept in the Git history and tags, for example the tag `paper-final-faculty-review`.

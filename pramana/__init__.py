@@ -12,7 +12,7 @@ pramana.models      base-paper reproduction and the yield models (baseline / enh
 pramana.agents      Soil, Weather, Crop Requirement, Historical Evidence and Yield agents
 pramana.engine      the verification engine (consistency score + ACCEPT/REVIEW/FLAG)
 pramana.evaluation  scenario generation, metrics, ablation and sensitivity analysis
-pramana.api         FastAPI demo service used by the dashboard
+pramana.web         web application: database, verification service, API (frontend/ is its interface)
 """
 
 __version__ = "1.0.0"

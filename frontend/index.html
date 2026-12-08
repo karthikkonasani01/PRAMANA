@@ -1,34 +1,155 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PRAMANA · checks a crop-yield prediction before you rely on it</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23f3c66b'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/app/app.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PRAMANA | Crop-yield verification</title>
+  <meta name="description" content="Check a state crop-yield figure or prediction and see whether it can be trusted.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F5A43'/%3E%3Cpath d='M9 23V9h7.5a4.5 4.5 0 0 1 0 9H9' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
 </head>
 <body>
-<canvas id="globe" aria-hidden="true"></canvas>
-<div id="veil" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <div>
+        <div class="brand-name">PRAMANA</div>
+        <div class="brand-sub">Crop-yield verification for Indian states</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="status" class="status" role="status"><span class="dot"></span><span id="status-text">Connecting…</span></span>
+      <a href="/docs" class="toplink">API</a>
+      <a href="https://github.com/karthikkonasani01/PRAMANA" class="toplink" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
 
-<header class="top">
-  <a class="brand" href="#/" aria-label="PRAMANA home">PRAMANA <span class="deva" lang="sa">प्रमाण</span></a>
-  <nav aria-label="Main">
-    <a href="#/check" data-i18n="nav_check">Check a field</a>
-    <a href="#/history" data-i18n="nav_history">History</a>
-    <a href="#/results" data-i18n="nav_results">Results</a>
-  </nav>
-  <div class="top-right">
-    <button class="chip" id="lang-btn" type="button" aria-label="Change language"><span aria-hidden="true">文A</span> <span data-i18n="lang">English</span></button>
-    <a class="chip" href="/classic" data-i18n="nav_classic">Classic dashboard</a>
-  </div>
-</header>
+  <main class="layout">
+    <aside class="panel form-panel">
+      <h1>Check a record</h1>
+      <p class="lead">Pick an official state record. PRAMANA predicts its yield and decides whether the value can be trusted.</p>
 
-<main id="view" tabindex="-1"></main>
+      <form id="check-form" novalidate>
+        <div class="field">
+          <label for="state">State</label>
+          <select id="state" name="state" required></select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="crop">Crop</label>
+            <select id="crop" name="crop" required></select>
+          </div>
+          <div class="field">
+            <label for="season">Season</label>
+            <select id="season" name="season" required></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="year">Agricultural year</label>
+          <select id="year" name="year" required></select>
+          <p id="period-hint" class="hint"></p>
+        </div>
 
-<script type="module" src="/app/app.js"></script>
+        <fieldset class="mode">
+          <legend>What should be checked?</legend>
+          <label class="choice">
+            <input type="radio" name="mode" value="prediction" checked>
+            <span><strong>The model's prediction</strong><small>Is PRAMANA's own estimate reliable?</small></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="mode" value="submitted">
+            <span><strong>A reported yield</strong><small>Is a figure someone entered believable?</small></span>
+          </label>
+        </fieldset>
+
+        <div class="field" id="submitted-field" hidden>
+          <label for="submitted">Reported yield (tonnes per hectare)</label>
+          <input id="submitted" name="submitted" type="number" inputmode="decimal" step="0.001" min="0.001" max="199" placeholder="e.g. 4.85">
+          <p class="hint" id="official-hint"></p>
+        </div>
+
+        <button type="submit" id="run" class="btn-primary">Run check</button>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+      </form>
+
+      <div class="examples">
+        <h2>Try an example</h2>
+        <div id="examples" class="example-list"></div>
+      </div>
+    </aside>
+
+    <section class="results" aria-live="polite">
+      <div id="empty" class="panel empty">
+        <h2>No check yet</h2>
+        <p>Choose a record on the left and press <strong>Run check</strong>, or start with one of the examples. The decision, the numbers behind it and the evidence from each agent will appear here.</p>
+        <ol class="steps">
+          <li><strong>Predict.</strong> The M6-H model estimates the yield from past official yields.</li>
+          <li><strong>Range.</strong> An 80% range shows how far the yield normally moves.</li>
+          <li><strong>Check.</strong> Four agents compare the value with history, crop limits, rainfall and soil.</li>
+          <li><strong>Decide.</strong> A calibrated risk model and fixed rules give ACCEPT, REVIEW or FLAG.</li>
+        </ol>
+      </div>
+
+      <div id="result" hidden>
+        <div id="verdict" class="panel verdict">
+          <div class="verdict-head">
+            <span id="verdict-word" class="verdict-word">ACCEPT</span>
+            <div>
+              <p id="verdict-title" class="verdict-title"></p>
+              <p id="verdict-summary" class="verdict-summary"></p>
+            </div>
+          </div>
+          <p id="verdict-reason" class="verdict-reason"></p>
+        </div>
+
+        <div class="panel figures" id="figures"></div>
+
+        <div class="panel chart-panel">
+          <div class="panel-head">
+            <h2>Yield history</h2>
+            <p class="muted" id="chart-caption"></p>
+          </div>
+          <div id="chart" class="chart"></div>
+          <div class="legend" id="legend"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Why this decision</h2>
+            <p class="muted">What each agent found for this record</p>
+          </div>
+          <div id="evidence" class="evidence"></div>
+        </div>
+
+        <div class="panel details">
+          <h2>Record details</h2>
+          <dl id="details"></dl>
+          <p class="muted small" id="meta"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="layout-wide panel history">
+    <div class="panel-head">
+      <h2>Recent checks</h2>
+      <p class="muted">Stored in the database. Select a row to open it again.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>When</th><th>Record</th><th>Checked</th><th class="num">Value (t/ha)</th><th class="num">Official (t/ha)</th><th>Decision</th></tr></thead>
+        <tbody id="history-body"><tr><td colspan="6" class="muted">No checks stored yet.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>PRAMANA v2.3. Final-year project, Department of Computer Science and Engineering, Prasad V. Potluri Siddhartha Institute of Technology, Vijayawada. Data: Directorate of Economics and Statistics, UPAg, India Meteorological Department, FAO ECOCROP.</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
 </body>
 </html>

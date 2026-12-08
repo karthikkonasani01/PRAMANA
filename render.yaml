@@ -1,0 +1,11 @@
+# Render Blueprint: New + > Blueprint > select this repository > Apply.
+# Optional: add DATABASE_URL (a PostgreSQL connection string, e.g. from Neon) under Environment so that
+# saved checks survive restarts. Without it the app uses a SQLite file that is reset on each deploy.
+services:
+  - type: web
+    name: pramana
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    autoDeploy: true

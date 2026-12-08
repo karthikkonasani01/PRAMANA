@@ -67,7 +67,10 @@ def database_url() -> str:
 class Database:
     def __init__(self, url: str | None = None):
         self.url = url or database_url()
-        self.engine = create_engine(self.url, pool_pre_ping=True, future=True)
+        # prepare_threshold=None: no server-side prepared statements, so pooled connection strings
+        # (PgBouncer, e.g. Neon "-pooler" hosts) work as well as direct ones.
+        args = {"prepare_threshold": None} if self.url.startswith("postgresql") else {}
+        self.engine = create_engine(self.url, pool_pre_ping=True, pool_recycle=300, connect_args=args, future=True)
         self.kind = self.engine.dialect.name                # sqlite | postgresql
 
     # ------------------------------------------------------------------ setup

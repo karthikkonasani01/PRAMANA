@@ -5,7 +5,9 @@
 PRAMANA predicts the yield of a crop for an Indian state, season and year, and checks whether that prediction, or a yield value someone submits, can be trusted. Every check returns **ACCEPT**, **REVIEW** or **FLAG**, with the evidence behind the decision.
 
 Final-year B.Tech (CSE) project, Prasad V. Potluri Siddhartha Institute of Technology, Vijayawada.
-Team: Konasani Karthik, Ayesha Farheen, Kumbha Sirisha. Guide: Mr. Vinay Kumar.
+Team: Konasani Karthik, Ayesha Farheen, Kumbha Sirisha. Guide: Dr. B. Vinay Kumar.
+
+**Live app: https://pramana-b0nr.onrender.com** (API reference: [/docs](https://pramana-b0nr.onrender.com/docs)). It runs on a free plan, so if nobody has used it for 15 minutes the first page load takes about a minute.
 
 ## How it works
 

@@ -66,8 +66,6 @@ pip install -r requirements-lock.txt
 uvicorn pramana.web.app:app
 ```
 
-Open http://127.0.0.1:8000. Run the tests with `pytest -q`.
-
 ### Put it online
 
 See [`DEPLOY.md`](DEPLOY.md). The repository includes a `Dockerfile` and a Render blueprint (`render.yaml`), so it can be hosted from GitHub in a few clicks.
